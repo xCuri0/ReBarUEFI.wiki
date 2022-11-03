@@ -11,7 +11,7 @@ Edit ```Conf/target.txt```
 ```
 TARGET = RELEASE
 TARGET_ARCH           = X64
-TOOL_CHAIN_TAG        = GCC5 (change this if you want to use Clang)
+TOOL_CHAIN_TAG        = GCC5 # change this if you want to use Clang
 ```
 ```
 git clone https://github.com/xCuri0/ReBarUEFI.git
@@ -20,6 +20,27 @@ python3 ./buildffs.py
 ```
 
 FFS file will be found in ```./Build/ReBarUEFI/RELEASE_GCC5/X64/```
+
+## Windows
+Install [Git](https://git-scm.com/download/win) and Python 3 and make sure they are in your PATH. Use **x86 Native Tools Command Prompt for Visual Studio** instead of the regular command prompt.
+
+```
+git clone https://github.com/tianocore/edk2.git
+cd edk2
+git submodule update --init
+```
+Edit ```Conf/target.txt```
+```
+TARGET = RELEASE
+TARGET_ARCH           = X64
+TOOL_CHAIN_TAG        = VS2019 # works with VS2022 too
+```
+```
+git clone https://github.com/xCuri0/ReBarUEFI.git
+cd ReBarUEFI/ReBarDxe
+python3 ./buildffs.py
+```
+FFS file will be found in ```./Build/ReBarUEFI/RELEASE_VS2019/X64/```
 
 # ReBarState
 ## Linux
