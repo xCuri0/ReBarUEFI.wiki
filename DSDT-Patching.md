@@ -1,10 +1,10 @@
-If you've applied patch "Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)" and you have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
+If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
 
 1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work
 
 ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
-2. Download [AmiBoardInfoTool](https://github.com/xCuri0/AmiBoardInfoTool/releases). If you're only Linux you will need to build it from source using CMake which also requires that you install the distorm3 development package.
+2. Download [AmiBoardInfoTool](https://github.com/xCuri0/AmiBoardInfoTool/releases). If you're on Linux you will need to build it from source using CMake which also requires that you install the distorm3 development package.
 
 3. Run ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDT.aml```. This will extract the compiled DSDT from AmiBoardInfo to **DSDT.aml**
 
@@ -20,11 +20,11 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 
 6. Compile the modified DSDT by running ```iasl DSDTMod.dsl```. If iasl reports any errors you will have to manually fix them.
 
-7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.aml** so that its compiled size is smaller than the original.
+7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original.
 
-8. Use UEFITool (non NE) to replace AmiBoardInfo with our new **AmiBoardInfoMod.efi**
+8. Use UEFITool (non NE) to replace body on AmiBoardInfo with our new **AmiBoardInfoMod.efi**
 ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
 
-If you have any problems relating to the pad file when using a larger DSDT (mostly on ASUS boards) you can workaround this by extracting the modified DXE driver module FFS (extract as-is) in UEFITool and using MMTool on a BIOS prior to this modification to replace the same module with the extracted FFS. Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering and testing this method.
+If you have any problems relating to the pad file (mostly on ASUS boards) you can workaround this by extracting the modified DXE driver module FFS (extract as-is) in UEFITool and using MMTool on a BIOS prior to this modification to replace the same module with the extracted FFS. Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering and testing this method.
 
-9. Flash the modified BIOS and you should be able to boot Windows without any problems
+9. Flash the modified BIOS and you should be able to boot Windows without any problems.
