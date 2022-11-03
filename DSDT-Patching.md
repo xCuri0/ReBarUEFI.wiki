@@ -12,11 +12,43 @@ If you've applied patch **Replace 16GB MMIO region with complete use of physical
 
 5. Rename **DSDT.dsl** to **DSDTMod.dsl** and open it in a text editor. Search for ```CreateQWordField``` you will find something like this (stock DSDT from my Gigabyte B75M-D3H F16d BIOS)
 
-![image](https://user-images.githubusercontent.com/29529557/199659427-6dcc2fb1-3d7d-4a0c-b0c5-311451d3d55a.png)
+```
+                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
+                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
+                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
+                    M2LN = 0x0000000400000000
+                    If ((TUUD >= 0x1000))
+                    {
+                        M2MN = (TUUD << 0x14)
+                    }
+                    Else
+                    {
+                        M2MN = 0x0000000100000000
+                    }
+
+                    M2MX = ((M2MN + M2LN) - One)
+```
 
 Change it to something like the following. If you have a Haswell and newer (39 bit) or HEDT/server system (not sure about these I think 40 bit) you'd want to replace ```0x0000000FFFFFFFFF``` with the amount of physical address space bits your CPU supports. You can calculate it with **(2^cpubits) - 1** converted to hex. ```/proc/cpuinfo``` will tell you the amount of physical address space bits on Linux.
 
-![image](https://user-images.githubusercontent.com/29529557/199659188-2d2048a0-86cd-4e3f-95a2-c7cd5dadac4f.png)
+```
+                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
+                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
+                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
+		    // 36-bit for Ivy Bridge
+		    M2MX = 0xFFFFFFFFF
+
+		    If ((TUUD >= 0x1000))
+		    {
+		        M2MN = (TUUD << 0x14)
+		    }
+		    Else
+		    {
+		        M2MN = 0x0000000100000000
+		    }
+					
+	            M2LN = (M2MX - M2MN) + One
+```
 
 6. Compile the modified DSDT by running ```iasl DSDTMod.dsl```. If iasl reports any errors you will have to manually fix them.
 
