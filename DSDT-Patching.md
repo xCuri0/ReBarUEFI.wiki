@@ -25,6 +25,6 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 8. Use UEFITool (non NE) to replace body on AmiBoardInfo with our new **AmiBoardInfoMod.efi**
 ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
 
-If you have any problems relating to the pad file (mostly on ASUS boards) you can workaround this by extracting the modified DXE driver module FFS (extract as-is) in UEFITool and using MMTool on a BIOS prior to this modification to replace the same module with the extracted FFS. Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering and testing this method.
+If you have any problems relating to the pad file (mostly on ASUS boards) you can workaround this by extracting the modified AmiBoardInfo module FFS (extract as-is) in UEFITool and using MMTool on a BIOS prior to this modification to replace the same module with the extracted FFS. Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering and testing this method.
 
 9. Flash the modified BIOS and you should be able to boot Windows without any problems.
