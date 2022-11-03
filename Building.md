@@ -32,3 +32,8 @@ cmake ..
 make
 ```
 ReBarState executable will be found in ```build``` folder.
+
+## Windows
+Clone ReBarUEFI and open the ReBarState folder in Visual Studio (with CMake support installed). You should then be able to build it using Visual Studio.
+
+
