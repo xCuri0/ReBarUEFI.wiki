@@ -41,7 +41,7 @@ git clone https://github.com/xCuri0/ReBarUEFI.git
 cd ReBarUEFI/ReBarDxe
 python3 ./buildffs.py
 ```
-FFS file will be found in ```./Build/ReBarUEFI/RELEASE_VS2019/X64/```
+FFS file will be found in ```./Build/ReBarUEFI/RELEASE_VS2019/X64/```.
 
 # ReBarState
 ## Linux
