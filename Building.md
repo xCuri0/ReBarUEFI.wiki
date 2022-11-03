@@ -28,6 +28,7 @@ Install [Git](https://git-scm.com/download/win) and [Python 3](https://www.pytho
 git clone https://github.com/tianocore/edk2.git
 cd edk2
 git submodule update --init
+edksetup.bat Rebuild
 ```
 Edit ```Conf/target.txt```
 ```
