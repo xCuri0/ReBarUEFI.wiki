@@ -19,7 +19,7 @@ cd ReBarUEFI/ReBarDxe
 python3 ./buildffs.py
 ```
 
-FFS file will be found in ```./Build/ReBarUEFI/RELEASE_GCC5/X64/```
+FFS file will be found in ```./Build/ReBarUEFI/RELEASE_GCC5/X64/```. Note that the Linux build may have less compatibility with certain UEFI firmwares than the Windows build.
 
 ## Windows
 Install [Git](https://git-scm.com/download/win) and [Python 3](https://www.python.org/downloads/windows/), make sure they are in your PATH. Use **x86 Native Tools Command Prompt for Visual Studio** instead of the regular command prompt.
