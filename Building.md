@@ -22,7 +22,7 @@ python3 ./buildffs.py
 FFS file will be found in ```./Build/ReBarUEFI/RELEASE_GCC5/X64/```
 
 ## Windows
-Install [Git](https://git-scm.com/download/win) and Python 3 and make sure they are in your PATH. Use **x86 Native Tools Command Prompt for Visual Studio** instead of the regular command prompt.
+Install [Git](https://git-scm.com/download/win) and [Python 3](https://www.python.org/downloads/windows/), make sure they are in your PATH. Use **x86 Native Tools Command Prompt for Visual Studio** instead of the regular command prompt.
 
 ```
 git clone https://github.com/tianocore/edk2.git
@@ -33,7 +33,7 @@ Edit ```Conf/target.txt```
 ```
 TARGET = RELEASE
 TARGET_ARCH           = X64
-TOOL_CHAIN_TAG        = VS2019 # works with VS2022 too
+TOOL_CHAIN_TAG        = VS2019 # works with Visual Studio 2022 too. EDK2 doesn't support 2022 officially atm.
 ```
 ```
 git clone https://github.com/xCuri0/ReBarUEFI.git
