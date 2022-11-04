@@ -4,6 +4,8 @@
 git clone https://github.com/tianocore/edk2.git
 cd edk2
 git submodule update --init
+make -C BaseTools
+source ./edksetup.sh
 ```
 Edit ```Conf/target.txt```
 ```
@@ -12,8 +14,6 @@ TARGET_ARCH           = X64
 TOOL_CHAIN_TAG        = GCC5 # change this if you want to use Clang
 ```
 ```
-make -C BaseTools
-source ./edksetup.sh
 git clone https://github.com/xCuri0/ReBarUEFI.git
 cd ReBarUEFI/ReBarDxe
 python3 ./buildffs.py
@@ -28,6 +28,7 @@ Install [Git](https://git-scm.com/download/win) and [Python 3](https://www.pytho
 git clone https://github.com/tianocore/edk2.git
 cd edk2
 git submodule update --init
+edksetup.bat Rebuild
 ```
 Edit ```Conf/target.txt```
 ```
@@ -36,7 +37,6 @@ TARGET_ARCH           = X64
 TOOL_CHAIN_TAG        = VS2019 # works with Visual Studio 2022 too. EDK2 doesn't support 2022 officially atm.
 ```
 ```
-edksetup.bat Rebuild
 git clone https://github.com/xCuri0/ReBarUEFI.git
 cd ReBarUEFI/ReBarDxe
 python3 ./buildffs.py
