@@ -1,6 +1,7 @@
 # ReBarDxe
 ## Linux
 ```
+pip install pefile
 git clone https://github.com/tianocore/edk2.git
 cd edk2
 git submodule update --init
@@ -25,6 +26,7 @@ FFS file will be found in ```./Build/ReBarUEFI/RELEASE_GCC5/X64/```. Note that t
 Install [Git](https://git-scm.com/download/win) and [Python 3](https://www.python.org/downloads/windows/), make sure they are in your PATH. Use **x86 Native Tools Command Prompt for Visual Studio** instead of the regular command prompt.
 
 ```
+pip install pefile
 git clone https://github.com/tianocore/edk2.git
 cd edk2
 git submodule update --init
