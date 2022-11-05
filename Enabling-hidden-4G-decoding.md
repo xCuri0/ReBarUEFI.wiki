@@ -1,0 +1,23 @@
+Some motherboards do support 4G decoding even though it's not visible in the BIOS setup. Here you can find out how to enable the hidden option using [UEFITool](https://github.com/LongSoft/UEFITool/releases/), [Universal IFR Extractor](https://github.com/LongSoft/Universal-IFR-Extractor/releases) and [grub-mod-setup_var](https://github.com/datasone/grub-mod-setup_var/releases/). This guide is only for Windows currently unless you can figure out how to use IFR Extractor on Linux.
+
+Before enabling 4G decoding make sure that CSM is off otherwise you might face issues such as black screen or unable to enter BIOS.
+
+1. Open your BIOS in UEFITool and search for ```4G Decod``` with Unicode enabled.
+
+![image](https://user-images.githubusercontent.com/29529557/200131066-b82ffcc3-0343-4bdb-ab20-3726d8ba0754.png)
+
+2. Extract body of the section that search finds.
+
+![image](https://user-images.githubusercontent.com/29529557/200131163-e947f85d-459b-42a6-94ed-aeeeb83f8df1.png)
+
+3. Open **IRFExtractor.exe** that you downloaded from **[IRFExtractor_0.3.6_win.zip](https://github.com/LongSoft/Universal-IFR-Extractor/releases/download/v0.3.6/IRFExtractor_0.3.6_win.zip)** (i didn't make the typo). Select the file that you extracted it should show **Protocol: UEFI** and click **Extract** to save the output file.
+
+![image](https://user-images.githubusercontent.com/29529557/200131617-5bebb155-63be-4d27-b889-ded946b6469f.png)
+
+4. Open the file that you saved and search ```4G Decod``` in it. The value after ```VarStoreInfo (VarOffset/VarName):``` on the 4G Decoding entry is the offset which stores the setting. The ```One Of Option: Enabled, Value (8 bit):``` value is what's used to enable it which is most likely going to be ```0x1```.
+
+5. Copy **modGRUBShell.efi** from [grub-mod-setup_var](https://github.com/datasone/grub-mod-setup_var/releases/) to ```EFI/Boot/bootx64.efi``` onto a USB drive that's bootable (such as one with a Linux or Windows installer on it). Make sure that Secure Boot is disabled and boot the drive. Note that you can re-enable Secure Boot once finished this guide if you need it.
+
+5. Enter ```setup_var (offset)``` using the offset that you got in step 4. If it's already ```0x1``` despite being not enabled that's not an issue as you can easily solve it by doing ```setup_var (offset) 0x0```, rebooting, doing ```setup_var (offset) 0x1``` and again rebooting. If the variable is ```0x0``` you can simply enable it doing ```setup_var (offset) 0x1``` and rebooting.
+
+6. 4G decoding should work now. Re-enable Secure Boot if you need it.
