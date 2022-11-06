@@ -18,6 +18,6 @@ Before enabling 4G decoding make sure that CSM is off otherwise you might face i
 
 5. Copy **modGRUBShell.efi** from [grub-mod-setup_var](https://github.com/datasone/grub-mod-setup_var/releases/) to ```EFI/Boot/bootx64.efi``` on a USB drive that's bootable (such as one with a Linux or Windows installer on it). Make sure that Secure Boot is disabled and then boot the drive. Note that you can re-enable Secure Boot once finished doing this guide if you need it.
 
-5. Run ```setup_var (offset)``` using the offset that you got in step 4. If it already shows ```0x1``` despite being not enabled that's not an issue as you can easily solve it by doing ```setup_var (offset) 0x0```, rebooting, doing ```setup_var (offset) 0x1``` and again rebooting. If the variable is ```0x0``` you can simply enable it doing ```setup_var (offset) 0x1``` and rebooting.
+5. Run ```setup_var (offset)``` using the offset that you got in step 4. If it already shows ```0x1``` despite being not enabled that's not an issue as you can easily solve it by doing ```setup_var (offset) 0x0```, rebooting, doing ```setup_var (offset) 0x1``` and again rebooting. If the variable is ```0x0``` you can simply enable it doing ```setup_var (offset) 0x1``` and rebooting. **If you get an error about GUID mismatch it is safe to ignore**. If the above doesn't work you can retry using ```setup_var_3``` instead of ```setup_var```.
 
 6. 4G decoding should work now. Re-enable Secure Boot if you need it.
