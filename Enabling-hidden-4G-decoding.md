@@ -1,6 +1,6 @@
 Some motherboards do support 4G decoding even though it's not visible in the BIOS setup. Here you can find out how to enable the hidden option using [UEFITool](https://github.com/LongSoft/UEFITool/releases/), [Universal IFR Extractor](https://github.com/LongSoft/Universal-IFR-Extractor/releases) and [grub-mod-setup_var](https://github.com/datasone/grub-mod-setup_var/releases/). This guide is only for Windows currently unless you can figure out how to use IFR Extractor on Linux.
 
-Before enabling 4G decoding make sure that CSM is off otherwise you might face issues such as black screen or unable to enter BIOS.
+**Before enabling 4G decoding make sure that CSM is off otherwise you might face issues such as black screen or unable to enter BIOS.**
 
 1. Open your BIOS in UEFITool and search for ```4G Decod``` with Unicode enabled.
 
