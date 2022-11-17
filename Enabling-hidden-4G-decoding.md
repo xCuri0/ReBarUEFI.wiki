@@ -2,7 +2,7 @@ Some motherboards do support 4G decoding even though it's not visible in the BIO
 
 **Before enabling 4G decoding make sure that CSM is off otherwise you might face issues such as black screen or unable to enter BIOS.**
 
-1. Open your BIOS in UEFITool and search for ```4G Decod``` (**NOT Decode**) with Unicode enabled.
+1. Open your BIOS in UEFITool and search for ```4G Decod``` **(NOT Decode)** with Unicode enabled.
 
 ![image](https://user-images.githubusercontent.com/29529557/200131066-b82ffcc3-0343-4bdb-ab20-3726d8ba0754.png)
 
