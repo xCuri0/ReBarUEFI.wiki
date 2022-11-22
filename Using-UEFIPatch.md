@@ -1,0 +1,30 @@
+Many consumer motherboards have issues handling 64-bit BARs which are required for Resizable BAR to work at its full size. Here you can find out how to use [UEFIPatch](https://github.com/LongSoft/UEFITool/releases) (part of UEFITool) to patch UEFI to make it compatible with 64-bit BARs and solve various issues.
+
+### Using UEFIPatch
+1. Download UEFIPatch from [here](https://github.com/LongSoft/UEFITool/releases/tag/0.28.0). As of writing this the latest version is 0.28.0 released in March 2020.
+2. Download [patches.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/patches.txt) and place it into a folder along with UEFIPatch and your BIOS file. It should look something like this
+![image](https://user-images.githubusercontent.com/29529557/203281707-0b6f923a-c03a-42f9-849a-574def9a7e12.png)
+3. Run UEFIPatch on the BIOS file in command prompt/Powershell. It should look something like below the patches will differ depending on your BIOS
+![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
+4. You'll get a new file created with **.patched** as the extension which you can flash **if you don't have any pad file issues**.
+
+### Checking for pad file issue
+UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified region in UEFITool.
+
+#### Good (non existent pad file or both pad files being same)
+![image](https://user-images.githubusercontent.com/29529557/203284719-2dd548e3-fc41-48cf-bd6b-b11a3b6b7ea7.png)
+![image](https://user-images.githubusercontent.com/29529557/203285400-968e5ccb-725c-4c0e-80bd-4014a0fd6d75.png)
+
+#### Bad (pad file gets created)
+![image](https://user-images.githubusercontent.com/29529557/203286318-e1691862-93be-447b-a54c-e91c19624e7b.png)
+
+### Pad file issue workaround
+Until bug #231 is fixed in UEFITool/UEFIPatch this will be required. Note that this requires MMTool which internal AMI software linking it here will probably result in this repo being DMCAed so you will need to find and download it yourself.
+
+1. Open the patched BIOS in UEFITool and extract the .ffs files of the modules that were patched. You can find these by looking at the patches.txt file and seeing which ones were patches. In this case it is PciBus and PciHostBridge
+
+
+
+
+
+
