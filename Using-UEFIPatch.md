@@ -19,10 +19,18 @@ UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231)
 ![image](https://user-images.githubusercontent.com/29529557/203286318-e1691862-93be-447b-a54c-e91c19624e7b.png)
 
 ### Pad file issue workaround
-Until bug #231 is fixed in UEFITool/UEFIPatch this will be required. Note that this requires MMTool which internal AMI software linking it here will probably result in this repo being DMCAed so you will need to find and download it yourself.
+Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UEFITool/UEFIPatch this will be required. Note that this requires MMTool which internal AMI software linking it here will probably result in this repo being DMCAed. You can easily find it online though
 
-1. Open the patched BIOS in UEFITool and extract the .ffs files of the modules that were patched. You can find these by looking at the patches.txt file and seeing which ones were patches. In this case it is PciBus and PciHostBridge
+1. Open the **patched** BIOS in UEFITool and **Extract as is** the .ffs files of the modules that were patched. You can find these by looking at the patches.txt file and seeing which ones were patches. In this case it is PciBus and PciHostBridge.
 
+![image](https://user-images.githubusercontent.com/29529557/203289102-75d05b46-f662-4abd-bc12-7c219975f9da.png)
+
+2. Open your **unpatched** BIOS in MMTool (click Load Image). Select the module you want to replace and click the **Replace** tab. Click **Browse** and select the patched .ffs file.
+![image](https://user-images.githubusercontent.com/29529557/203290357-771c2f97-b05c-4665-9eb7-cde9b01f21a8.png)
+
+3. Click **Replace**. Repeat this for the other modified .ffs module(s) and be careful not be mix them up.
+
+4. Click **Save Image As** to save the modified BIOS. You can then flash the BIOS file which should work.
 
 
 
