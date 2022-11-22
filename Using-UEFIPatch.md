@@ -28,10 +28,11 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 2. Open your **unpatched** BIOS in MMTool (click Load Image). Select the module you want to replace and click the **Replace** tab. Click **Browse** and select the patched .ffs file.
 ![image](https://user-images.githubusercontent.com/29529557/203290357-771c2f97-b05c-4665-9eb7-cde9b01f21a8.png)
 
-3. Click **Replace**. Repeat this for the other modified .ffs module(s) and be careful not be mix them up.
+3. Click **Replace**. Repeat this for the other patched .ffs module(s) and be careful not be mix them up.
 
 4. Click **Save Image As** to save the modified BIOS. You can then flash the BIOS file which should work.
 
+Thanks @romulus2k4 for discovering this workaround for the pad file issue.
 
 
 
