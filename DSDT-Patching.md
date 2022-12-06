@@ -29,7 +29,7 @@ If you've applied patch **Replace 16GB MMIO region with complete use of physical
                     M2MX = ((M2MN + M2LN) - One)
 ```
 
-Change it to something like the following. If you have a Haswell and newer (39 bit) or HEDT/server system (not sure about these I think 40 bit) you'd want to replace ```0x0000000FFFFFFFFF``` with the amount of physical address space bits your CPU supports. You can calculate it with **(2^cpubits) - 1** converted to hex. ```/proc/cpuinfo``` will tell you the amount of physical address space bits on Linux.
+Change it to something like the following. If you have a Haswell and newer (39 bit) or HEDT/server system (not sure about these I think 40 bit) you'd want to replace ```0x0000000FFFFFFFFF``` with the amount of physical address space bits your CPU supports. You can calculate it with **(2^cpubits) - 1** converted to hex. ```/proc/cpuinfo``` will tell you the amount of physical address space bits on Linux. On Windows you can find it using HWiNFO64 -> Central Processor -> Memory Ranges -> Maximum Physical Address Size.
 
 ```
                     CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
