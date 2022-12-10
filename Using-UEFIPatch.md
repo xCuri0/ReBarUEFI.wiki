@@ -41,7 +41,7 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 4. Click **Save Image As** to save the modified BIOS. You can then flash the BIOS file which should work.
 
-If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
+If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627).
 
 See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after you've flashed the modified BIOS.
 
