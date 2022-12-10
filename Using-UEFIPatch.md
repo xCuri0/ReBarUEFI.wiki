@@ -41,6 +41,8 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 4. Click **Save Image As** to save the modified BIOS. You can then flash the BIOS file which should work.
 
+See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after you've flashed the modified BIOS.
+
 Thanks @romulus2k4 for discovering this workaround for the pad file issue.
 
 
