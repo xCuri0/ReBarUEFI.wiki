@@ -13,7 +13,7 @@ Restore original VBIOS.
 
 In some rare cases a GOP update may be needed which in this case you can follow the guide [AMD and Nvidia GOP update (No requests, DIY)](https://winraid.level1techs.com/t/amd-and-nvidia-gop-update-no-requests-diy/30917/1513). Use the updated version by Sylar76
 
-## How do I enable Resizable BAR on older AMD GPUs ?
+## How do I enable Resizable BAR on an unsupported AMD GPUs ?
 You can use [Nimez](https://www.amernimezone.com/) drivers and select **Legacy ASIC ReBar** in **NzSetupCli -> Amernime Diagnostic -> Resizable Bar Service Mode**. 
 
 If you don't want to use modded drivers you can apply the following .reg file (reboot after applying)
@@ -26,5 +26,4 @@ Windows Registry Editor Version 5.00
 "KMD_EnableReBarForLegacyASIC"=dword:00000001
 ```
 
-
-**4GB cards only work when BAR size is set to 2GB or smaller**
+**Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**
