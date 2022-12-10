@@ -3,8 +3,8 @@ UEFITool non-NE: [https://github.com/LongSoft/UEFITool/releases/tag/0.28.0](http
 
 ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCuri0/ReBarUEFI/releases)
 
-1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules
-2. **File -> Search** and search for ```PciBus```. Make sure Unicode is selected
+1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules.
+2. **File -> Search** and search for ```PciBus```. Make sure Unicode is selected.
 ![image](https://user-images.githubusercontent.com/29529557/206865882-01d10fa5-efeb-4dff-aee9-3b6850827e9b.png)
 
    It should find the PciBus module, double click it to go to the module.
@@ -20,7 +20,7 @@ ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCur
 
 5.  **File -> Save image file** to save your modified BIOS. Your BIOS probably still needs to be patched before flashing so continue to [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch)
 
-If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
+If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627).
 
 See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after flashing the modified BIOS.
 
