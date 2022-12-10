@@ -3,7 +3,7 @@ UEFITool non-NE: [https://github.com/LongSoft/UEFITool/releases/tag/0.28.0](http
 
 ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCuri0/ReBarUEFI/releases)
 
-1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supporting adding modules
+1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules
 2. **File -> Search** and search for ```PciBus```. Make sure Unicode is selected
 ![image](https://user-images.githubusercontent.com/29529557/206865882-01d10fa5-efeb-4dff-aee9-3b6850827e9b.png)
 
