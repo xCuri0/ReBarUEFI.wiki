@@ -11,8 +11,8 @@ ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCur
 
    ![image](https://user-images.githubusercontent.com/29529557/206866431-f7cd86ac-eec1-4fa6-b4fe-1271092835d4.png)
 
-3. Scroll to the end of the volume that the **PciBus** module **DXE driver** is located in. Right click on the last module and select **Insert after**.
-![image](https://user-images.githubusercontent.com/29529557/206866972-c4ce9c9d-d2e4-49ad-bcea-219acc5e2de2.png). Select the **ReBarDxe.ffs** file that you downloaded and click **Open**.
+3. Scroll to the end of the volume that the **PciBus** module **DXE driver** is located in. Right click on the last module and select **Insert after**. Pick the **ReBarDxe.ffs** file that you downloaded and click **Open**.
+![image](https://user-images.githubusercontent.com/29529557/206866972-c4ce9c9d-d2e4-49ad-bcea-219acc5e2de2.png).
 
 4. You should see the **ReBarDxe** module added.
 
