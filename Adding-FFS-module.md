@@ -20,5 +20,5 @@ ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCur
 
 5.  **File -> Save image file** to save your modified BIOS. Your BIOS probably still needs to be patched before flashing so continue to [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch)
 
-See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any problems after flashing the modified BIOS.
+See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after flashing the modified BIOS.
 
