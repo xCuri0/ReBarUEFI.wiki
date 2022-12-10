@@ -26,4 +26,4 @@ Windows Registry Editor Version 5.00
 "KMD_EnableReBarForLegacyASIC"=dword:00000001
 ```
 
-**Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**. 4GB BAR causes graphics APIs (DX/Vulkan/OpenGL) to not work on 4GB cards
+**Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**. 4GB BAR causes graphics APIs (DX/Vulkan/OpenGL) to not work on unsupported 4GB cards
