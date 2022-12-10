@@ -1,5 +1,14 @@
 Many consumer motherboards have issues handling 64-bit BARs which are required for Resizable BAR to work at its full size. Here you can find out how to use [UEFIPatch](https://github.com/LongSoft/UEFITool/releases) (part of UEFITool) to patch UEFI to make it compatible with 64-bit BARs and solve various issues.
 
+#### Working patches
+* <4GB BAR size limit removal
+* <16GB BAR size limit removal
+* <64GB BAR size limit removal
+* Prevent 64-bit BARs from being downgraded to 32-bit
+* Increase MMIO space to 64GB (Haswell/Broadwell). Full 512GB/39-bit isn't possible yet without additional patching.
+* Increase MMIO space from 16GB to full usage of 64GB/36-bit range (Sandy/Ivy Bridge). **Requires DSDT modification on certain motherboards (mostly Gigabyte) so commented (#) by default. See wiki page [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) for more information.**
+* Remove NVRAM whitelist to solve ReBarState ```GetLastError: 5```
+
 ### Using UEFIPatch
 1. Download UEFIPatch from [here](https://github.com/LongSoft/UEFITool/releases/tag/0.28.0). As of writing this the latest version is 0.28.0 released in March 2020.
 2. Download [patches.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/patches.txt) and place it into a folder along with UEFIPatch and your BIOS file. It should look something like this
