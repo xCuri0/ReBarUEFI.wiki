@@ -18,7 +18,7 @@ ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCur
 
    ![image](https://user-images.githubusercontent.com/29529557/206867112-8cfe77c6-e306-435f-b16a-bc0a6d96abbc.png)
 
-5.  **File -> Save image file** to save your modified BIOS. Your BIOS probably still needs to be patched before flashing so continue to [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch)
+5.  **File -> Save image file** to save your modified BIOS. Your BIOS probably still needs to be patched before flashing so continue to [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch).
 
 If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627).
 
