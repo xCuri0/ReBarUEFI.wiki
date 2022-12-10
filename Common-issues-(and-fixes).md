@@ -1,0 +1,30 @@
+## Resizable BAR doesn't work on NVIDIA RTX 30 series GPU
+
+A VBIOS update is required to support Resizable BAR. NVIDIA provides instructions on how to update it [GeForce RTX 30 Series Performance Accelerates With Resizable BAR Support](https://www.nvidia.com/en-us/geforce/news/geforce-rtx-30-series-resizable-bar-support/)
+
+## Games crash after enabling Resizable BAR
+Increase pagefile size
+
+## Driver shows Resizable BAR disabled while GPU-Z shows it working
+Reinstall driver. Typically using DDU isn't required
+
+## I have an AMD GPU and disabling CSM makes my display go blank till Windows boots
+Restore original VBIOS. 
+
+In some rare cases a GOP update may be needed which in this case you can follow the guide [AMD and Nvidia GOP update (No requests, DIY)](https://winraid.level1techs.com/t/amd-and-nvidia-gop-update-no-requests-diy/30917/1513). Use the updated version by Sylar76
+
+## How do I enable Resizable BAR on older AMD GPUs ?
+You can use [Nimez](https://www.amernimezone.com/) drivers and select **Legacy ASIC ReBar** in **NzSetupCli -> Amernime Diagnostic -> Resizable Bar Service Mode**. 
+
+If you don't want to use modded drivers you can apply the following .reg file (reboot after applying)
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000]
+"KMD_RebarControlMode"=dword:00000001
+"KMD_RebarControlSupport"=dword:00000001
+"KMD_EnableReBarForLegacyASIC"=dword:00000001
+```
+
+
+**4GB cards only work when BAR size is set to 2GB or smaller**
