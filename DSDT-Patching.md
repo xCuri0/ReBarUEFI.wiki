@@ -60,3 +60,5 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 If you have any problems relating to the pad file (mostly on ASUS boards) see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).
 
 9. Flash the modified BIOS and you should be able to boot Windows without any problems.
+
+If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
