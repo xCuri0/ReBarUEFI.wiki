@@ -2,6 +2,7 @@ If you've applied patch **Replace 16GB MMIO region with complete use of physical
 
 ## Checking if DSDT patching is required (Sandy/Ivy Bridge)
 Make sure 4G decode is enabled before doing the following.
+
 ### Windows
 Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your PciBus range ends at FFFFFFFFF then DSDT modification isn't required.
 
