@@ -1,5 +1,14 @@
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
 
+## Checking if DSDT patching is required (Sandy/Ivy Bridge)
+Make sure 4G decode is enabled before doing the following.
+### Windows
+Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your PciBus range ends at FFFFFFFFF then DSDT modification isn't required.
+![large memory good](https://user-images.githubusercontent.com/29529557/207220268-350a96e6-ed0a-401b-8e7f-29cd56f2359e.png)
+
+
+## DSDT Modification
+
 1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work
 
 ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
