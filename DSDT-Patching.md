@@ -79,7 +79,7 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 8. Use UEFITool (non NE) to replace body on AmiBoardInfo with our new **AmiBoardInfoMod.efi**
 ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
 
-**Make sure to check for pad file issue and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
+**Make sure to (https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue)[check for pad file issue] and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
 
 9. Flash the modified BIOS and you should be able to boot Windows without any problems.
 
