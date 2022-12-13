@@ -4,6 +4,7 @@ If you've applied patch **Replace 16GB MMIO region with complete use of physical
 Make sure 4G decode is enabled before doing the following.
 ### Windows
 Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your PciBus range ends at FFFFFFFFF then DSDT modification isn't required.
+
 ![large memory good](https://user-images.githubusercontent.com/29529557/207220268-350a96e6-ed0a-401b-8e7f-29cd56f2359e.png)
 
 
