@@ -14,7 +14,7 @@ Some motherboards do support 4G decoding even though it's not visible in the BIO
 
 ![image](https://user-images.githubusercontent.com/29529557/200131617-5bebb155-63be-4d27-b889-ded946b6469f.png)
 
-4. Open the file that you saved and search ```4G Decod``` or ```Above 4G``` in it. The value after ```VarStoreInfo (VarOffset/VarName):``` on the 4G Decoding entry is the offset which stores the setting.
+4. Open the file that you saved and search ```4G Decod``` or ```Above 4G``` in it. The value after ```VarStoreInfo (VarOffset/VarName):``` on the 4G Decoding entry is the offset which stores the setting. You may find multiple entries with the same VarOffset.
 
 5. Copy **modGRUBShell.efi** from [grub-mod-setup_var](https://github.com/datasone/grub-mod-setup_var/releases/) to ```EFI/Boot/bootx64.efi``` on a USB drive that's bootable (such as one with a Linux or Windows installer on it). Make sure that Secure Boot is disabled and then boot the drive. Note that you can re-enable Secure Boot once finished doing this guide if you need it.
 
