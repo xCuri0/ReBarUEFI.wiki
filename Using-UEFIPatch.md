@@ -45,7 +45,7 @@ If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEF
 
 See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after you've flashed the modified BIOS.
 
-Thanks @romulus2k4 for discovering this workaround for the pad file issue.
+Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering this workaround for the pad file issue.
 
 
 
