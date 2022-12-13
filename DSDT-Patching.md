@@ -4,10 +4,21 @@ If you've applied patch **Replace 16GB MMIO region with complete use of physical
 Make sure 4G decode is enabled before doing the following.
 
 ### Windows
-Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your PciBus range ends at FFFFFFFFF then DSDT modification isn't required.
+Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your Pci Bus range ends at ```FFFFFFFFF``` then DSDT modification isn't required.
 
 ![large memory good](https://user-images.githubusercontent.com/29529557/207220268-350a96e6-ed0a-401b-8e7f-29cd56f2359e.png)
 
+### Linux
+Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fffffffff``` then DSDT modification isn't required.
+```
+☁  ~  sudo dmesg | grep "root bus resource" 
+[    0.161520] pci_bus 0000:00: root bus resource [bus 00-3e]
+[    0.161522] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.161523] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.161525] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000effff window]
+[    0.161526] pci_bus 0000:00: root bus resource [mem 0xdfa00000-0xfeafffff window]
+[    0.161527] pci_bus 0000:00: root bus resource [mem 0x21e600000-0xfffffffff window]
+```
 
 ## DSDT Modification
 
