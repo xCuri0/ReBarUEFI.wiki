@@ -28,5 +28,5 @@ Windows Registry Editor Version 5.00
 
 **Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**. 4GB BAR causes graphics APIs (DX/Vulkan/OpenGL) to not work on unsupported 4GB cards.
 
-## RX 5600 XT doesn't resume from sleep
+## RX 5600 XT doesn't resume from sleep on Windows
 Set BAR size to 1GB or lower.
