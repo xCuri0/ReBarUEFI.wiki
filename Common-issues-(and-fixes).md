@@ -29,4 +29,6 @@ Windows Registry Editor Version 5.00
 **Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**. 4GB BAR causes graphics APIs (DX/Vulkan/OpenGL) to not work on unsupported 4GB cards.
 
 ## RX 5600 XT doesn't resume from sleep on Windows
-Set BAR size to **1GB** or lower. This issue is due to a [workaround](https://patchwork.kernel.org/project/dri-devel/patch/20210107175017.15893-5-nirmoy.das@amd.com/) used to get full 8GB BAR on the faulty VBIOS implementation
+Set BAR size to **1GB** or lower. This issue is due to a [workaround](https://patchwork.kernel.org/project/dri-devel/patch/20210107175017.15893-5-nirmoy.das@amd.com/) used to get full 8GB BAR on the faulty VBIOS implementation.
+
+ReBarUEFI can be used to enable full 8GB BAR with RX 5600 XT even on motherboards officially supporting rebar. @FusionDragon was able to use it on a Gigabyte Aorus B550M Pro-P (rev 1.0).
