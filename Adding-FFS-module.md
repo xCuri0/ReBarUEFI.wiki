@@ -31,17 +31,17 @@ See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-
 
 1. Open MMTool and click **Load Image** to open your BIOS file.
 
-![image](https://user-images.githubusercontent.com/29529557/212247309-5577bcb5-5d99-4ba2-aeb6-cc98058ec4a5.png)
+    ![image](https://user-images.githubusercontent.com/29529557/212247309-5577bcb5-5d99-4ba2-aeb6-cc98058ec4a5.png)
 
 2. Click **Browse** and pick **ReBarDxe.ffs** that you downloaded.
 
 3. Select **PciBus** so that the **Vol. Index** gets filled.
 
-![image](https://user-images.githubusercontent.com/29529557/212247809-24c4d77c-9f1d-495b-9b03-3de2e5443a2f.png)
+    ![image](https://user-images.githubusercontent.com/29529557/212247809-24c4d77c-9f1d-495b-9b03-3de2e5443a2f.png)
 
 4. Click **Insert** and the module should be added. You can now use **Save Image as..** to save the modified BIOS. Your BIOS probably still needs to be patched before flashing so continue to [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch).
 
-![image](https://user-images.githubusercontent.com/29529557/212248283-a5617984-0555-4d4a-be68-2f57c9c996b7.png)
+    ![image](https://user-images.githubusercontent.com/29529557/212248283-a5617984-0555-4d4a-be68-2f57c9c996b7.png)
 
 If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627).
 
