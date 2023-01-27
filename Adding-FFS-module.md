@@ -9,7 +9,7 @@ ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCur
 2. **File -> Search** and search for ```PciBus```. Make sure Unicode is selected.
 ![image](https://user-images.githubusercontent.com/29529557/206865882-01d10fa5-efeb-4dff-aee9-3b6850827e9b.png)
 
-   It should find the PciBus module, double click it to go to the module.
+   It should find the PciBus module, double click it to go to the module. If it doesn't then try doing a **Body only** **GUID** search of ```CF8034BE``` and PciBus should be one of the results.
 
    ![image](https://user-images.githubusercontent.com/29529557/206866431-f7cd86ac-eec1-4fa6-b4fe-1271092835d4.png)
 
