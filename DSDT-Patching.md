@@ -181,3 +181,16 @@ Add the following below it
 
 If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
 
+
+## Common DSDT errors and fixes
+Most DSDT compilation errors can be solved easily but I've added these common ones here.
+
+### _HID suffix must be all hex digits (GH)
+Replace ```ABCDEFGH``` with ```ABCDEFFF``` in the line it says.
+
+### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
+Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out
+
+![image](https://user-images.githubusercontent.com/29529557/215836600-66668a90-50bb-47eb-9221-ef536fb3ad71.png)
+
+
