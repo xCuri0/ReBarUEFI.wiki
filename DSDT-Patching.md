@@ -1,6 +1,7 @@
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
 
-## Checking if DSDT patching is required (Sandy/Ivy Bridge desktop)
+# Sandy/Ivy Bridge DSDT patch
+### Checking if patching is required (Sandy/Ivy Bridge desktop)
 Make sure 4G decode is enabled before doing the following.
 
 ### Windows
@@ -84,3 +85,99 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 9. Flash the modified BIOS and you should be able to boot Windows without any problems.
 
 If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
+
+# DSDT broken 4G Decoding fix (Haswell/Broadwell)
+If you're unable to boot Windows with 4G Decoding on then this modification will be required. Usually this issue is on ASRock boards.
+
+1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work
+
+![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
+
+2. Download [AmiBoardInfoTool](https://github.com/xCuri0/AmiBoardInfoTool/releases). If you're on Linux you will need to build it from source using CMake which also requires that you install the distorm3 development package.
+
+3. Run ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDT.aml```. This will extract the compiled DSDT from AmiBoardInfo to **DSDT.aml**
+
+4. Use ```iasl DSDT.aml``` to decompile the DSDT to **DSDT.dsl**. You can download iasl for Windows from [ACPICA](https://www.acpica.org/downloads) or on Ubuntu from ```acpica-tools```.
+
+5. Rename **DSDT.dsl** to **DSDTMod.dsl** and open it in a text editor. Search for ```DWordMemory``` and you should find multiple entries like this
+
+```
+                DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+                    0x00000000,         // Granularity
+                    0x000EC000,         // Range Minimum
+                    0x000EFFFF,         // Range Maximum
+                    0x00000000,         // Translation Offset
+                    0x00004000,         // Length
+                    ,, _Y0C, AddressRangeMemory, TypeStatic)
+                DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+                    0x00000000,         // Granularity
+                    0x000F0000,         // Range Minimum
+                    0x000FFFFF,         // Range Maximum
+                    0x00000000,         // Translation Offset
+                    0x00010000,         // Length
+                    ,, _Y0D, AddressRangeMemory, TypeStatic)
+                DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+                    0x00000000,         // Granularity
+                    0x00000000,         // Range Minimum
+                    0xFEAFFFFF,         // Range Maximum
+                    0x00000000,         // Translation Offset
+                    0xFEB00000,         // Length
+                    ,, _Y0E, AddressRangeMemory, TypeStatic)
+```
+
+After the last one add the following
+```
+                QWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+                    0x0000000000000000, // Granularity
+                    0x0000000000010000, // Range Minimum
+                    0x000000000001FFFF, // Range Maximum
+                    0x0000000000000000, // Translation Offset
+                    0x0000000000010000, // Length
+                    ,, _Y0F, AddressRangeMemory, TypeStatic)
+```
+Next search for ```M1LEN``` and you should find something like this
+```
+                If ((PM0H == One))
+                {
+                    CreateBitField (BUF0, \_SB.PCI0._Y0D._RW, F0RW)  // _RW_: Read-Write Status
+                    F0RW = Zero
+                }
+
+                CreateDWordField (BUF0, \_SB.PCI0._Y0E._MIN, M1MN)  // _MIN: Minimum Base Address
+                CreateDWordField (BUF0, \_SB.PCI0._Y0E._MAX, M1MX)  // _MAX: Maximum Base Address
+                CreateDWordField (BUF0, \_SB.PCI0._Y0E._LEN, M1LN)  // _LEN: Length
+                M1MN = (TLUD << 0x14)
+                M1LN = ((M1MX - M1MN) + One)
+```
+Add the following below it
+```
+                CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
+                CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
+                CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
+                M2MX = 0x0000008000000000
+                If ((TUUD >= 0x1000))
+                {
+                    M2MN = (TUUD << 0x14)
+                }
+                Else
+                {
+                    M2MN = 0x0000000100000000
+                }
+
+                M2LN = ((M2MX - M2MN) + One)
+```
+
+
+6. Compile the modified DSDT by running ```iasl DSDTMod.dsl```. If iasl reports any errors you will have to manually fix them.
+
+7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original.
+
+8. Use UEFITool (non NE) to replace body on AmiBoardInfo with our new **AmiBoardInfoMod.efi**
+![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
+
+**Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
+
+9. Flash the modified BIOS and you should be able to boot Windows without any problems.
+
+If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
+
