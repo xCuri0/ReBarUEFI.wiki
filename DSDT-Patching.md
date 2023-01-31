@@ -86,7 +86,7 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 
 If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
 
-# DSDT broken 4G Decoding fix (Haswell/Broadwell)
+# DSDT broken 4G Decoding fix (Haswell and up)
 If you're **unable to boot Windows with 4G Decoding on** then this modification will be required. Usually this issue is on ASRock boards.
 
 1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work
