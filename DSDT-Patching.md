@@ -1,6 +1,6 @@
+# Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
 
-# Sandy/Ivy Bridge DSDT patch
 ### Checking if patching is required (Sandy/Ivy Bridge desktop)
 Make sure 4G decode is enabled before doing the following.
 
