@@ -156,14 +156,14 @@ Add the following below it
                 CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
 
                 // 39-bit for Haswell and up
-                M2MX = 0x0000008000000000 - One 
+                M2MX = 0x8000000000 - One 
                 If ((TUUD >= 0x1000))
                 {
                     M2MN = (TUUD << 0x14)
                 }
                 Else
                 {
-                    M2MN = 0x0000000100000000
+                    M2MN = 0x100000000
                 }
 
                 M2LN = ((M2MX - M2MN) + One)
