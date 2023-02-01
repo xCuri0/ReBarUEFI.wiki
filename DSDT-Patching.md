@@ -133,7 +133,7 @@ After the last one add the following
                     0x000000000001FFFF, // Range Maximum
                     0x0000000000000000, // Translation Offset
                     0x0000000000010000, // Length
-                    ,, _Y0F, AddressRangeMemory, TypeStatic)
+                    ,, _YAF, AddressRangeMemory, TypeStatic)
 ```
 Next search for ```M1LEN``` and you should find something like this
 ```
@@ -151,9 +151,9 @@ Next search for ```M1LEN``` and you should find something like this
 ```
 Add the following below it
 ```
-                CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
-                CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
-                CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
+                CreateQWordField (BUF0, \_SB.PCI0._YAF._LEN, M2LN)  // _LEN: Length
+                CreateQWordField (BUF0, \_SB.PCI0._YAF._MIN, M2MN)  // _MIN: Minimum Base Address
+                CreateQWordField (BUF0, \_SB.PCI0._YAF._MAX, M2MX)  // _MAX: Maximum Base Address
 
                 // 39-bit for Haswell and up
                 M2MX = 0x8000000000 - One 
