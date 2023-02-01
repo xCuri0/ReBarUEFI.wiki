@@ -154,7 +154,9 @@ Add the following below it
                 CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
                 CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
                 CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
-                M2MX = 0x0000008000000000
+
+                // 39-bit for Haswell and up
+                M2MX = 0x0000008000000000 - One 
                 If ((TUUD >= 0x1000))
                 {
                     M2MN = (TUUD << 0x14)
