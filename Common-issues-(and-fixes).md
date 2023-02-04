@@ -32,3 +32,6 @@ Windows Registry Editor Version 5.00
 Set BAR size to **1GB** or lower. This issue is due to a [workaround](https://patchwork.kernel.org/project/dri-devel/patch/20210107175017.15893-5-nirmoy.das@amd.com/) used to get full 8GB BAR on the faulty VBIOS implementation.
 
 ReBarUEFI can be used to enable full 8GB BAR with RX 5600 XT even on motherboards officially supporting Resizable BAR. [@FusionDragon](https://github.com/FusionDragon) was able to use it on a Gigabyte Aorus B550M Pro-P (rev 1.0) without any issues besides broken sleep.
+
+## Windows won't boot after disabling CSM
+You need to [convert your legacy MBR installation to UEFI GPT](https://www.windowscentral.com/how-convert-mbr-disk-gpt-move-bios-uefi-windows-10)
