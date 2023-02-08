@@ -3,3 +3,63 @@ Welcome to the ReBarUEFI wiki!
 You can find the firmware modification guide starting with [Adding FFS module](https://github.com/xCuri0/ReBarUEFI/wiki/Adding-FFS-module).
 
 If you're having any problems after successfully doing all the required modifications see [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)).
+
+## List of tested motherboards
+| User  | Motherboard | GPU | BAR size tested | UEFIPatch req (Y/N) | Notes |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| @xCuri0 | Gigabyte B75M-D3H | RX 580 8GB | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
+| @romulus2k4  | ASUS P8Z77-V PRO | RX 570 4GB | 2GB | Y | 4GB BAR works too just not in Windows due to AMD driver bug with 4GB Polaris
+| prazola (win-raid)  | ASRock Z97 Extreme9 | RX 6900 XT | 16GB | Y | Requires [DSDT modification to add QWordMemory](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#dsdt-broken-4g-decoding-fix-haswell-and-up)
+| Miyconst | Huananzhi X99-QD4 | RTX 3060 | 16GB | N |
+| @sidex15 | Jingsha X79M-S 1.0 | RX 570 8GB | 8GB | N |
+| @dabm-git | Huananzhi X99-TF | Vega 64 | 8GB | N |
+| @Tokobotenkai  | ASUS Z97-Pro | Arc A770 | 16GB | Y |
+| @cursemex | ASUS MAXIMUS VII HERO (Z97) | RX 6700 XT | 16GB | Y | 16GB BAR doesn't work with 32GB RAM |
+| @val3nt33n  | ASUS Z97i-Plus | Arc A750 | 8GB | Y | 
+| @Mak3rde  | ASUS X99-A II | RX 6950 XT | 16GB | Y | 
+| @LatiosAeon  | ASUS Z170-WS | Arc A770 | 16GB | Y |
+| @LatiosAeon  | ASUS Z170 Sabertooth MARK 1 | Arc A770 | 16GB | Y |
+| @kodekq | ASUS Z170-A | RX 5700 XT | 8GB | Y |
+| @gyhmz  | Gigabyte MZ32-AR0 | Arc A380 | 8GB | N |
+| @CiprianFlorin-Ifrim | Supermicro H11DSi-NT | RTX 4090 | 32GB | N |
+| MD2 (win-raid) | Gigabyte B75M-D3H | RX 580 8GB | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). Works with 2500k which is PCIe Gen2
+| @kkkyloo | Machinist X99-MR9A PRO V2 | RX 6600 | 8GB | N |
+| @SEt-t   | ASUS Z170-P D3 | RTX 3090 | 32GB | Y |
+| @allesrebel | ASUS X99-DELUXE II | Arc A770 | 16GB | Y |
+| @Intelevande  | MSI Z97 Gaming 5 | RTX 3060 Ti | 8GB | N |
+| @DanisMiryasov  | ASUS STRIX X99 GAMING | RTX 3050 | 8GB | Y |
+| @terminatorul  | Gigabyte X470 AORUS GAMING 5 WiFi | Arc A770 | 16GB | N | BIOS officially supports ReBar on Zen 3 but not Zen 2 which needs this module
+| @Divin1ty666  | ASUS Z97-DELUXE | RX 6700 XT | 16GB | Y |
+| @Phil-Libra | ASUS Z170-DELUXE | Arc A380 | 8GB | Y |
+| @markmark2009 | ASUS X99-DELUXE | RTX 3080 Ti | 16GB | Y |
+| @dsanke | ASUS Z170-DELUXE | RTX 3080 | 16GB | Y |
+| @knasiotis | ASUS X99-DELUXE | RTX 3060 Ti | 16GB | Y
+| @RafaelDiasCampos | ASRock X99 Extreme4 | RTX 3070 Ti | 8GB | N |
+| @triple-octopus | MSI Z270 GAMING M5 | RTX 3080 Ti | 16GB | Y |
+| Adiel235 (win-raid) | Gigabyte B365M Aorus Elite | RTX 3060 Ti | 8GB | N | Have to connect iGPU to HDMI or won't boot
+| 68k-dude (win-raid) | ASUS MAXIMUS VIII GENE (Z170) | Arc A770 | 16GB | Y
+| @dsanke  | ASUS Z170-A | RX 5600 XT | 8GB | Y | Sleep doesn't work because of 5600 XT override. Works with other GPUs
+| @originalm19 | ASUS P8H61-M LX2 R2.0 | RX 6600M | 8GB | Y 
+| @Koekieezz | Gigabyte H77-DS3H | RX 590 GME | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). RTX 3060 Ti also works
+| @dsanke | MSI B150M PRO-VDH | RTX 3080 | 16GB | N 
+| @necr0n | ASUS Z170-P | RTX 3090 | 32GB | Y
+| @dsanke | ASUS H110M-K | RTX 3080 | 16GB | Y
+| @JonasGMorsch | Huananzhi X99-F8 | RTX 3060 Ti | 16GB | N | RX 580 2048SP also works
+| @terryjx | ASUS X99M-WS | RTX A6000 | 64GB | Y
+| @aschor | ASRock X99 Taichi | RTX 3090 | 32GB | Y | Have to disable **Above 4G Decoding Patch** in setup
+| @GhoSt-1992 | Asus Maximus VIII Hero (Z170) | RX 480 | 8GB | Y
+| @Nutst3r | ASUS X99-A | RX 6600 | 8GB | Y
+| @VictorS333 | Huananzhi X79 "Green" | RX 580 | 8GB | N
+| @FusionDragon | Gigabyte Aorus B550M Pro-P (rev 1.0) | RX 5600 XT | 8GB | N | Efiflash only works on BIOS F13 and lower
+| @robert789011 | MSI Z97 Gaming 3 | RX 6800 | 16GB | N
+| @SiliconExarch | ASUS X99-S | RTX 3070 | 8GB | Y
+| @therealRandomGenericDude | Supermicro X9DRI-LN4F | Arc A380 | 8GB | N | Had to use MMTool to insert the module
+| @Feyd1364 | Asus Maximus VIII Hero (Z170) | RTX 4070 Ti | 16GB | Y
+| @dsanke | MSI C236M WORKSTATION | Xe DG1 | 4GB | N | Rebar On is required to boot with this GPU
+| @kpwsyang | ASUS H170M-PLUS | RX 480 | 8GB | Y |
+| @brafLake | ASUS EX-B150M-V3 | RX 6600M | 8GB | Y
+| @LordAdo96 | Gigabyte B450 Aorus M | RX 580 | 8GB | N | Officially supports rebar only with Zen3 CPU
+| @Aushyro | ASUS Z170-E | RX 590 | 8GB | Y |
+| @limyz | ASRock H77 Pro4-M | RTX 3080 | 16GB | Y |  Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
+| @Rubio85 | Gigabyte AX370M-DS3H | RX 6700 XT | 16GB | N | Have to use [Flashrom DOS](https://winraid.level1techs.com/t/tool-flashrom-v1-2-dos-amd/36544) to flash
+| @Briggzy125 | MSI Z170-A PRO | RX 6650 XT | 8GB | Y | Had to use MMTool
