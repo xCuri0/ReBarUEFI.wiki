@@ -4,7 +4,7 @@ You can find the firmware modification guide starting with [Adding FFS module](h
 
 If you're having any problems after successfully doing all the required modifications see [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)).
 
-## List of tested motherboards
+## List of tested motherboards (copied from [#11](https://github.com/xCuri0/ReBarUEFI/issues/11))
 | User  | Motherboard | GPU | BAR size tested | UEFIPatch req (Y/N) | Notes |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | @xCuri0 | Gigabyte B75M-D3H | RX 580 8GB | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
