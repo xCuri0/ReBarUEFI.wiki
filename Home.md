@@ -5,6 +5,9 @@ You can find the firmware modification guide starting with [Adding FFS module](h
 If you're having any problems after successfully doing all the required modifications see [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) before opening an issue.
 
 ## List of tested motherboards (copied from [#11](https://github.com/xCuri0/ReBarUEFI/issues/11))
+<details>
+  <summary>Click to expand</summary>
+
 | User  | Motherboard | GPU | BAR size tested | UEFIPatch req (Y/N) | Notes |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | @xCuri0 | Gigabyte B75M-D3H | RX 580 8GB | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
@@ -63,3 +66,4 @@ If you're having any problems after successfully doing all the required modifica
 | @limyz | ASRock H77 Pro4-M | RTX 3080 | 16GB | Y |  Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
 | @Rubio85 | Gigabyte AX370M-DS3H | RX 6700 XT | 16GB | N | Have to use [Flashrom DOS](https://winraid.level1techs.com/t/tool-flashrom-v1-2-dos-amd/36544) to flash
 | @Briggzy125 | MSI Z170-A PRO | RX 6650 XT | 8GB | Y | Had to use MMTool
+</details>
