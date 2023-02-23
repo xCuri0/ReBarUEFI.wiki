@@ -35,3 +35,7 @@ ReBarUEFI can be used to enable full 8GB BAR with RX 5600 XT even on motherboard
 
 ## Windows won't boot after disabling CSM
 You need to [convert your legacy MBR installation to UEFI GPT](https://www.windowscentral.com/how-convert-mbr-disk-gpt-move-bios-uefi-windows-10).
+
+## Do I need a BAR size larger than VRAM ?
+Not sure why this question often is asked but you only need a BAR size that fits all your VRAM. So 8GB is enough for 8GB VRAM and 16GB is enough for 12GB VRAM. GPUs also don't typically support BARs more than what's needed to fit all their VRAM
+
