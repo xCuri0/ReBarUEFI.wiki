@@ -39,3 +39,8 @@ You need to [convert your legacy MBR installation to UEFI GPT](https://www.windo
 ## Do I need a BAR size larger than VRAM ?
 Not sure why this question often is asked but you only need a BAR size that fits all your VRAM. So 8GB is enough for 8GB VRAM and 16GB is enough for 12GB VRAM. GPUs also don't typically support BARs more than what's needed to fit all their VRAM
 
+## Stutters on Ryzen system
+See [https://gitlab.freedesktop.org/drm/amd/-/issues/1864](https://gitlab.freedesktop.org/drm/amd/-/issues/1864). It's a firmware bug currently there is no fix for it.
+
+## LGA1151 system won't POST or displays graphical corruption even after patching
+See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just use a BAR size of 4GB or larger
