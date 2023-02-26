@@ -43,4 +43,4 @@ Not sure why this question often is asked but you only need a BAR size that fits
 See [https://gitlab.freedesktop.org/drm/amd/-/issues/1864](https://gitlab.freedesktop.org/drm/amd/-/issues/1864). It's a firmware bug currently there is no fix for it.
 
 ## LGA1151 system won't POST or displays graphical corruption even after patching
-See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just use a BAR size of 4GB or larger
+See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just use a BAR size of 4GB or larger.
