@@ -112,7 +112,7 @@ If you're **unable to boot Windows or have non functioning GPU with 4G Decoding 
 ## Extracting DSDT (Skylake and up)
 </summary>
 
-1. Use **UEFITool NE** to extract body from raw section of the **DsdtAsl** module to **DSDT.aml**.
+1. Use **UEFITool NE** to extract body from raw section of the **DsdtAsl** (GUID ```C118F50D-391D-45F4-B3D3-11BC931AA56D```) module to **DSDT.aml**.
 
 4. Use ```iasl DSDT.aml``` to decompile the DSDT to **DSDT.dsl**. You can download iasl for Windows from [ACPICA](https://www.acpica.org/downloads) or on Ubuntu from ```acpica-tools```.
 </details>
