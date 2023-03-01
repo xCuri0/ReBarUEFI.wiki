@@ -89,6 +89,12 @@ If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEF
 # DSDT broken 4G Decoding fix (Haswell and up)
 If you're **unable to boot Windows or have non functioning GPU with 4G Decoding on** then this modification will be required. Usually this issue is on ASRock boards.
 
+<details>
+<summary>
+
+## Extracting DSDT (Haswell)
+</summary>
+
 1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work
 
 ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
@@ -97,7 +103,20 @@ If you're **unable to boot Windows or have non functioning GPU with 4G Decoding 
 
 3. Run ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDT.aml```. This will extract the compiled DSDT from AmiBoardInfo to **DSDT.aml**
 
+</details>
+
+
+<details>
+<summary>
+
+## Extracting DSDT (Skylake and up)
+</summary>
+
+1. Use **UEFITool NE** to extract body from raw section of the **DsdtAsl** module to **DSDT.aml**.
+
 4. Use ```iasl DSDT.aml``` to decompile the DSDT to **DSDT.dsl**. You can download iasl for Windows from [ACPICA](https://www.acpica.org/downloads) or on Ubuntu from ```acpica-tools```.
+</details>
+
 
 5. Rename **DSDT.dsl** to **DSDTMod.dsl** and open it in a text editor. Search for ```DWordMemory``` and you should find multiple entries like this
 
@@ -172,10 +191,30 @@ Add the following below it
 
 6. Compile the modified DSDT by running ```iasl DSDTMod.dsl```. If iasl reports any errors you will have to manually fix them.
 
+<details>
+<summary>
+
+## Replacing DSDT with modified (Haswell)
+</summary>
+
 7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original.
 
 8. Use UEFITool (non NE) to replace body on AmiBoardInfo with our new **AmiBoardInfoMod.efi**
 ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
+
+</details>
+
+<details>
+<summary>
+
+## Replacing DSDT with modified (Skylake and up)
+</summary>
+
+7. Using **UEFITool NE** find the **File GUID** of **DsdtAsl**, in this case it is **C118F50D-391D-45F4-B3D3-11BC931AA56D**
+![image](https://user-images.githubusercontent.com/29529557/222205184-1a8e4e53-352c-4650-a2c8-f295cd85c2ea.png)
+
+8. Search for that GUID in **UEFITool (non NE)** and replace body on the **Raw section** with **DSDTMod.aml**
+</details>
 
 **Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
 
