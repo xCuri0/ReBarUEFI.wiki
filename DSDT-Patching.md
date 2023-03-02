@@ -154,7 +154,7 @@ After the last one add the following
                     0x0000000000010000, // Length
                     ,, _YAF, AddressRangeMemory, TypeStatic)
 ```
-Next search for ```M1LEN``` and you should find something like this
+Next search for ```M1LN``` and you should find something like this
 ```
                 If ((PM0H == One))
                 {
