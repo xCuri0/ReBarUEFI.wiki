@@ -229,6 +229,9 @@ Most DSDT compilation errors can be solved easily but I've added these common on
 ### _HID suffix must be all hex digits (GH)
 Replace ```ABCDEFGH``` with ```ABCDEFFF``` in the line it says.
 
+### syntax error, unexpected '}'
+Go to the line it mentions and remove the previous lines containing ```Arg```
+
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out
 
