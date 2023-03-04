@@ -44,3 +44,6 @@ See [https://gitlab.freedesktop.org/drm/amd/-/issues/1864](https://gitlab.freede
 
 ## LGA1151 system won't POST or displays graphical corruption even after patching
 See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just use a BAR size of 4GB or larger.
+
+## LGA1151 system won't POST with 4GB+ BAR even after patching
+Connect monitor to iGPU, for some reason the BIOS doesn't detect displays connected to 64-bit BAR GPU and won't POST. Once OS boots the GPU will start outputting so you can just use a dummy connector on the iGPU too.
