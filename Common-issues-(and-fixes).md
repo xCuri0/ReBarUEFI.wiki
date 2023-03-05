@@ -42,6 +42,12 @@ Not sure why this question often is asked but you only need a BAR size that fits
 ## Stutters on Ryzen system
 See [https://gitlab.freedesktop.org/drm/amd/-/issues/1864](https://gitlab.freedesktop.org/drm/amd/-/issues/1864). It's a firmware bug currently there is no fix for it.
 
+## Can't flash modified BIOS on Ryzen system
+Make sure that you have done [hex edit](https://winraid.level1techs.com/t/flashing-gigabyte-while-avoiding-invalid-bios-image/31185/350), this is required on some Intel Gigabyte motherboards too.
+
+If it still doesn't flash then downgrade BIOS to a version with AGESA before 1.2.0.0. You can then flash a modified BIOS of latest version (with hex edit too) without any issues. Thanks [@Koekieezz](https://github.com/Koekieezz) for figuring this out.
+
+
 ## LGA1151 system won't POST or displays graphical corruption even after patching
 See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just use a BAR size of 4GB or larger.
 
