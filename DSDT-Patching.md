@@ -243,6 +243,7 @@ If DSDT still isn't small enough you can try
 * Remove device ```BAT0``` / ```BAT1``` / ```BAT2```
 * Remove device ```DOCK```
 * Remove device ```LID0```
+* Remove ```SLIC``` string if you don't use SLI
 
 
 
