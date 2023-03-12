@@ -235,6 +235,8 @@ Go to the line it mentions and remove the previous lines containing ```Arg```
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out.
 
+![image](https://user-images.githubusercontent.com/29529557/215836600-66668a90-50bb-47eb-9221-ef536fb3ad71.png)
+
 If DSDT still isn't small enough you can try
 
 * Remove all ```ADBG``` lines
@@ -242,6 +244,5 @@ If DSDT still isn't small enough you can try
 * Remove device ```DOCK```
 * Remove device ```LID0```
 
-![image](https://user-images.githubusercontent.com/29529557/215836600-66668a90-50bb-47eb-9221-ef536fb3ad71.png)
 
 
