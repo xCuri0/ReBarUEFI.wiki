@@ -1,4 +1,4 @@
-Typically you should be able to flash the modified BIOS file as usual. However some motherboards do have workaounds that are needed
+Typically you should be able to flash the modified BIOS file as usual. However some motherboards do have workarounds that are needed
 
 See [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627) on win-raid forum for more information on flashing modified BIOS
 
