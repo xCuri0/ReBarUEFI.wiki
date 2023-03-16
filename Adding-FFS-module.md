@@ -3,7 +3,7 @@ UEFITool non-NE: [https://github.com/LongSoft/UEFITool/releases/tag/0.28.0](http
 
 ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCuri0/ReBarUEFI/releases)
 
-Start by getting a copy of your motherboard BIOS, you can often find in on the manufacturer's website and it's recommend to use the latest. FYI the words BIOS, UEFI and firmware are used interchangably throughout this guide as they all refer to the same thing.
+Start by getting a copy of your motherboard BIOS, you can often find it on the manufacturer's website and it's recommend to use the latest. FYI the words BIOS, UEFI and firmware are used interchangeably throughout this guide as they all refer to the same thing.
 
 ## UEFITool method (recommended)
 1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules.
