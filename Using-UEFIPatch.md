@@ -15,7 +15,10 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 ![image](https://user-images.githubusercontent.com/29529557/203281707-0b6f923a-c03a-42f9-849a-574def9a7e12.png)
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell. It should look something like below the patches will differ depending on your BIOS
 ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
-4. You'll get a new file created with **.patched** as the extension which you can flash **if you don't have any pad file issues**.
+
+**If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)**
+
+4. You'll get a new file created with **.patched** as the extension.
 
 ### Checking for pad file issue
 UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified region in UEFITool.
@@ -39,14 +42,8 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 3. Click **Replace**. Repeat this for the other patched .ffs module(s) and be careful not be mix them up.
 
-4. Click **Save Image As** to save the modified BIOS. You can then flash the BIOS file which should work.
+4. Click **Save Image As** to save the modified BIOS.
 
-If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627).
-
-See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after you've flashed the modified BIOS.
+## Continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)
 
 Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering this workaround for the pad file issue.
-
-
-
-

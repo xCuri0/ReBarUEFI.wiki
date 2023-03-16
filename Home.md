@@ -1,6 +1,6 @@
 Welcome to the ReBarUEFI wiki, here you will find guides for adding the module along with the various modifications required on some motherboards for full functionality.
 
-You can find the firmware modification guide starting with [Adding FFS module](https://github.com/xCuri0/ReBarUEFI/wiki/Adding-FFS-module). After you've flashed the modified firmware and enabled 4G Decode/disabled CSM you will need to run **ReBarState** to enable rebar.
+You can find the firmware modification guide starting with [Adding FFS module](https://github.com/xCuri0/ReBarUEFI/wiki/Adding-FFS-module).
 
 If you're having any problems after successfully doing all the required modifications see [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) before opening an issue.
 <details>
@@ -19,8 +19,8 @@ If you're having any problems after successfully doing all the required modifica
 | @dabm-git | Huananzhi X99-TF | Vega 64 | 8GB | N |
 | @Tokobotenkai  | ASUS Z97-Pro | Arc A770 | 16GB | Y |
 | @cursemex | ASUS MAXIMUS VII HERO (Z97) | RX 6700 XT | 16GB | Y | 16GB BAR doesn't work with 32GB RAM |
-| @val3nt33n  | ASUS Z97i-Plus | Arc A750 | 8GB | Y | 
-| @Mak3rde  | ASUS X99-A II | RX 6950 XT | 16GB | Y | 
+| @val3nt33n  | ASUS Z97i-Plus | Arc A750 | 8GB | Y |
+| @Mak3rde  | ASUS X99-A II | RX 6950 XT | 16GB | Y |
 | @LatiosAeon  | ASUS Z170-WS | Arc A770 | 16GB | Y |
 | @LatiosAeon  | ASUS Z170 Sabertooth MARK 1 | Arc A770 | 16GB | Y |
 | @kodekq | ASUS Z170-A | RX 5700 XT | 8GB | Y |
@@ -43,9 +43,9 @@ If you're having any problems after successfully doing all the required modifica
 | [Adiel235 (win-raid)](https://winraid.level1techs.com/u/adiel235) | Gigabyte B365M Aorus Elite | RTX 3060 Ti | 8GB | N | Have to connect iGPU to HDMI or won't boot
 | [68k-dude (win-raid)](https://winraid.level1techs.com/u/68k-dude) | ASUS MAXIMUS VIII GENE (Z170) | Arc A770 | 16GB | Y
 | @dsanke  | ASUS Z170-A | RX 5600 XT | 8GB | Y | Sleep doesn't work because of 5600 XT override. Works with other GPUs
-| @originalm19 | ASUS P8H61-M LX2 R2.0 | RX 6600M | 8GB | Y 
+| @originalm19 | ASUS P8H61-M LX2 R2.0 | RX 6600M | 8GB | Y
 | @Koekieezz | Gigabyte H77-DS3H | RX 590 GME | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). RTX 3060 Ti also works
-| @dsanke | MSI B150M PRO-VDH | RTX 3080 | 16GB | N 
+| @dsanke | MSI B150M PRO-VDH | RTX 3080 | 16GB | N
 | @necr0n | ASUS Z170-P | RTX 3090 | 32GB | Y
 | @dsanke | ASUS H110M-K | RTX 3080 | 16GB | Y
 | @JonasGMorsch | Huananzhi X99-F8 | RTX 3060 Ti | 16GB | N | RX 580 2048SP also works
@@ -69,7 +69,7 @@ If you're having any problems after successfully doing all the required modifica
 | @Briggzy125 | MSI Z170-A PRO | RX 6650 XT | 8GB | Y | Had to use MMTool
 | @newborn2010 | ASRockRack WC621D8A-2T | RTX A4000 | 32GB | N
 | @rekh127 | ASUS Maximus IX Hero (Z270) | RX 5700 XT | 8GB | Y | Arc A750 also works
-| @pnrxtx | ASRock Z170 Extreme4 | RX 6800 XT | 16GB | 
+| @pnrxtx | ASRock Z170 Extreme4 | RX 6800 XT | 16GB |
 | @sears-s | ASUS Z170-AR | Arc A380 | 8GB | Y |
 | @MissBendy | MSI B150M Bazooka Plus | RX 6600 XT | 8GB | Y |
 | @matrixchanger | Asus Maximus V Gene (Z77) | RX 580 | 8GB | Y |

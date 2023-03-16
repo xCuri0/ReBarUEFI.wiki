@@ -1,8 +1,9 @@
 #### Downloads
-UEFITool non-NE: [https://github.com/LongSoft/UEFITool/releases/tag/0.28.0](https://github.com/LongSoft/UEFITool/releases/tag/0.28.0) 
+UEFITool non-NE: [https://github.com/LongSoft/UEFITool/releases/tag/0.28.0](https://github.com/LongSoft/UEFITool/releases/tag/0.28.0)
 
 ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCuri0/ReBarUEFI/releases)
 
+Start by getting a copy of your motherboard BIOS, you can often find in on the manufacturer's website and it's recommend to use the latest. FYI the words BIOS, UEFI and firmware are used interchangably throughout this guide as they all refer to the same thing.
 
 ## UEFITool method (recommended)
 1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules.
@@ -20,11 +21,9 @@ ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCur
 
    ![image](https://user-images.githubusercontent.com/29529557/206867112-8cfe77c6-e306-435f-b16a-bc0a6d96abbc.png)
 
-5.  **File -> Save image file** to save your modified BIOS. Your BIOS probably still needs to be patched before flashing so continue to [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch).
+5.  **File -> Save image file** to save your modified BIOS.
 
-If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627).
-
-See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after flashing the modified BIOS.
+## Continue to the next step [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch).
 
 ## MMTool method
 **Only use if UEFITool method doesn't work for you**
@@ -39,14 +38,9 @@ See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-
 
     ![image](https://user-images.githubusercontent.com/29529557/212247809-24c4d77c-9f1d-495b-9b03-3de2e5443a2f.png)
 
-4. Click **Insert** and the module should be added. You can now use **Save Image as..** to save the modified BIOS. Your BIOS probably still needs to be patched before flashing so continue to [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch).
+4. Click **Insert** and the module should be added. You can now use **Save Image as..** to save the modified BIOS.
 
     ![image](https://user-images.githubusercontent.com/29529557/212248283-a5617984-0555-4d4a-be68-2f57c9c996b7.png)
 
-If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627).
 
-See [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if you're having any issues after flashing the modified BIOS.
-
-
-
-
+## Continue to the next step [Using UEFIPatch](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch).

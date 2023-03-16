@@ -1,3 +1,10 @@
+DSDT Patching is required only on the following motherboards.
+
+* Sandy/Ivy Bridge motherboards which have applied UEFIPatch
+* ASRock Haswell/Broadwell and Skylake/Kabylake because these often come with broken DSDT for 4G decoding
+
+**If you do not have a motherboard which requires DSDT patching you can skip to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)**
+
 # Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
 
@@ -12,7 +19,7 @@ Open Device Manager, select **View -> Resources by Type** and expand **Large Mem
 ### Linux
 Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fffffffff``` then DSDT modification isn't required.
 ```
-☁  ~  sudo dmesg | grep "root bus resource" 
+☁  ~  sudo dmesg | grep "root bus resource"
 [    0.161520] pci_bus 0000:00: root bus resource [bus 00-3e]
 [    0.161522] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
 [    0.161523] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
@@ -23,7 +30,7 @@ Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fff
 
 ## DSDT Modification
 
-1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work
+1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the patched BIOS image created in the previous step**
 
 ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
@@ -52,7 +59,7 @@ Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fff
                     M2MX = ((M2MN + M2LN) - One)
 ```
 
-Change it to something like the following. If you have a Haswell and newer (39 bit) or HEDT/server system (not sure about these I think 40 bit) you'd want to replace ```0x0000000FFFFFFFFF``` with the amount of physical address space bits your CPU supports. You can calculate it with **(2^cpubits) - 1** converted to hex. ```/proc/cpuinfo``` will tell you the amount of physical address space bits on Linux. On Windows you can find it using HWiNFO64 -> Central Processor -> Memory Ranges -> Maximum Physical Address Size.
+Change it to something like the following.
 
 ```
                     CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
@@ -69,7 +76,7 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 		    {
 		        M2MN = 0x0000000100000000
 		    }
-					
+
 	            M2LN = (M2MX - M2MN) + One
 ```
 
@@ -82,9 +89,9 @@ Change it to something like the following. If you have a Haswell and newer (39 b
 
 **Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
 
-9. Flash the modified BIOS and you should be able to boot Windows without any problems.
+9. Save the modified BIOS
 
-If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
+## Continue to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)
 
 # DSDT broken 4G Decoding fix (Haswell and up)
 If you're **unable to boot Windows or have non functioning GPU with 4G Decoding on** then this modification will be required. Usually this issue is on ASRock boards.
@@ -95,7 +102,7 @@ If you're **unable to boot Windows or have non functioning GPU with 4G Decoding 
 ## Extracting DSDT (Haswell)
 </summary>
 
-1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work
+1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the patched BIOS image created in the previous step**
 
 ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
@@ -112,7 +119,7 @@ If you're **unable to boot Windows or have non functioning GPU with 4G Decoding 
 ## Extracting DSDT (Skylake and up)
 </summary>
 
-1. Use **UEFITool NE** to extract body from raw section of the **DsdtAsl** (GUID ```C118F50D-391D-45F4-B3D3-11BC931AA56D```) module to **DSDT.aml**.
+1. Use **UEFITool NE** to extract body from raw section of the **DsdtAsl** (GUID ```C118F50D-391D-45F4-B3D3-11BC931AA56D```) module to **DSDT.aml**. **Make sure to use the patched BIOS image created in the previous step**
 
 4. Use ```iasl DSDT.aml``` to decompile the DSDT to **DSDT.dsl**. You can download iasl for Windows from [ACPICA](https://www.acpica.org/downloads) or on Ubuntu from ```acpica-tools```.
 </details>
@@ -175,7 +182,7 @@ Add the following below it
                 CreateQWordField (BUF0, \_SB.PCI0._YAF._MAX, M2MX)  // _MAX: Maximum Base Address
 
                 // 39-bit for Haswell and up
-                M2MX = 0x8000000000 - One 
+                M2MX = 0x8000000000 - One
                 If ((TUUD >= 0x1000))
                 {
                     M2MN = (TUUD << 0x14)
@@ -218,10 +225,9 @@ Add the following below it
 
 **Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
 
-9. Flash the modified BIOS and you should be able to boot Windows without any problems.
+9. Save the modified BIOS
 
-If you're having issues flashing BIOS see [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
-
+## Continue to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)
 
 ## Common DSDT errors and fixes
 Most DSDT compilation errors can be solved easily but I've added these common ones here.
