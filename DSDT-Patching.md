@@ -8,8 +8,8 @@ DSDT Patching is required only on the following motherboards.
 # Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
 
-### Checking if patching is required (Sandy/Ivy Bridge desktop)
-Make sure 4G decode is enabled before doing the following.
+## Checking if patching is required
+Make sure 4G decoding is enabled before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option.
 
 ### Windows
 Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your Pci Bus range ends at ```FFFFFFFFF``` then DSDT modification isn't required.
@@ -95,6 +95,15 @@ Change it to something like the following.
 
 # DSDT broken 4G Decoding fix (Haswell and up)
 If you're **unable to boot Windows or have non functioning GPU with 4G Decoding on** then this modification will be required. Usually this issue is on ASRock boards.
+
+## Checking if patching is required
+Make sure **4G decoding is enabled** before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option. **If you are unable to boot into OS with 4G Decoding enabled then patching is required**
+
+### Windows
+Open Device Manager and select **View -> Resources by Type**. If you have **Large Memory** then this isn't needed. 
+
+### Linux
+Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus resource is larger than ```0xffffffff```, if so then this isn't needed.
 
 <details>
 <summary>
