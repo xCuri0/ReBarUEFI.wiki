@@ -20,7 +20,7 @@ Use M-Flash, BIOS Flashback or Flashrom. M-Flash may cause issues on Sandy/Ivy B
 ## Can't flash modified BIOS on Ryzen system
 Downgrade BIOS to a version with AGESA before 1.2.0.0 since it and newer block modified BIOS flashing for security reasons. You can then flash a modified BIOS with latest AGESA version without any issues.
 
-Most information on this page was taken from [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627) which might contain additional information.
+Most stuff on this page was taken from [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627) which might contain additional information.
 
 Thanks [@Koekieezz](https://github.com/Koekieezz) for helping with this guide.
 
