@@ -30,7 +30,7 @@ Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fff
 
 ## DSDT Modification
 
-1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the patched BIOS image created in the previous step**
+1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the patched BIOS image created in the previous step**. If your module is called AmiBoardInfo2 then use the other DSDT extracting method for Skylake+ not this
 
 ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
