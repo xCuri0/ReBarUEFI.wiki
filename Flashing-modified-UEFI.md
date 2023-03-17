@@ -15,7 +15,7 @@ Use BIOS Flashback to flash the modified BIOS
 Use ASRock Instant Flash or Flashrom
 
 ## MSI
-Use M-Flash, BIOS Flashback or Flashrom
+Use M-Flash, BIOS Flashback or Flashrom. M-Flash may cause issues on Sandy/Ivy Bridge Intel motherboards
 
 ## Can't flash modified BIOS on Ryzen system
 Downgrade BIOS to a version with AGESA before 1.2.0.0 since it and newer block modified BIOS flashing for security reasons. You can then flash a modified BIOS with latest AGESA version without any issues.
