@@ -1,9 +1,28 @@
-Typically you should be able to flash the modified BIOS file as usual. However some motherboards do have workarounds that are needed
+# Flashing modified UEFI
+Typically you should be able to flash the modified BIOS file as usual. However some motherboards do have workarounds that are needed.
 
-See [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627) on win-raid forum for more information on flashing modified BIOS
+**It's recommended that you have a hardware BIOS flasher such as CH341A in-case the modified BIOS doesn't work especially if your motherboard doesn't support dual BIOS. It's also recommended that you take a backup of your BIOS before flashing so that you can restore it with hardware flasher and keep MAC address, serial number, etc if anything goes wrong**
+
+**If you are using Flashrom or hardware flasher make sure to start with dumped BIOS image as base instead of the version on manufacturer website otherwise you may lose MAC address, serial number, etc**
+
+## Gigabyte
+Use Qflash to flash modified BIOS. If Qflash gives an error then see [Flashing Gigabyte while avoiding “Invalid BIOS image”](https://winraid.level1techs.com/t/flashing-gigabyte-while-avoiding-invalid-bios-image/31185#msg24127)
+
+## ASUS
+Use BIOS Flashback to flash the modified BIOS
+
+## ASRock
+Use ASRock Instant Flash or Flashrom
+
+## MSI
+Use M-Flash, BIOS Flashback or Flashrom
 
 ## Can't flash modified BIOS on Ryzen system
-Downgrade BIOS to a version with AGESA before 1.2.0.0. You can then flash a modified BIOS of latest version without any issues. Thanks [@Koekieezz](https://github.com/Koekieezz) for figuring this out.
+Downgrade BIOS to a version with AGESA before 1.2.0.0 since it and newer block modified BIOS flashing for security reasons. You can then flash a modified BIOS with latest AGESA version without any issues.
+
+Most information on this page was taken from [[Guide] How to flash a modded AMI UEFI BIOS](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627) which might contain additional information.
+
+Thanks [@Koekieezz](https://github.com/Koekieezz) for helping with this guide.
 
 # After flashing modified BIOS
 1. Enable 4G decoding and disable CSM. If you cannot find the option see [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding).
@@ -18,7 +37,7 @@ In most cases you should be able to use ```32``` (unlimited) without issues but 
 
 3. After rebooting you should get a message saying ```Your hardware settings have changed``` if you're using Windows. You will need to reboot again like it says for Resizable BAR to activate.
 
-4. Resizable BAR should now be working. You can verify by checking your GPU control panel and GPU-Z. Older AMD GPUs need a registry edit to enable Resizable BAR which you can follow [How do I enable Resizable BAR on an unsupported AMD GPUs ?](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)#how-do-i-enable-resizable-bar-on-unsupported-amd-gpus-)
+4. Resizable BAR should now be working. You can verify by checking your GPU control panel and GPU-Z. Older AMD GPUs need a registry edit to enable Resizable BAR which you can follow [How do I enable Resizable BAR on an unsupported AMD GPU ?](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)#how-do-i-enable-resizable-bar-on-unsupported-amd-gpus-)
 ![image](https://user-images.githubusercontent.com/29529557/225568640-c0d5f411-e9be-495b-afe2-b66d20086b5c.png)
 
 See [Common Issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if it still doesn't work. If your system won't boot after enabling Resizable BAR you can clear CMOS to disable it and then try a smaller size such as 14 (16GB) or 13 (8GB).
