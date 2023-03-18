@@ -50,3 +50,9 @@ Connect monitor to iGPU, for some reason the BIOS doesn't detect displays connec
 
 ## Can't boot Windows or GPU gives error in Device Manager
 Make sure to following [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) guide
+
+## Can I use this without 4G Decoding ?
+Yes but you will likely be limited to 1GB BAR size. You can **reduce the TOLUD option** in your BIOS to free up more space for PCI BARs, this might make even 2GB BAR work but that's the largest you can get without 4G Decoding.
+
+## Is **Memory Remap** in the same as 4G Decoding ?
+It isn't and you should leave **Memory Remap** at the default setting.
