@@ -97,7 +97,7 @@ Change it to something like the following.
 If you're **unable to boot Windows or have non functioning GPU with 4G Decoding on** then this modification will be required. Usually this issue is on ASRock boards.
 
 ## Checking if patching is required
-Make sure **4G decoding is enabled** before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option. **If you are unable to boot into OS with 4G Decoding enabled then patching is required**
+Make sure **4G decoding is enabled** before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option. **If Windows crashes/freezes on boot logo with 4G Decoding enabled then patching is required**
 
 ### Windows
 Open Device Manager and select **View -> Resources by Type**. If you have **Large Memory** then this isn't needed. 
