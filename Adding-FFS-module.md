@@ -10,12 +10,18 @@ Start by getting a copy of your motherboard BIOS, you can often find it on the m
 2. **File -> Search** and search for ```PciBus```. Make sure Unicode is selected.
 ![image](https://user-images.githubusercontent.com/29529557/206865882-01d10fa5-efeb-4dff-aee9-3b6850827e9b.png)
 
-   It should find the **PciBus** module, double click it to go to the module. If it doesn't then try doing a **Body only** **GUID** search of ```CF8034BE``` and click through the results **PciBus** should be one of them.
+   It should find the **PciBus** module, double click it to go to the module. 
 
    ![image](https://user-images.githubusercontent.com/29529557/206866431-f7cd86ac-eec1-4fa6-b4fe-1271092835d4.png)
 
+   If it doesn't then try doing a **Header only** **GUID** search for ```3C1DE39F-D207-408A-AACC-731CFB7F1DD7``` and the result should be **PciBus** even if it may not display the module name.
+
+   ![image](https://user-images.githubusercontent.com/29529557/226792625-e882311e-f6e9-43e5-9e2b-d71aad3f21ca.png)
+
+
 3. Scroll to the end of the volume that the **PciBus** module **DXE driver** is located in. Right click on the last module and select **Insert after**. Pick the **ReBarDxe.ffs** file that you downloaded and click **Open**.
-![image](https://user-images.githubusercontent.com/29529557/206866972-c4ce9c9d-d2e4-49ad-bcea-219acc5e2de2.png).
+
+    ![image](https://user-images.githubusercontent.com/29529557/206866972-c4ce9c9d-d2e4-49ad-bcea-219acc5e2de2.png).
 
 4. You should see the **ReBarDxe** module added.
 
