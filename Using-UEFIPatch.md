@@ -42,7 +42,7 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 3. Click **Replace**. Repeat this for the other patched .ffs module(s) and be careful not be mix them up.
 
-4. Click **Save Image As** to save the modified BIOS.
+4. Click **Save Image As** to save the modified BIOS. You can verify that the pad files are proper if you want to.
 
 ## Continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)
 
