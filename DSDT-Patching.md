@@ -32,7 +32,7 @@ Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fff
 
 1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the patched BIOS image created in the previous step**.
 
-![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
+    ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
 2. Download [AmiBoardInfoTool](https://github.com/xCuri0/AmiBoardInfoTool/releases). If you're on Linux you will need to build it from source using CMake which also requires that you install the distorm3 development package.
 
@@ -85,7 +85,7 @@ Change it to something like the following.
 7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original.
 
 8. Use UEFITool (non NE) to replace body on AmiBoardInfo with our new **AmiBoardInfoMod.efi**
-![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
+    ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
 
 **Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
 
@@ -113,7 +113,7 @@ Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus res
 
 1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the patched BIOS image created in the previous step**. **If your module is called AmiBoardInfo2 then use the other DSDT modifying method for Skylake+ not this**
 
-![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
+    ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
 2. Download [AmiBoardInfoTool](https://github.com/xCuri0/AmiBoardInfoTool/releases). If you're on Linux you will need to build it from source using CMake which also requires that you install the distorm3 development package.
 
@@ -216,7 +216,7 @@ Add the following below it
 7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original.
 
 8. Use UEFITool (non NE) to replace body on AmiBoardInfo with our new **AmiBoardInfoMod.efi**
-![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
+    ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
 
 </details>
 
@@ -227,7 +227,7 @@ Add the following below it
 </summary>
 
 7. Using **UEFITool NE** find the **File GUID** of **DsdtAsl**, in this case it is **C118F50D-391D-45F4-B3D3-11BC931AA56D**
-![image](https://user-images.githubusercontent.com/29529557/222205184-1a8e4e53-352c-4650-a2c8-f295cd85c2ea.png)
+    ![image](https://user-images.githubusercontent.com/29529557/222205184-1a8e4e53-352c-4650-a2c8-f295cd85c2ea.png)
 
 8. Search for that GUID in **UEFITool (non NE)** and replace body on the **Raw section** with **DSDTMod.aml**
 </details>
