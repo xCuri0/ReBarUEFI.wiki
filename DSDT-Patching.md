@@ -1,4 +1,4 @@
-DSDT Patching is required only on the following motherboards.
+### DSDT Patching is required only on the following motherboards.
 
 * Sandy/Ivy Bridge motherboards which have applied UEFIPatch
 * ASRock Haswell/Broadwell and Skylake/Kabylake because these often come with broken DSDT for 4G decoding
