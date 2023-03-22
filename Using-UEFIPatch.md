@@ -12,9 +12,9 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 ### Using UEFIPatch
 1. Download UEFIPatch from [here](https://github.com/LongSoft/UEFITool/releases/tag/0.28.0). As of writing this the latest version is 0.28.0 released in March 2020.
 2. Download [patches.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/patches.txt) and place it into a folder along with UEFIPatch and your BIOS file. It should look something like this
-![image](https://user-images.githubusercontent.com/29529557/203281707-0b6f923a-c03a-42f9-849a-574def9a7e12.png)
+    ![image](https://user-images.githubusercontent.com/29529557/203281707-0b6f923a-c03a-42f9-849a-574def9a7e12.png)
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell. It should look something like below the patches will differ depending on your BIOS
-![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
+    ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
 
 **If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)**
 
@@ -35,10 +35,10 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 1. Open the **patched** BIOS in UEFITool and **Extract as is** the .ffs files of the modules that were patched. You can find these by looking at the patches.txt file and seeing which ones were patched. In this case it is PciBus and PciHostBridge.
 
-![image](https://user-images.githubusercontent.com/29529557/203289102-75d05b46-f662-4abd-bc12-7c219975f9da.png)
+    ![image](https://user-images.githubusercontent.com/29529557/203289102-75d05b46-f662-4abd-bc12-7c219975f9da.png)
 
 2. Open your **unpatched** BIOS in MMTool (click Load Image). Select the module you want to replace and click the **Replace** tab. Click **Browse** and select the patched .ffs file.
-![image](https://user-images.githubusercontent.com/29529557/203290357-771c2f97-b05c-4665-9eb7-cde9b01f21a8.png)
+    ![image](https://user-images.githubusercontent.com/29529557/203290357-771c2f97-b05c-4665-9eb7-cde9b01f21a8.png)
 
 3. Click **Replace**. Repeat this for the other patched .ffs module(s) and be careful not be mix them up.
 
