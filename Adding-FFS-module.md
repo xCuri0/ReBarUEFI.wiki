@@ -7,14 +7,11 @@ Start by getting a copy of your motherboard BIOS, you can often find it on the m
 
 ## UEFITool method (recommended)
 1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules.
-2. **File -> Search** and search for ```PciBus```. Make sure Unicode is selected.
-![image](https://user-images.githubusercontent.com/29529557/206865882-01d10fa5-efeb-4dff-aee9-3b6850827e9b.png)
+2. **File -> Search** and do a **Header only** **GUID** search for ```3C1DE39F-D207-408A-AACC-731CFB7F1DD7```. This is the GUID of the **PciBus** module
 
-   It should find the **PciBus** module, double click it to go to the module. 
+   ![image](https://user-images.githubusercontent.com/29529557/226793312-0ea5041f-4b6d-4e1a-9ed5-17fb858eb512.png)
 
-   ![image](https://user-images.githubusercontent.com/29529557/206866431-f7cd86ac-eec1-4fa6-b4fe-1271092835d4.png)
-
-   If it doesn't then try doing a **Header only** **GUID** search for ```3C1DE39F-D207-408A-AACC-731CFB7F1DD7``` and the result should be **PciBus** even if it may not display the module name.
+   It should show a result like this, this is **PciBus** even if the module name may not display.
 
    ![image](https://user-images.githubusercontent.com/29529557/226792625-e882311e-f6e9-43e5-9e2b-d71aad3f21ca.png)
 
