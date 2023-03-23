@@ -21,7 +21,7 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 4. You'll get a new file created with **.patched** as the extension.
 
 ### Checking for pad file issue
-UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified region in UEFITool.
+UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified volume in UEFITool.
 
 #### Good (non existent pad file or both pad files being same)
 ![image](https://user-images.githubusercontent.com/29529557/203284719-2dd548e3-fc41-48cf-bd6b-b11a3b6b7ea7.png)
