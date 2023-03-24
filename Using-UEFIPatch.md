@@ -13,6 +13,8 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 1. Download UEFIPatch from [here](https://github.com/LongSoft/UEFITool/releases/tag/0.28.0). As of writing this the latest version is 0.28.0 released in March 2020.
 2. Download [patches.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/patches.txt) and place it into a folder along with UEFIPatch and your BIOS file. It should look something like this
     ![image](https://user-images.githubusercontent.com/29529557/203281707-0b6f923a-c03a-42f9-849a-574def9a7e12.png)
+**You don't have to select individual patches in patches.txt, just use it as is.**
+
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell. It should look something like below the patches will differ depending on your BIOS
     ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
 
