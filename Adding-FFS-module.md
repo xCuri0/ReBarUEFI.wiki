@@ -15,8 +15,10 @@ Start by getting a copy of your motherboard BIOS, you can often find it on the m
 
    ![image](https://user-images.githubusercontent.com/29529557/226792625-e882311e-f6e9-43e5-9e2b-d71aad3f21ca.png)
 
+If you don't get any results you can try doing hex search for ```CF8034BE``` or Unicode text search for ```PciBus``` to locate the DXE volume.
 
-3. Scroll to the end of the volume that the **PciBus** module **DXE driver** is located in. Right click on the last module and select **Insert after**. Pick the **ReBarDxe.ffs** file that you downloaded and click **Open**.
+
+3. Scroll to the end of the volume that the **DXE driver** is located in. Right click on the last module and select **Insert after**. Pick the **ReBarDxe.ffs** file that you downloaded and click **Open**.
 
     ![image](https://user-images.githubusercontent.com/29529557/206866972-c4ce9c9d-d2e4-49ad-bcea-219acc5e2de2.png).
 
