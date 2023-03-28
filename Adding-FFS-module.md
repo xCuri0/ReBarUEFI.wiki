@@ -20,7 +20,7 @@ Start by getting a copy of your motherboard BIOS, you can often find it on the m
 
 3. Scroll to the end of the volume that the **DXE driver** is located in. Right click on the last module and select **Insert after**. Pick the **ReBarDxe.ffs** file that you downloaded and click **Open**.
 
-    ![image](https://user-images.githubusercontent.com/29529557/206866972-c4ce9c9d-d2e4-49ad-bcea-219acc5e2de2.png).
+    ![image](https://user-images.githubusercontent.com/29529557/206866972-c4ce9c9d-d2e4-49ad-bcea-219acc5e2de2.png)
 
 4. You should see the **ReBarDxe** module added.
 
