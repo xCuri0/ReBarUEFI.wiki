@@ -37,9 +37,16 @@ Thanks [@Koekieezz](https://github.com/Koekieezz) for helping with this guide.
 
 3. After rebooting you should get a message saying ```Your hardware settings have changed``` if you're using Windows. You will need to reboot again like it says for Resizable BAR to activate.
 
-4. Resizable BAR should now be working. You can verify by checking your GPU control panel and GPU-Z. Older AMD GPUs need a registry edit to enable Resizable BAR which you can follow [How do I enable Resizable BAR on an unsupported AMD GPU ?](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)#how-do-i-enable-resizable-bar-on-unsupported-amd-gpus-)
+## Verifying Resizable BAR is enabled
+You can verify by checking your GPU control panel or GPU-Z. Older AMD GPUs need a registry edit to enable Resizable BAR which you can follow [How do I enable Resizable BAR on an unsupported AMD GPU ?](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)#how-do-i-enable-resizable-bar-on-unsupported-amd-gpus-)
     ![image](https://user-images.githubusercontent.com/29529557/225568640-c0d5f411-e9be-495b-afe2-b66d20086b5c.png)
 
-See [Common Issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if it still doesn't work. If your system won't boot after enabling Resizable BAR you can clear CMOS to disable it and then try a smaller size such as 14 (16GB) or 13 (8GB).
+You can also check GPU-Z Vulkan Memory **Device-Local Host-Visible**.
 
-Many of users of this module are using Intel Arc GPUs so I've also added that you can [fix the high idle consumption](https://www.intel.com/content/www/us/en/support/articles/000092564/graphics.html) by using the same method as [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) to set the ASPM settings to what Intel recommends if your BIOS doesn't show those options.
+![image](https://user-images.githubusercontent.com/29529557/229353969-acfd1225-f2bd-4e47-a322-6d82bcbe6116.png)
+
+Or just run a game/benchmark to see the real world improvement you get.
+
+**See [Common Issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if it still doesn't work. If your system won't boot after enabling Resizable BAR you can clear CMOS to disable it and then try a smaller size such as 14 (16GB) or 13 (8GB).**
+
+**Many of users of this module are using Intel Arc GPUs so I've also added that you can [fix the high idle consumption](https://www.intel.com/content/www/us/en/support/articles/000092564/graphics.html) by using the same method as [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) to set the ASPM settings to what Intel recommends if your BIOS doesn't show those options.**
