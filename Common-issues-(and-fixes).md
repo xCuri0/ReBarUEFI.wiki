@@ -48,6 +48,9 @@ See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just u
 ## LGA1151 system won't POST with 4GB+ BAR even after patching
 Connect monitor to iGPU, for some reason the BIOS doesn't detect displays connected to 64-bit BAR GPU and won't POST. Once OS boots the GPU will start outputting so you can just use a dummy connector on the iGPU too.
 
+## No video output during boot
+Try disabling the **Above 4G Decoding Patch** option, it might be hidden which can still be modified following instructions in the wiki.
+
 ## Can't boot Windows or GPU gives error in Device Manager
 Make sure to following [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) guide
 
