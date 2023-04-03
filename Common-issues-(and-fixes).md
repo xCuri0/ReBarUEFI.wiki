@@ -26,7 +26,7 @@ Windows Registry Editor Version 5.00
 "KMD_EnableReBarForLegacyASIC"=dword:00000001
 ```
 
-**Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**. 4GB BAR causes graphics APIs (DX/Vulkan/OpenGL) to not work on unsupported 4GB cards. Even with <=2GB BAR you might still have some issues in certain games with 4GB cards.
+**Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**. 4GB BAR causes graphics APIs (DX/Vulkan/OpenGL) to not work on unsupported 4GB cards. Even with 1 or 2GB BAR you might still have some issues in certain games with 4GB cards.
 
 ## RX 5600 XT doesn't resume from sleep on Windows
 Set BAR size to **1GB** or lower. This issue is due to a [workaround](https://patchwork.kernel.org/project/dri-devel/patch/20210107175017.15893-5-nirmoy.das@amd.com/) used to get full 8GB BAR on the faulty VBIOS implementation.
