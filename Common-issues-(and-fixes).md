@@ -49,7 +49,7 @@ See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just u
 Connect monitor to iGPU, for some reason the BIOS doesn't detect displays connected to 64-bit BAR GPU and won't POST. Once OS boots the GPU will start outputting so you can just use a dummy connector on the iGPU too.
 
 ## No video output during boot before OS loads
-Try disabling the **Above 4G Decoding Patch** option, it might be hidden which can still be modified by following instructions in [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding).
+Try disabling the **Above 4G Decoding Patch** option, it might be hidden which can still be modified by following instructions in [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding). This is also related to [#4](https://github.com/xCuri0/ReBarUEFI/issues/4)
 
 ## No POST, overclocking not working, etc
 This is caused by corruption from using UEFITool which happens on some firmwares. Redo the guide but use MMTool instead for all steps involving adding/replacing modules so you would use the pad file workaround for all patched modules.
