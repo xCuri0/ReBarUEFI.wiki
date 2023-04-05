@@ -8,7 +8,6 @@ If you're having any problems after successfully doing all the required modifica
 
 ## List of tested motherboards (copied from [#11](https://github.com/xCuri0/ReBarUEFI/issues/11))
 </summary>
-
 | User  | Motherboard | GPU | BAR size tested | UEFIPatch req (Y/N) | Notes |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | @xCuri0 | Gigabyte B75M-D3H | RX 580 8GB | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
@@ -93,4 +92,12 @@ If you're having any problems after successfully doing all the required modifica
 | @kaelso | Jingsha X99 D8 | Arc A770 | 16GB | N
 | @zangliu2077 | Gigabyte Z170-HD3 | RX 5700 XT | 8GB | Y | Need to downgrade my BIOS to F22C first (using Qflash) , then update the BIOS using modded BIOS with ReBAR inside (in this case I'm using modded F22C ). but “Invalid BIOS image” appears when flashing，Use the Efiflash_v0.87_DOS_Mod tool, get into FreeDOS, in the command prompt type in “efiflash NAMEOFBIOS.rom”，then it worked
 | @katapaltes | Gigabyte Z68MA-D2H-B3 | RX 470 8GB | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). Using U1C beta UEFI
+| @cdecaro3 | Gigabyte GA-Z270P-D3 | Arc A770 8GB | 8GB | Y | Needed to use modified Efiflash running from FreeDOS to flash modified BIOS due to Qflash "Invalid bios image" error.
+| @janiss561 | ASUS Z97-P | RX 6600 | 8GB | Y 
+| @RRM5 | Gigabyte AB350 Gaming | RX 6600 | N
+| @u238 | ASUS Z170-A | Arc A750 | 8GB | Y
+| @ravetank | ASUS ROG RAMPAGE V EDITION 10 | RTX 3090 | 32GB | Y
+| @Fenivan | ASUS PRIME A320M-K | RX 6600 | 8GB | N
+| @driehoek91 | ASRock H77 Pro4/MVP | RX 6800 | 16GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). RX 580 8GB also works and OpenCore boots too
+| @400Ferrets | Dell Precision T3610 | RTX 3060 | 8GB | N
 </details>
