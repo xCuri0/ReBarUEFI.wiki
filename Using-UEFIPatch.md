@@ -21,7 +21,7 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 
 **If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)**
 
-4. You'll get a new file created with **.patched** as the extension.
+4. You'll get a new file created with **.patched** as the extension. **This file will be used for the next steps if there isn't pad file issue.**
 
 ### Checking for pad file issue
 UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified volume in UEFITool.
@@ -45,7 +45,9 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 3. Click **Replace**. Repeat this for the other patched .ffs module(s) and be careful not be mix them up.
 
-4. Click **Save Image As** to save the modified BIOS. You can verify that the pad files are proper if you want to.
+4. Click **Save Image As** to save the modified BIOS. **This file will be used for the next steps**. 
+
+You can verify that the pad files are proper if you want to. 
 
 ## Continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)
 
