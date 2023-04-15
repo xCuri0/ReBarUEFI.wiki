@@ -111,7 +111,7 @@ Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus res
 ## Extracting DSDT (Haswell)
 </summary>
 
-1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the patched BIOS image created in the previous step**. **If your module is called AmiBoardInfo2 then use the other DSDT modifying method for Skylake+ not this**
+1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the modified BIOS image created in the previous step**. **If your module is called AmiBoardInfo2 then use the other DSDT modifying method for Skylake+ not this**
 
     ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
@@ -128,7 +128,7 @@ Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus res
 ## Extracting DSDT (Skylake and up)
 </summary>
 
-1. Use **UEFITool NE** to extract body from raw section of the **DsdtAsl** (GUID ```C118F50D-391D-45F4-B3D3-11BC931AA56D```) module to **DSDT.aml**. **Make sure to use the patched BIOS image created in the previous step**
+1. Use **UEFITool NE** to extract body from raw section of the **DsdtAsl** (GUID ```C118F50D-391D-45F4-B3D3-11BC931AA56D```) module to **DSDT.aml**. **Make sure to use the modified BIOS image created in the previous step**
 
 4. Use ```iasl DSDT.aml``` to decompile the DSDT to **DSDT.dsl**. You can download iasl for Windows from [ACPICA](https://www.acpica.org/downloads) or on Ubuntu from ```acpica-tools```.
 </details>
