@@ -36,7 +36,7 @@ UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231)
 ### Pad file issue workaround
 Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UEFITool/UEFIPatch this will be required. Note that this requires MMTool which internal AMI software linking it here will probably result in this repo being DMCAed. You can easily find it online though
 
-1. Open the **patched** BIOS in UEFITool and **Extract as is** the .ffs files of the modules that were patched. You can find these by looking at the patches.txt file and seeing which ones were patched. In this case it is PciBus and PciHostBridge.
+1. Open the **.patched** BIOS in UEFITool and **Extract as is** the .ffs files of the modules that were patched. You can find these by looking at the patches.txt file and seeing which ones were patched. In this case it is PciBus and PciHostBridge.
 
     ![image](https://user-images.githubusercontent.com/29529557/203289102-75d05b46-f662-4abd-bc12-7c219975f9da.png)
 
