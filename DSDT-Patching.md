@@ -245,7 +245,7 @@ Most DSDT compilation errors can be solved easily but I've added these common on
 Replace ```ABCDEFGH``` with ```ABCDEFFF``` in the line it says.
 
 ### Invalid object type for reserved name ^  (_CRS: found Integer, Buffer required)
-Remove the line mentioned.
+Replace ```Return (Zero)``` with ```Return (ToBuffer(Zero))```
 
 ### syntax error, unexpected '}'
 Go to the line it mentions and remove the previous lines containing ```Arg```
