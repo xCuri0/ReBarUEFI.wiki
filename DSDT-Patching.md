@@ -108,7 +108,7 @@ Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus res
 <details>
 <summary>
 
-## Extracting DSDT (Haswell)
+## Extracting DSDT (Haswell/Broadwell)
 </summary>
 
 1. Use UEFITool to extract body from the AmiBoardInfo module. Both NE and the old version will work. **Make sure to use the modified BIOS image created in the previous step**. **If your module is called AmiBoardInfo2 then use the other DSDT modifying method for Skylake+ not this**
@@ -210,7 +210,7 @@ Add the following below it
 <details>
 <summary>
 
-## Replacing DSDT with modified (Haswell)
+## Replacing DSDT with modified (Haswell/Broadwell)
 </summary>
 
 7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original.
