@@ -64,3 +64,6 @@ Yes but you will likely be limited to 1GB BAR size. You can **reduce the TOLUD o
 
 ## Is **Memory Remap** in the same as 4G Decoding ?
 It isn't and you should leave **Memory Remap** at the default setting.
+
+## Can GPU-Z reporting of 4G decode or CSM be trusted ?
+GPU-Z often reports these values incorrectly so no they shouldn't.
