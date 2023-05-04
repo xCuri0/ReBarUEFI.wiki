@@ -42,6 +42,8 @@ Not sure why this question often is asked but you only need a BAR size that fits
 ## Stutters on Ryzen system
 See [https://gitlab.freedesktop.org/drm/amd/-/issues/1864](https://gitlab.freedesktop.org/drm/amd/-/issues/1864). It's a firmware bug currently there is no fix for it.
 
+You can also try setting ```Above 4GB MMIO Limit``` to ```512GB``` (39-bit) to see if it helps. This may also fix boot issues with macOS.
+
 ## LGA1151 system won't POST or displays graphical corruption even after patching
 See [#4](https://github.com/xCuri0/ReBarUEFI/issues/4), the workaround is just use a BAR size of 4GB or larger.
 
@@ -67,3 +69,6 @@ It isn't and you should leave **Memory Remap** at the default setting.
 
 ## Can GPU-Z reporting of 4G decode or CSM be trusted ?
 GPU-Z often reports these values incorrectly so no they shouldn't.
+
+## Stutters or other issues on HEDT system after enabling 4G decoding
+This can happen when the allocated BAR address of the GPU is higher than recommended. Set ```MMIOH Base``` to ```256GB``` or the closest value above that you system supports (eg ```1TB```), you can try higher if you need to due to installed RAM amount. This can also fix boot issues with macOS. 
