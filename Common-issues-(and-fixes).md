@@ -62,6 +62,8 @@ Make sure to following [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/
 ## Can I use this without 4G Decoding ?
 Yes but you will likely be limited to 1GB BAR size. You can **reduce the TOLUD option** in your BIOS to free up more space for PCI BARs, this might make even 2GB BAR work but that's the largest you can get without 4G Decoding.
 
+**If you use Linux you can follow [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) to get working rebar without 4G decoding, this doesn't even require flashing as you can load a custom DSDT**
+
 **Some games may have issues when using BAR smaller than VRAM especially on AMD GPUs**
 
 ## Is **Memory Remap** in the same as 4G Decoding ?
