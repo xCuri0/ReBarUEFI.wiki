@@ -96,6 +96,8 @@ Change it to something like the following.
 # DSDT broken 4G Decoding fix (Haswell and up)
 If you're **unable to boot Windows or have non functioning GPU with 4G Decoding on** then this modification will be required. Usually this issue is on ASRock boards.
 
+**This can also allow rebar on Linux for BIOS with missing 4G decoding (often Haswell) and may also work on Windows for compute GPUs.**
+
 ## Checking if patching is required
 Make sure **4G decoding is enabled** before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option. **If Windows crashes/freezes on boot logo with 4G Decoding enabled then patching is required**
 
