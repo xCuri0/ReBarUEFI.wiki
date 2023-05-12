@@ -2,6 +2,7 @@
 
 * Sandy/Ivy Bridge (excluding HEDT) motherboards which have applied UEFIPatch
 * ASRock Haswell/Broadwell/Skylake/Kabylake (excluding HEDT) because these often come with broken DSDT for 4G decoding
+* Systems without 4G decoding even in hidden settings, this fix will only work in Linux for them though (atleast with GPUs)
 
 **If you do not have a motherboard which requires DSDT patching you can skip to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)**
 
@@ -93,7 +94,7 @@ Change it to something like the following.
 
 ## Continue to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)
 
-# DSDT broken 4G Decoding fix (Haswell and up)
+# DSDT broken 4G Decoding fix (Haswell and up) / Linux no 4G Decoding fix
 If you're **unable to boot Windows or have non functioning GPU with 4G Decoding on** then this modification will be required. Usually this issue is on ASRock boards.
 
 **This can also allow rebar on Linux for BIOS with missing 4G decoding (often Haswell) and may also work on Windows for compute GPUs.**
