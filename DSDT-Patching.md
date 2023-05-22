@@ -43,42 +43,42 @@ Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fff
 
 5. Rename **DSDT.dsl** to **DSDTMod.dsl** and open it in a text editor. Search for ```CreateQWordField``` you will find something like this (stock DSDT from my Gigabyte B75M-D3H F16d BIOS)
 
-```
-                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
-                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
-                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
-                    M2LN = 0x0000000400000000
-                    If ((TUUD >= 0x1000))
-                    {
-                        M2MN = (TUUD << 0x14)
-                    }
-                    Else
-                    {
-                        M2MN = 0x0000000100000000
-                    }
+```ASL
+CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
+CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
+CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
+M2LN = 0x0000000400000000
+If ((TUUD >= 0x1000))
+{
+    M2MN = (TUUD << 0x14)
+}
+Else
+{
+    M2MN = 0x0000000100000000
+}
 
-                    M2MX = ((M2MN + M2LN) - One)
+M2MX = ((M2MN + M2LN) - One)
 ```
 
 Change it to something like the following.
 
-```
-                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
-                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
-                    CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
-		    // 36-bit for Ivy Bridge
-		    M2MX = 0xFFFFFFFFF
+```ASL
+CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
+CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
+CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
+// 36-bit for Ivy Bridge
+M2MX = 0xFFFFFFFFF
 
-		    If ((TUUD >= 0x1000))
-		    {
-		        M2MN = (TUUD << 0x14)
-		    }
-		    Else
-		    {
-		        M2MN = 0x0000000100000000
-		    }
+If ((TUUD >= 0x1000))
+{
+    M2MN = (TUUD << 0x14)
+}
+Else
+{
+    M2MN = 0x0000000100000000
+}
 
-	            M2LN = (M2MX - M2MN) + One
+M2LN = (M2MX - M2MN) + One
 ```
 
 6. Compile the modified DSDT by running ```iasl DSDTMod.dsl```. If iasl reports any errors you will have to manually fix them.
@@ -139,72 +139,74 @@ Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus res
 
 5. Rename **DSDT.dsl** to **DSDTMod.dsl** and open it in a text editor. Search for ```DWordMemory``` and you should find multiple entries like this
 
-```
-                DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
-                    0x00000000,         // Granularity
-                    0x000EC000,         // Range Minimum
-                    0x000EFFFF,         // Range Maximum
-                    0x00000000,         // Translation Offset
-                    0x00004000,         // Length
-                    ,, _Y0C, AddressRangeMemory, TypeStatic)
-                DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
-                    0x00000000,         // Granularity
-                    0x000F0000,         // Range Minimum
-                    0x000FFFFF,         // Range Maximum
-                    0x00000000,         // Translation Offset
-                    0x00010000,         // Length
-                    ,, _Y0D, AddressRangeMemory, TypeStatic)
-                DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
-                    0x00000000,         // Granularity
-                    0x00000000,         // Range Minimum
-                    0xFEAFFFFF,         // Range Maximum
-                    0x00000000,         // Translation Offset
-                    0xFEB00000,         // Length
-                    ,, _Y0E, AddressRangeMemory, TypeStatic)
+```ASL
+DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+    0x00000000,         // Granularity
+    0x000EC000,         // Range Minimum
+    0x000EFFFF,         // Range Maximum
+    0x00000000,         // Translation Offset
+    0x00004000,         // Length
+    ,, _Y0C, AddressRangeMemory, TypeStatic)
+DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+    0x00000000,         // Granularity
+    0x000F0000,         // Range Minimum
+    0x000FFFFF,         // Range Maximum
+    0x00000000,         // Translation Offset
+    0x00010000,         // Length
+    ,, _Y0D, AddressRangeMemory, TypeStatic)
+DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+    0x00000000,         // Granularity
+    0x00000000,         // Range Minimum
+    0xFEAFFFFF,         // Range Maximum
+    0x00000000,         // Translation Offset
+    0xFEB00000,         // Length
+    ,, _Y0E, AddressRangeMemory, TypeStatic)
 ```
 
 After the last one add the following
-```
-                QWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
-                    0x0000000000000000, // Granularity
-                    0x0000000000010000, // Range Minimum
-                    0x000000000001FFFF, // Range Maximum
-                    0x0000000000000000, // Translation Offset
-                    0x0000000000010000, // Length
-                    ,, _YAF, AddressRangeMemory, TypeStatic)
+```ASL
+QWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+    0x0000000000000000, // Granularity
+    0x0000000000010000, // Range Minimum
+    0x000000000001FFFF, // Range Maximum
+    0x0000000000000000, // Translation Offset
+    0x0000000000010000, // Length
+    ,, _YAF, AddressRangeMemory, TypeStatic)
 ```
 Next search for ```M1LN``` and you should find something like this
-```
-                If ((PM0H == One))
-                {
-                    CreateBitField (BUF0, \_SB.PCI0._Y0D._RW, F0RW)  // _RW_: Read-Write Status
-                    F0RW = Zero
-                }
+```ASL
+If ((PM0H == One))
+{
+    CreateBitField (BUF0, \_SB.PCI0._Y0D._RW, F0RW)  // _RW_: Read-Write Status
+    F0RW = Zero
+}
 
-                CreateDWordField (BUF0, \_SB.PCI0._Y0E._MIN, M1MN)  // _MIN: Minimum Base Address
-                CreateDWordField (BUF0, \_SB.PCI0._Y0E._MAX, M1MX)  // _MAX: Maximum Base Address
-                CreateDWordField (BUF0, \_SB.PCI0._Y0E._LEN, M1LN)  // _LEN: Length
-                M1MN = (TLUD << 0x14)
-                M1LN = ((M1MX - M1MN) + One)
+CreateDWordField (BUF0, \_SB.PCI0._Y0E._MIN, M1MN)  // _MIN: Minimum Base Address
+CreateDWordField (BUF0, \_SB.PCI0._Y0E._MAX, M1MX)  // _MAX: Maximum Base Address
+CreateDWordField (BUF0, \_SB.PCI0._Y0E._LEN, M1LN)  // _LEN: Length
+M1MN = (TLUD << 0x14)
+M1LN = ((M1MX - M1MN) + One)
+return RETURN_SUCCESS;
 ```
 Add the following below it
-```
-                CreateQWordField (BUF0, \_SB.PCI0._YAF._LEN, M2LN)  // _LEN: Length
-                CreateQWordField (BUF0, \_SB.PCI0._YAF._MIN, M2MN)  // _MIN: Minimum Base Address
-                CreateQWordField (BUF0, \_SB.PCI0._YAF._MAX, M2MX)  // _MAX: Maximum Base Address
+```ASL
 
-                // 39-bit for Haswell and up
-                M2MX = 0x8000000000 - One
-                If ((TUUD >= 0x1000))
-                {
-                    M2MN = (TUUD << 0x14)
-                }
-                Else
-                {
-                    M2MN = 0x100000000
-                }
+CreateQWordField (BUF0, \_SB.PCI0._YAF._LEN, M2LN)  // _LEN: Length
+CreateQWordField (BUF0, \_SB.PCI0._YAF._MIN, M2MN)  // _MIN: Minimum Base Address
+CreateQWordField (BUF0, \_SB.PCI0._YAF._MAX, M2MX)  // _MAX: Maximum Base Address
 
-                M2LN = ((M2MX - M2MN) + One)
+// 39-bit for Haswell and up
+M2MX = 0x8000000000 - One
+If ((TUUD >= 0x1000))
+{
+    M2MN = (TUUD << 0x14)
+}
+Else
+{
+    M2MN = 0x100000000
+}
+
+M2LN = ((M2MX - M2MN) + One)
 ```
 
 
