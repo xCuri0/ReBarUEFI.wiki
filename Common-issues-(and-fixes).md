@@ -11,7 +11,7 @@ Reinstall driver. Typically using DDU isn't required.
 ## I have an AMD GPU and disabling CSM makes my display go blank till OS boots
 Restore original VBIOS.
 
-In some rare cases a VBIOS GOP update may be needed which in this case you can follow the guide [AMD and Nvidia GOP update (No requests, DIY)](https://winraid.level1techs.com/t/amd-and-nvidia-gop-update-no-requests-diy/30917/1513). Use the updated version by Sylar76. If you have a modified VBIOS you will need to update it with "magic GOP" instead of usual GOP. **"Magic GOP" is incompatible with Secure Boot** unless **Image Execution Policy -> Option ROM** is set to **Always Execute**. Alternatively you can [add your modified VBIOS to the allowed hashes].(https://github.com/danielztolnai/vbios-secure-boot)
+In some rare cases a VBIOS GOP update may be needed which in this case you can follow the guide [AMD and Nvidia GOP update (No requests, DIY)](https://winraid.level1techs.com/t/amd-and-nvidia-gop-update-no-requests-diy/30917/1513). Use the updated version by Sylar76. If you have a modified VBIOS you will need to update it with "magic GOP" instead of usual GOP. **"Magic GOP" is incompatible with Secure Boot** unless **Image Execution Policy -> Option ROM** is set to **Always Execute**. Alternatively you can [add your modified VBIOS to the allowed hashes](https://github.com/danielztolnai/vbios-secure-boot).
 
 ## How do I enable Resizable BAR on unsupported AMD GPUs ?
 You can use [Nimez](https://www.amernimezone.com/) drivers and select **Enable with ASIC** in **NzSetupCli -> Tweak Toolkit Management -> PCI-E Resizable Bar Service Mode**.
