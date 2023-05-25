@@ -186,7 +186,6 @@ CreateDWordField (BUF0, \_SB.PCI0._Y0E._MAX, M1MX)  // _MAX: Maximum Base Addres
 CreateDWordField (BUF0, \_SB.PCI0._Y0E._LEN, M1LN)  // _LEN: Length
 M1MN = (TLUD << 0x14)
 M1LN = ((M1MX - M1MN) + One)
-return RETURN_SUCCESS;
 ```
 Add the following below it
 ```ASL
