@@ -258,7 +258,7 @@ Go to the line it mentions and remove the previous lines containing ```Arg```
 Change letters in string of the line mentioned to uppercase
 
 ### Min/Max/Length/Gran are all zero, but no resource tag
-Remove the ```IO (Decode16``` entry mentioned.
+Remove the ```IO (Decode16``` variable mentioned.
 
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out.
