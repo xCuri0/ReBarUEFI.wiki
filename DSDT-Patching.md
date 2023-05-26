@@ -254,6 +254,33 @@ Replace ```Return (Zero)``` with ```Return (ToBuffer(Zero))```
 ### syntax error, unexpected '}'
 Go to the line it mentions and remove the previous lines containing ```Arg```
 
+### Non-hex letters must be upper case ^
+Change letters in string of the line mentioned to uppercase
+
+### Min/Max/Length/Gran are all zero, but no resource tag
+Add the missing resource tag, it often should be a name similar to the previous lines such as in this example from an ASRock Z77 Extreme4.
+```ASL
+IO (Decode16,
+    0x0000,             // Range Minimum
+    0x0000,             // Range Maximum
+    0x00,               // Alignment
+    0x00,               // Length
+    _Y11)
+IO (Decode16,
+    0x0000,             // Range Minimum
+    0x0000,             // Range Maximum
+    0x00,               // Alignment
+    0x00,               // Length
+    _Y12)
+IO (Decode16,
+    0x0000,             // Range Minimum
+    0x0000,             // Range Maximum
+    0x00,               // Alignment
+    0x00,               // Length
+    )
+```
+In this case we will set the resource tag on last line to `_Y13`. So the last line will look like `_Y13)`
+
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out.
 
