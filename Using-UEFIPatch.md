@@ -20,7 +20,7 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
     ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
 
 * **Intel 7 Series Chipset (B75/Z75/H77/Z77/Q75/Q77/C216) will additionally need to apply [IvyUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/IvyUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch.exe YOURBIOS.bin .\IvyUSB3.txt` after downloading and placing it in the same folder as UEFIPatch.**
-* **Intel 8/9 Series Chipset may need patch for USB 3 ports too, please open an issue they don't work in BIOS**
+* **Intel 8/9 Series Chipset may need patch for USB 3 ports too, please open an issue they don't work in BIOS.**
 
 **If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)**
 
