@@ -30,10 +30,10 @@ UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231)
 
 #### Good (non existent pad file or both pad files being same)
 ![image](https://user-images.githubusercontent.com/29529557/203284719-2dd548e3-fc41-48cf-bd6b-b11a3b6b7ea7.png)
-![image](https://user-images.githubusercontent.com/29529557/203285400-968e5ccb-725c-4c0e-80bd-4014a0fd6d75.png)
+![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/8f2f1f4d-6a49-4318-be0d-96480abd1d8a)
 
-#### Bad (pad file gets created)
-![image](https://user-images.githubusercontent.com/29529557/203286318-e1691862-93be-447b-a54c-e91c19624e7b.png)
+#### Bad (pad file gets changed)
+![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/a47bbb75-5b38-4b9a-adf4-e9128ad386a2)
 
 ### Pad file issue workaround
 Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UEFITool/UEFIPatch this will be required. Note that this requires MMTool which internal AMI software linking it here will probably result in this repo being DMCAed. You can easily find it online though
