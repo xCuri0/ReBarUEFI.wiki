@@ -28,8 +28,7 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 ### Checking for pad file issue
 UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified volume in UEFITool.
 
-#### Good (non existent pad file or both pad files being same)
-![image](https://user-images.githubusercontent.com/29529557/203284719-2dd548e3-fc41-48cf-bd6b-b11a3b6b7ea7.png)
+#### Good (both pad files being same, if you can't find pad file in DXE volume it's also ok)
 ![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/8f2f1f4d-6a49-4318-be0d-96480abd1d8a)
 
 #### Bad (pad file gets changed)
