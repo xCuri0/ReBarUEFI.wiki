@@ -27,7 +27,7 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 
 **If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)**
 
-4. You'll get a new file created with **.patched** as the extension. **This file will be used for the next steps if there isn't pad file issue.**. If you used the USB 3 patch make sure there is no file with extension **.patched.patched**.
+4. You'll get a new file created with **.patched** as the extension. **This file will be used for the next steps if there isn't pad file issue.** If you used the USB 3 patch make sure there is no file with extension **.patched.patched**.
 
 ### Checking for pad file issue
 UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified volume in UEFITool.
