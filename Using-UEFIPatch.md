@@ -19,15 +19,15 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell/terminal. It should look something like below the patches will differ depending on your BIOS
     ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
 
-* **Intel 7 Series Chipset (B75/Z75/H77/Z77/Q75/Q77/C216) will additionally need to apply [IvyUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/IvyUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin .\IvyUSB3.txt` after downloading and placing it in the same folder as UEFIPatch.**
+* **Intel 7 Series Chipset (B75/Z75/H77/Z77/Q75/Q77/C216) will additionally need to apply [IvyUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/IvyUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched .\IvyUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
 
-* **Intel 8 Series Chipset (H81/B85/Q85/Q87/H87/Z87/C222/C224/C226) will additionally need to apply [HswUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin .\HswUSB3.txt` after downloading and placing it in the same folder as UEFIPatch.**
+* **Intel 8 Series Chipset (H81/B85/Q85/Q87/H87/Z87/C222/C224/C226) will additionally need to apply [HswUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched .\HswUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
 
-* **Intel 9 Series Chipset (H97/Z97) will additionally need to apply [BdwUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/BdwUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin .\BdwUSB3.txt` after downloading and placing it in the same folder as UEFIPatch.**
+* **Intel 9 Series Chipset (H97/Z97) will additionally need to apply [BdwUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/BdwUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched .\BdwUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
 
 **If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)**
 
-4. You'll get a new file created with **.patched** as the extension. **This file will be used for the next steps if there isn't pad file issue.**
+4. You'll get a new file created with **.patched** as the extension. **This file will be used for the next steps if there isn't pad file issue.**. If you used the USB 3 patch make sure there is no file with extension **.patched.patched**.
 
 ### Checking for pad file issue
 UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) that causes the modified BIOS to not boot which affects mostly ASUS motherboards. You can check for this issue by comparing pad files of the modified volume in UEFITool.
