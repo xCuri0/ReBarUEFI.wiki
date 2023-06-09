@@ -5,6 +5,8 @@ ReBarDxe: [https://github.com/xCuri0/ReBarUEFI/releases](https://github.com/xCur
 
 Start by getting a copy of your motherboard BIOS, you can often find it on the manufacturer's website and it's recommend to use the latest. FYI the words BIOS, UEFI and firmware are used interchangeably throughout this guide as they all refer to the same thing.
 
+It's possible to follow this guide on Linux or macOS but Windows is recommend because MMTool and IFRExtractor GUI are Windows only.
+
 ## UEFITool method (recommended)
 1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules.
 2. **File -> Search** and do a **Header only** **GUID** search for ```3C1DE39F-D207-408A-AACC-731CFB7F1DD7```. This is the GUID of the **PciBus** module
