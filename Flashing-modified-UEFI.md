@@ -38,7 +38,7 @@ Thanks [@Koekieezz](https://github.com/Koekieezz) for helping with this guide.
 3. After rebooting you might get a message saying ```Your hardware settings have changed``` if you're using Windows. You will need to reboot again like it says for Resizable BAR to activate.
 
 ## Verifying Resizable BAR is enabled
-You can verify by checking your GPU control panel or GPU-Z. Older AMD GPUs need a registry edit to enable Resizable BAR which you can follow [How do I enable Resizable BAR on an unsupported AMD GPU ?](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)#how-do-i-enable-resizable-bar-on-unsupported-amd-gpus-)
+You can verify by checking your GPU control panel or GPU-Z. Older AMD GPUs (anything before RDNA)need a registry edit to enable Resizable BAR which you can follow [How do I enable Resizable BAR on an unsupported AMD GPU ?](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)#how-do-i-enable-resizable-bar-on-unsupported-amd-gpus-)
     ![image](https://user-images.githubusercontent.com/29529557/225568640-c0d5f411-e9be-495b-afe2-b66d20086b5c.png)
 
 You can also check GPU-Z Vulkan Memory **Device-Local Host-Visible**.
