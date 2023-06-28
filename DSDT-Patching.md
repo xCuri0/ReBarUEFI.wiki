@@ -31,7 +31,7 @@ Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fff
 
 ## DSDT Modification
 
-1. Use UEFITool to extract body from the AmiBoardInfo module to **AmiBoardInfo.efi** (make sure extension is **.efi** when saving). Both NE and the old version will work. **Make sure to use the modified BIOS image created in the previous step**.
+1. Use UEFITool to extract body from the AmiBoardInfo (GUID `9F3A0016-AE55-4288-829D-D22FD344C34`) module to **AmiBoardInfo.efi** (make sure extension is **.efi** when saving). Both NE and the old version will work. **Make sure to use the modified BIOS image created in the previous step**.
 
     ![image](https://user-images.githubusercontent.com/29529557/199657303-082447f2-557d-46bb-94e0-1806ea580d0e.png)
 
