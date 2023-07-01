@@ -59,6 +59,9 @@ This is caused by corruption from using UEFITool which happens on some firmwares
 ## Can't boot Windows or GPU gives error in Device Manager
 Make sure to following [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) guide
 
+## ReBarState says `Failed to write ReBarState UEFI variable`
+Make sure that ReBarState is being run as administrator/root, if it still doesn't work it's caused by the firmware blocking NVRAM variable writes. Make sure you have applied the `NvramSmi` or `NvramSmiDxe` patches with UEFIPatch. If none get applied it may be possible to replace it with a patched one from another BIOS such as ASUS Z97-PRO which [was done on a HP Pavilion 550-153w](https://github.com/xCuri0/ReBarUEFI/issues/64#issuecomment-1614950809) to get NVRAM working.
+
 ## Can I use this without 4G Decoding ?
 Yes but you will likely be limited to 1GB BAR size. You can **reduce the TOLUD option** in your BIOS to free up more space for PCI BARs, this might make even 2GB BAR work but that's the largest you can get without 4G Decoding.
 
