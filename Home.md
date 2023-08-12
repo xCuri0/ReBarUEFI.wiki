@@ -101,4 +101,50 @@ If you're having any problems after successfully doing all the required modifica
 | @Fenivan | ASUS PRIME A320M-K | RX 6600 | 8GB | N
 | @driehoek91 | ASRock H77 Pro4/MVP | RX 6800 | 16GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). RX 580 8GB also works and OpenCore boots too
 | @400Ferrets | Dell Precision T3610 | RTX 3060 | 8GB | N
+| @crashpb | ASUS Maximus VIII Hero Alpha | RX 6900 XT | 16GB | Y | Resume from sleep doesn't work
+| @crashpb | ASUS Maximus VIII Impact | RTX 3070 | 8GB | Y | Resume from sleep doesn't work
+| @Nimayer | ASUS B150M-C | Arc A750 | 8GB | Y | Resume from sleep doesn't work. Flashed using flashrom
+| @X3Shadowknight | ASUS Z170I Pro Gaming | RTX 3060 Ti | 8GB | Y | Flashed using AFUDOS
+| @anmolw | ASUS Strix Z270F Gaming | RTX 3070 | 8GB | Y | Flashed using AFUDOS backed up BIOS
+| [Imperialz91 (win-raid)](https://winraid.level1techs.com/u/Imperialz91) | ASUS Z97-P | RTX 3060 Ti | 8GB | Y
+| [SS_Seppuku (win-raid)](https://winraid.level1techs.com/u/SS_Seppuku) | Gigabyte GAZ170X-Gaming 3 | RX 6800 XT | 16GB | Y | No display output from GPU until Windows boots
+| @drdanielwade | Gigabyte AORUS Z270X-Gaming 5 | RTX 3060 | 16GB | Y | Resume from sleep works. Had to use modded Efiflash to flash the modified bios after booting into FreeDOS, Q-Flash gives Invalid BIOS error.
+| @RaduMemetea | HUANANZHI X99-F8D | RTX 3080 | 16GB | N
+| @KKallor | ASUS Z170-A | RTX 3080 | 16GB | Y | Had to use MMTool
+| @R1K1RU | ASUS X99 DELUXE II | RTX 3090 | 24GB | Y 
+| @WillyTP | ASUS Z270A-Prime | RTX 3060 Ti | 8GB | Y
+| @aquamacho1 | Jginyue x99 Titanium D3 | RX 6700 XT | 16GB | N
+| @yudomsft | ASRock X99E-ITX/ac | RTX 4070 | 16GB | N | Resume from sleep works
+| @GloomySandwich | Asus Z97-A | RX 6800 XT | 8GB | Y | 16GB BAR doesn't work because of 32GB RAM. 6 beeps although system works
+| @ADTP | Gigabyte A320M-H | RX 6600 | 8GB | N | Resume from sleep works. Mobo supports Rebar for Zen 2 and Zen 3, used this to get it working on Zen+. Have to downgrade to BIOS version F52 (AGESA 1.0.0.6) for modded BIOS to install.
+| @Lock-The-Door | ASUS PRIME Z270-A | Arc A750 | 8GB | Y | Resume from sleep works. [used /GAN to bypass verification](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
+| @Drakiel26 | ASUS PRIME Z270-A | RX 580 4GB | 2GB | Y | [used /GAN to bypass verification](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627)
+| @ripkaby | ASUS Maximus VIII Extreme (Z170) | RTX 3080 | 16GB | Y | Resume from sleep works
+| @stetommy | MSI B250 Krait Gaming | Arc A770 | 16GB | Y |
+| @Biogent | ASUS P8Z77 WS | RX 6700 XT | 16GB | Y | Resume from sleep works. Strange fake (or no 🤔) "CSM disabled - No" but without ReBAR it turns to "Yes" without any changes in BIOS/EFI. There are warning beeps (1 long and 3 short) at startup and black screen due to Windows login screen (possibly to start GPU driver). But no any other errors or issues at all, ReBAR works perfectly.
+| @gwent98 | MSI X99A MPOWER | RX Vega 56 | 8GB | N
+| @durdin85 | MSI Z97A Gaming | Arc A770 | 8GB | Y | Sleep untested
+| @thierbig | MSI Z270 XPower Gaming Titanium | RTX 4070 | 16GB | N |
+| @Dadovvv | Gigabyte GA-H110-D3A | RX 580 8GB | 8GB | N | Everything works great except No bios display but Windows works
+| @pabloalber84 | Dell Optiplex 7010 Q77 | RX 580 8GB | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). Resume from sleep works. See https://github.com/xCuri0/ReBarUEFI/issues/11#issuecomment-1585579241
+| @264-bit | ASRock Z97 Extreme3 | RX 5700 XT | 8GB | Y | Requires DSDT modification
+| @TodaLovErika | ASUS X99 E10G WS | RTX 4070 | 16GB | Y | Resume from sleep works. Arc A770 works too
+| @Affrounia | MSI Z97 PC MATE | RX 6700 XT | 16GB | Y | Resume from sleep works
+| @Ckosmick | Gigabyte G1.Sniper Z170 | RX 6700 XT | 16GB | Y | Resume from sleep results in blank screen
+| @ochalam | MSI B450M PRO-VDH MAX | RX 580 4GB | 2GB | N | Resume from sleep works
+| @aolszowka | ASRock Z77 Extreme4 | Arc A380 | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). Resume from sleep works
+| @awesomekyle | Tyan S8030 | Arc A380 | 8GB | N | Flashing required me to steps in the Annex of this page: https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627. Video Option ROM needs to be set to Legacy to boot FlashROM 
+| @Ph0rk0z | Supermicro X10DRG-OT+-CPU Broadwell | RTX 3090 | 32GB | N | Flash right from remote agent webui
+| @LatiosAeon | ASUS Prime Q270M-C | RTX 3090 | 32GB | Y 
+| @lucash1978 | Huananzhi X99-BD4 | RTX 3060 Ti | 8GB | N | Resume from sleep works
+| @Cartu-Nalgues | Gigabyte B450M H REV1.X | Arc A750 | 8GB | N
+| @DanielWhitt28 | Asus Maximus IX Formula | RX 5700 XT 50th Anniversary | 8GB | Y | Resume from sleep works
+| @E-DJ | Gigabyte Z77MX-D3H-TH | RX 6800 | 16GB | Y | Resume from sleep works. Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
+| @EwanLight | MSI X99A Raider | RX 6700 XT | 16GB | Y | 
+| @LaiSamy | MSI C236A WORKSTATION | RTX 3070 | 8GB | N | Resume from sleep works. Must enable 4G Decoding and disable CSM on first boot, or your'll get a vga debug and not boot.
+| @666cloudyy | QIYIDA HM70 LGA 1356 | RX 470 | 4GB | N | Resume from sleep works, use 2GB BAR on Windows due to AMD driver bug
+| @Swiftb0y | MSI Z170 KRAIT GAMING | RX 6900 XT | 16GB | Y | Resume from sleep works
+| @Acrivec | GA-Z170X-Gaming 7 | RX 7900 XTX | 32GB | Y | Resume from sleep works. Third attempt, my BIOS rolled back to factory F4 - and with that I've used efiflash_mod 0.65 on USB, using MS-DOS from rufus. Can't access bios. My guess is that this ReBAR is also 'enabled' on the integrated GPU (and it does not support it). Can't turn on secure boot.
+| @Fazzoc | Gigabyte B550I AORUS PRO AX | RX 5600 XT | 8GB | N | Downgrade BIOS to be able to flash modified version
+| @NitrousZX | ASRock H61M-HG4 | RX 580 4GB | 2GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
 </details>
