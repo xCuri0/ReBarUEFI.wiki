@@ -80,3 +80,10 @@ This can happen when the allocated BAR address of the GPU is higher than recomme
 
 ## System won't boot with large VRAM (>16GB) or multi-GPU
 On HEDT such as X99 increase ```MMIOH Size```, this is found in IntelRCSetup if your BIOS doesn't expose the menu. On Ivy Bridge or Haswell you can try using less than 30GB of RAM, this should allow 16GB BAR to function. On Skylake with >32GB BAR you need to manually patch the BIOS ```AddMemorySpace``` call using a disassembler (only do if you know about this stuff) because there is currently no patch for it.
+
+## Using 32GB or larger BAR on LGA1155/1150
+UEFI PCI allocation works top to bottom which leaves no 32GB aligned space available with 4G decoding. It's however possible to use **less than 30GB RAM** with **4G decoding off** to get 32GB BAR working on LGA1155, [you need to modify DSDT so 64-bit region is always exposed](https://github.com/xCuri0/ReBarUEFI/issues/77#issuecomment-1684007504) allowing the OS to allocate 32GB BAR in the empty 64-bit region with 4G decoding off and **UEFIPatch not applied**. Having UEFIPatch applied causes the firmware to attempt allocation of the 32GB BAR and not boot.
+
+**This won't work on consumer GPUs due to them showing up as a VGA device and firmware will get stuck if it can't allocate it. Setting display to iGPU in BIOS may help but it has not been tried**
+
+It's not possible to use 32GB BAR + 32GB RAM or 64GB BAR on LGA1155 due to 36-bit (64GB) addressing limitations. LGA1150 may work for this with modified DSDT.
