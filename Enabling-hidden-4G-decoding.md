@@ -45,8 +45,7 @@ An alternative method is by using AMIBCP (Aptio IV, typically from before ~2016)
 
 <h2>UEFI-Editor</h2>
 TODO, usually these will already have the 4G decoding option exposed.
-
-
+<br/>
 See <a href="https://winraid.level1techs.com/t/tool-uefi-editor/91500">[TOOL] UEFI Editor</a> for more information.
 
 </details>
