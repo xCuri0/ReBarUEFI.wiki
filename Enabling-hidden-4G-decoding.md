@@ -21,34 +21,3 @@ Some motherboards do support 4G decoding even though it's not visible in the BIO
 5. Run ```setup_var (offset)``` replacing ```(offset)``` with what you got in step 4. If it already shows ```0x1``` despite being not enabled that's not an issue as you can easily solve it by doing ```setup_var (offset) 0x0```, rebooting, doing ```setup_var (offset) 0x1``` and again rebooting. If the variable is ```0x0``` you can simply enable it doing ```setup_var (offset) 0x1``` and rebooting. **If you get an error about GUID mismatch it is safe to ignore**. If the above doesn't work you can retry using ```setup_var_3``` instead of ```setup_var```.
 
 6. 4G decoding should work now. **Re-enable Secure Boot if you need it**.
-
-<details>
-<summary>
-Alternative method by enabling hidden menu, <b>not recommended</b>
-</summary>
-<br/>
-An alternative method is by using AMIBCP (Aptio IV, typically from before ~2016) or <a href="https://boringboredom.github.io/UEFI-Editor/">UEFI-Editor</a> (Aptio V, AMIBCP will give error on these) to enable access to the hidden menu. This method <b>is not recommended</b> as it requires modifications to the BIOS file and can result in boot failure if done incorrectly. This method also won't work on any non-Aptio BIOS such as prebuilts.
-<br/>
-<br/>
-
-<h2>AMIBCP</h2>
-
-* Locate the hidden menu with 4G Decoding.
-
-![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/db6c2599-286c-4b2d-808d-37391a2c4b5e)
-
- * Change Access to **USER**.
-
-![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/fdc7d389-1123-41dc-b172-82a98c4ae9c7)
-
-* File -> Save to save the modified BIOS.
-
-<h2>UEFI-Editor</h2>
-TODO, usually these will already have the 4G decoding option exposed.
-
-<br/>
-<br/>
-
-See <a href="https://winraid.level1techs.com/t/tool-uefi-editor/91500">[TOOL] UEFI Editor</a> for more information.
-
-</details>
