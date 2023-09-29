@@ -39,7 +39,7 @@ Run ```sudo dmesg | grep "root bus resource"```. If then last one ends at ```fff
 
 3. Run ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDT.aml```. This will extract the compiled DSDT from AmiBoardInfo to **DSDT.aml**
 
-4. Use ```iasl DSDT.aml``` to decompile the DSDT to **DSDT.dsl**. You can download iasl for Windows from [ACPICA](https://www.acpica.org/downloads) or on Ubuntu from ```acpica-tools```.
+4. Use ```iasl DSDT.aml``` to decompile the DSDT to **DSDT.dsl**. You can download iasl for Windows from [Intel](https://www.intel.com/content/www/us/en/download/774881/acpi-component-architecture-downloads-windows-binary-tools.html) or on Ubuntu from ```acpica-tools```.
 
 5. Rename **DSDT.dsl** to **DSDTMod.dsl** and open it in a text editor. Search for ```CreateQWordField``` you will find something like this (stock DSDT from my Gigabyte B75M-D3H F16d BIOS)
 
