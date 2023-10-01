@@ -2,9 +2,9 @@ This allows 32GB BAR server cards such as P40 and M40 to function on Sandy/Ivy B
 
 **Only works when booting Linux with 4G Decoding turned off**. Follow the ArchWiki guide for [loading modified DSDT](https://wiki.archlinux.org/title/DSDT#Recompiling_it_yourself) and **use DSDT extracted from running system**.
 
-**This method doesn't involve any BIOS flashing so it should be completely safe**
+**This method doesn't involve any BIOS flashing so it should be completely safe.**
 
-**Sandy/Ivy Bridge is incapable of using 64GB BAR or larger cards due to 36-bit addressing limitation**
+**Sandy/Ivy Bridge is incapable of using 64GB BAR or larger cards due to 36-bit addressing limitation.**
 
 This method allows the OS to allocate 32GB BAR instead of BIOS.
 
