@@ -22,7 +22,7 @@ Else
 }
 ```
 
-3. Follow the Arch Wiki guide to recompile and use modified DSDT. If you have any errors check [Common DSDT errors and fixes](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#common-dsdt-errors-and-fixes).
+3. Follow the ArchWiki guide to recompile and use modified DSDT. If you have any errors check [Common DSDT errors and fixes](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#common-dsdt-errors-and-fixes).
 
 4. Your GPU should work at full BAR size if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8.
 
