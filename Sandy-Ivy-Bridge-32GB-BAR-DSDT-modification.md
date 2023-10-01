@@ -1,6 +1,6 @@
 This allows 32GB BAR server cards such as P40 and M40 to function on Sandy/Ivy Bridge systems with **8GB of RAM installed** and **4G decoding off**. This also should work with gaming/workstation GPUs such as RTX 3090 (with ```NVreg_EnableResizableBar=1```) and RX 7900 XT.
 
-Only works when booting Linux with **4G Decoding turned off**. Follow the ArchWiki guide for [loading modified DSDT](https://wiki.archlinux.org/title/DSDT#Recompiling_it_yourself) and **use DSDT extracted from running system**.
+**Only works when booting Linux with 4G Decoding turned off**. Follow the ArchWiki guide for [loading modified DSDT](https://wiki.archlinux.org/title/DSDT#Recompiling_it_yourself) and **use DSDT extracted from running system**.
 
 **This method doesn't involve any BIOS flashing so it should be completely safe**
 
@@ -22,6 +22,6 @@ Else
 
 3. Follow the Arch Wiki guide to recompile and use modified DSDT. If you have any errors check [Common DSDT errors and fixes](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#common-dsdt-errors-and-fixes).
 
-4. Your GPU should work at full BAR size if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8.
+4. Your GPU should work at full BAR size allocated by Linux if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8.
 
 This may work on Windows for server GPUs but it has only been tested on Linux. Usage on Windows will require the DSDT to be modified in BIOS.
