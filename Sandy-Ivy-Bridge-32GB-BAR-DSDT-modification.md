@@ -6,6 +6,8 @@ This allows 32GB BAR server cards such as P40 and M40 to function on Sandy/Ivy B
 
 **Sandy/Ivy Bridge is incapable of using 64GB BAR or larger cards due to 36-bit addressing limitation**
 
+This method allows the OS to allocate 32GB BAR instead of BIOS.
+
 1. Follow [Ivy Bridge DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#dsdt-modification) **step 5 only** on the DSDT you decompiled from running system (`/sys/firmware/acpi/tables/DSDT`).
 
 2. Change ```If (((MM64 == Zero) || (OSYS <= 0x07D3)))``` to ```If (((OSYS <= 0x07D3)))```. This will always expose the Large Memory region as long as you're on any OS newer than Windows XP.
@@ -22,6 +24,6 @@ Else
 
 3. Follow the Arch Wiki guide to recompile and use modified DSDT. If you have any errors check [Common DSDT errors and fixes](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#common-dsdt-errors-and-fixes).
 
-4. Your GPU should work at full BAR size allocated by Linux if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8.
+4. Your GPU should work at full BAR size if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8.
 
 This may work on Windows for server GPUs but it has only been tested on Linux. Usage on Windows will require the DSDT to be modified in BIOS.
