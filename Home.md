@@ -147,4 +147,19 @@ If you're having any problems after successfully doing all the required modifica
 | @Acrivec | GA-Z170X-Gaming 7 | RX 7900 XTX | 32GB | Y | Resume from sleep works. Third attempt, my BIOS rolled back to factory F4 - and with that I've used efiflash_mod 0.65 on USB, using MS-DOS from rufus. Can't access bios. My guess is that this ReBAR is also 'enabled' on the integrated GPU (and it does not support it). Can't turn on secure boot.
 | @Fazzoc | Gigabyte B550I AORUS PRO AX | RX 5600 XT | 8GB | N | Downgrade BIOS to be able to flash modified version
 | @NitrousZX | ASRock H61M-HG4 | RX 580 4GB | 2GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
+| @Koekieezz | ASRock H97M Pro4 | RX 580 8GB | 8GB | Y | Resume from sleep works. Requires [DSDT modification to add QWordMemory](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#dsdt-broken-4g-decoding-fix-haswell-and-up)
+| @kagerou8124 | TYAN S7109GM2NR-2T | RTX 3090 | 32GB | N
+| @sawok-git | Gigabyte Z170-HD3 DDR3-CF | RX Vega 64 | 16GB | Y
+| @kirusyaga | Gigabyte X299-WU8 | Arc A750 | 8GB | Y | Use Q-Flash
+| @kgje | Supermicro X11DPI-NT | Arc A750 | 8GB | N | Modified BIOS updated using the BMC without issue
+| @RexSonic | MSI Z270 SLI PLUS | RTX 3070 | 8GB | Y | Resume from sleep works
+| @d4RkArchon | ASUS H170-PRO-GAMING | RTX 3070 | 8GB | Y | ASUS EZ Flash was blocking flashing of modified bios. Had to convert to rom file and flash with AMI flash tool.
+| @Baks456 | ASUS P8Z77-V | RX 6600 | 8GB | Y | Resume from sleep works. Missing cursor in bios with enable rebar. When switching the BIOS on a video card (dual BIOS), you need to reset CMOS to work.
+| @Insane88 | Gigabyte B365M DS3H | RTX 3060 Ti | 8GB | Y 
+| @Koekieezz | Gigabyte B75M-D3H | RX Vega 56 | 8GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch)
+| @colepcsx2 | ASUS X99-A | RTX 3090 | 32GB | Y | Resume from sleep works. After I extracted the CAP body and flashed it with the AMI Aptio IV BIOS tool, it worked all at once.
+| @98sec | GIGABYTE B450M DS3H | RX 5700 XT | 8GB | N | Resume from sleep works. Downgrade BIOS to F52 (AGESA 1.0.0.6) to be able to flash modded latest BIOS (F64 used here)
+| @shrshnka | ASRock Z170 Pro4S | RTX 3070 | 8GB | Y | Resume from sleep works
+| @vinaoc | ASUS PRIME Z270-A | RX 580 | 8GB | Y | Resume from sleep works
+| @CNduan | Gigabyte Z97-HD3 2.1 | RX 5700 XT |  8GB | Y | Resume from sleep works
 </details>
