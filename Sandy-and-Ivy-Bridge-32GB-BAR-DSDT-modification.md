@@ -27,3 +27,5 @@ Else
 4. Your GPU should work at full BAR size if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8.
 
 This may work on Windows for server GPUs but it has only been tested on Linux. Usage on Windows will require the DSDT to be modified in BIOS.
+
+This method was first tested by [@godcrying](https://github.com/godcrying) in [#77](https://github.com/xCuri0/ReBarUEFI/issues/77).
