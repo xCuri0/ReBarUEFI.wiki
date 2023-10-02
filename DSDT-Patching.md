@@ -66,7 +66,7 @@ Change it to something like the following.
 CreateQWordField (BUF0, \_SB.PCI0._Y0F._LEN, M2LN)  // _LEN: Length
 CreateQWordField (BUF0, \_SB.PCI0._Y0F._MIN, M2MN)  // _MIN: Minimum Base Address
 CreateQWordField (BUF0, \_SB.PCI0._Y0F._MAX, M2MX)  // _MAX: Maximum Base Address
-// 36-bit for Ivy Bridge
+// 36-bit for Sandy/Ivy Bridge
 M2MX = 0xFFFFFFFFF
 
 If ((TUUD >= 0x1000))
