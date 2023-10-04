@@ -26,7 +26,7 @@ Windows Registry Editor Version 5.00
 "KMD_EnableReBarForLegacyASIC"=dword:00000001
 ```
 
-**If you have used multiple GPUs or have an iGPU in your PC your GPU registry path may be different instead of `0000`, in that case you will need to figure out the registry path of your active GPU**
+**If you have used multiple GPUs or have an iGPU in your PC the GPU registry path may be different instead of `0000`, in that case you will need to figure out the registry path of your active GPU**
 
 **Unsupported 4GB cards only work when BAR size is set to 2GB or smaller**. 4GB BAR causes graphics APIs (DX/Vulkan/OpenGL) to not work on unsupported 4GB cards. Even with 1 or 2GB BAR you might still have some issues in certain games with 4GB cards.
 
