@@ -1,4 +1,4 @@
-## Only use this for 32GB BAR GPUs on Linux. This is not required for the majority of users who want to enable resizable BAR for gaming use**
+## Only use this for 32GB BAR GPUs on Linux. This is not for the majority of users who want to enable resizable BAR for gaming use
 
 This allows 32GB BAR server cards such as P40 and M40 to function on Sandy/Ivy Bridge systems with **8GB of RAM installed** and **4G decoding off**. This also should work with gaming/workstation GPUs such as RTX 3090 (with ```NVreg_EnableResizableBar=1```) and RX 7900 XT.
 
