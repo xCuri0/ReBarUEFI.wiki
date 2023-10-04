@@ -261,7 +261,7 @@ Change letters in string of the line mentioned to uppercase
 Remove the ```IO (Decode16``` variable mentioned.
 
 ### _HID prefix must be all uppercase or decimal digits
-Change `_HID` prefix to uppercase, eg `Name (_HID, "Xpnp0c14")` to `Name (_HID, "XPNP0C14")`.
+Change `_HID` prefix to uppercase and remove `X`, eg `Name (_HID, "Xpnp0c14")` to `Name (_HID, "PNP0C14")`.
 
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out.
