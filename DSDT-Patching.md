@@ -83,7 +83,7 @@ M2LN = (M2MX - M2MN) + One
 
 6. Compile the modified DSDT by running ```iasl DSDTMod.dsl```. If iasl reports any errors you will have to manually fix them.
 
-7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original. **See bottom of this page for more information about this.**
+7. Create a new modified AmiBoardInfo using ```AmiBoardInfoTool -a AmiBoardInfo.efi -d DSDTMod.aml -o AmiBoardInfoMod.efi```. If you get the error ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..``` you'll need to remove unneeded code from the **DSDTMod.dsl** so that its compiled size is smaller than the original. **See bottom of this page for more information about fixing this.**
 
 8. Use UEFITool (non NE) to replace body on AmiBoardInfo module PE32 image section with our new **AmiBoardInfoMod.efi**
     ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
