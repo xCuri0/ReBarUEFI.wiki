@@ -21,3 +21,6 @@ Some motherboards do support 4G decoding even though it's not visible in the BIO
 5. Run ```setup_var (offset)``` replacing ```(offset)``` with what you got in step 4. If it already shows ```0x1``` despite being not enabled that's not an issue as you can easily solve it by doing ```setup_var (offset) 0x0```, rebooting, doing ```setup_var (offset) 0x1``` and again rebooting. If the variable is ```0x0``` you can simply enable it doing ```setup_var (offset) 0x1``` and rebooting. **If you get an error about GUID mismatch it is safe to ignore**. If the above doesn't work you can retry using ```setup_var_3``` instead of ```setup_var```.
 
 6. 4G decoding should work now. **Re-enable Secure Boot if you need it**.
+
+
+**If your BIOS doesn't have the 4G decoding option (common on Haswell) you can try asking vendor support for a BIOS with it, they will sometimes send one**
