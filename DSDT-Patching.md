@@ -247,7 +247,7 @@ M2LN = ((M2MX - M2MN) + One)
 # X79 DSDT Patch
 Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. These are the changes that need to be made to the DSDT instead
 
-1. Go to each `QWordMemory` and replace the 5 lines containing hex numbers with
+1. Go to each `QWordMemory` and replace the 5 lines containing hex numbers with.
 
 ```
                     0x0000000000000000, // Granularity
