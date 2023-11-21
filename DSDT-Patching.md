@@ -243,6 +243,23 @@ M2LN = ((M2MX - M2MN) + One)
 
 ## Continue to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)
 
+
+
+## X79 UEFIPatch
+Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. These are the changes that need to be made to the DSDT instead
+
+1. Go to each `QWordMemory` and replace the 5 lines containing hex numbers with
+
+```
+                    0x0000000000000000, // Granularity
+                    0x0000380000000000, // Range Minimum
+                    0x00003FFFFFFFFFFF, // Range Maximum
+                    0x0000000000000000, // Translation Offset
+                    0x0000080000000000, // Length
+```
+
+2. Go to the `If ((MALH || MALL))` If statements and remove them along with everything that was inside their braces.
+
 ## Common DSDT errors and fixes
 Most DSDT compilation errors can be solved easily but I've added these common ones here.
 
