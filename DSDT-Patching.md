@@ -1,7 +1,8 @@
 ### DSDT Patching is required only on the following motherboards.
 
-* Sandy/Ivy Bridge (**excluding HEDT (X79/LGA2011)**) motherboards which have applied UEFIPatch
+* Sandy/Ivy Bridge motherboards which have applied UEFIPatch
 * ASRock Haswell/Broadwell/Skylake/Kabylake (**excluding HEDT (X99/LGA2011 and X299/LGA2066)**) because these often come with broken DSDT for 4G decoding
+* X79 systems which have applied UEFIPatch `Extend MMIOH limit to fix Above 4G Decoding`
 * Systems without 4G decoding even in hidden settings, this fix will only work in Linux for them though (atleast with GPUs)
 
 **If you do not have a motherboard which requires DSDT patching you can skip to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)**
