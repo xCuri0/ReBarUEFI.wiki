@@ -16,6 +16,8 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 
 **You don't have to select individual patches in patches.txt, just use the file as is.**
 
+* **X79 / Sandy Bridge-E / Ivy Bridge-E will need to uncomment (remove `#` on second line with hex codes) the patch `Extend MMIOH limit to fix Above 4G Decoding (X79)`, it's commented because of its possible incompatibility with multi CPU systems.**
+
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell/terminal. It should look something like below the patches will differ depending on your BIOS
     ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
 
