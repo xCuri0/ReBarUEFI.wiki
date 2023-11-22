@@ -7,6 +7,8 @@
 
 **If you do not have a motherboard which requires DSDT patching you can skip to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)**
 
+**Before opening any issues about iASL errors make sure you have read bottom of the page explaining how to fix them**
+
 # Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
 
@@ -286,6 +288,15 @@ Remove the ```IO (Decode16``` variable mentioned.
 
 ### _HID prefix must be all uppercase or decimal digits
 Change `_HID` prefix to uppercase and remove `X`, eg `Name (_HID, "Xpnp0c14")` to `Name (_HID, "PNP0C14")`.
+
+## _UID inside processor declaration must be an integer (found a string)
+You will need to use regex to fix this, find ```Name\s+\(_UID,\s*\"PCI\d\-CP(.*)\"\)``` and replace with ```Name \(_UID, 0x0$1\)```. For example in Notepad++.
+
+![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/24864d61-64bd-413e-ba38-a77b0867e010)
+
+
+## Invalid object type for reserved name
+
 
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out.
