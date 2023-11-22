@@ -289,15 +289,15 @@ Remove the ```IO (Decode16``` variable mentioned.
 ### _HID prefix must be all uppercase or decimal digits
 Change `_HID` prefix to uppercase and remove `X`, eg `Name (_HID, "Xpnp0c14")` to `Name (_HID, "PNP0C14")`.
 
-## _UID inside processor declaration must be an integer (found a string)
+### _UID inside processor declaration must be an integer (found a string)
 You will need to use regex to fix this, find ```Name\s+\(_UID,\s*\"PCI\d\-CP(.*)\"\)``` and replace with ```Name \(_UID, 0x0$1\)```. For example in Notepad++.
 
 ![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/24864d61-64bd-413e-ba38-a77b0867e010)
 
-## Invalid object type for reserved name (_PLD: found Integer
+### Invalid object type for reserved name (_PLD: found Integer
 Again this uses regex, find ```(Name\s*\(_PLD,\s*)Package(\s\([^\)].*\)[^\)]*)``` and replace with ```$1Package() { Buffer$2}```.
 
-## Length is larger than Min/Max window
+### Length is larger than Min/Max window
 Calculate the correct Length by subtracting Minimum from Maximum and adding one, in the following example the correct Length value would be `0xFDE00000` instead of incorrect ```0xFDFC0000``` which is causing the error. Replace it with the correct value.
 
 ```
