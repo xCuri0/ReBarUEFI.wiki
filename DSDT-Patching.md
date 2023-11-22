@@ -252,7 +252,7 @@ Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. T
 1. Search for ```If (MALH || MALL)```, there will most likely be two results.
 2. Replace the contents of the If statement for each result, it should look something like the following.
 
-**Make sure that `_Y05` and `CRS1` is instead the identifier that was there before, for example it can be `_Y0B` and `CRS2` instead.**
+**Make sure that `CRS1` and `_Y05` is instead the identifier that was there before, for example it can be `CRS2` and `_Y0B` instead.**
 <pre>
 If ((MALH || MALL))
 {
