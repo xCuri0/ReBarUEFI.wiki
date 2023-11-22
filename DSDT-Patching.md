@@ -244,7 +244,7 @@ M2LN = ((M2MX - M2MN) + One)
 ## Continue to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)
 
 
-# X79 DSDT Patch
+# X79 DSDT Patch WIP DO NOT USE FOR NOW
 Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. These are the changes that need to be made to the DSDT instead.
 
 1. Go to each `QWordMemory` and replace the 5 lines containing hex numbers with.
