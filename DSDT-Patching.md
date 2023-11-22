@@ -5,9 +5,9 @@
 * X79 systems which have applied UEFIPatch `Extend MMIOH limit to fix Above 4G Decoding`
 * Systems without 4G decoding even in hidden settings, this fix will only work in Linux for them though (atleast with GPUs)
 
-**If you do not have a motherboard which requires DSDT patching you can skip to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI)**
+**If you do not have a motherboard which requires DSDT patching you can skip to [Flashing modified UEFI](https://github.com/xCuri0/ReBarUEFI/wiki/Flashing-modified-UEFI).**
 
-**Before opening any issues about iASL errors make sure you have read bottom of the page explaining how to fix them**
+**Before opening any issues about iASL errors make sure you have read the bottom of the page explaining how to fix them.**
 
 # Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
