@@ -251,6 +251,7 @@ Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. T
 
 1. Search for ```If (MALH || MALL)```, there will most likely be two results.
 2. Replace the contents of the If statement for each result, it should look something like the following.
+**Make sure that `_Y05` is instead the identifier that was there before, for example it can be `_Y0B` instead.**
 <pre>
 If ((MALH || MALL))
 {
@@ -263,8 +264,6 @@ If ((MALH || MALL))
 	M2LN = (M2MX - M2MN) + One
 }
 </pre>
-
-**Make sure that `_Y05` is instead the identifier that was there before, for example it can be `_Y0B` instead.**
 
 ## Common DSDT errors and fixes
 Most DSDT compilation errors can be solved easily but I've added these common ones here.
