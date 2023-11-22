@@ -294,9 +294,21 @@ You will need to use regex to fix this, find ```Name\s+\(_UID,\s*\"PCI\d\-CP(.*)
 
 ![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/24864d61-64bd-413e-ba38-a77b0867e010)
 
+## Invalid object type for reserved name (_PLD: found Integer
+Again this uses regex, find ```(Name\s*\(_PLD,\s*)Package(\s\([^\)].*\)[^\)]*)``` and replace with ```$1Package() { Buffer$2}```.
 
-## Invalid object type for reserved name
+## Length is larger than Min/Max window
+Calculate the correct Length by subtracting Minimum from Maximum and adding one, in the following example the correct Length value would be `0xFDE00000` instead of incorrect ```0xFDFC0000``` which is causing the error. Replace it with the correct value.
 
+```
+DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWrite,
+	0x00000000,         // Granularity
+	0x02000000,         // Range Minimum
+	0xFFDFFFFF,         // Range Maximum
+	0x00000000,         // Translation Offset
+	0xFDFC0000,         // Length
+	,, _Y04, AddressRangeMemory, TypeStatic)
+```
 
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out.
