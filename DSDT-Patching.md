@@ -245,7 +245,7 @@ M2LN = ((M2MX - M2MN) + One)
 
 
 # X79 DSDT Patch
-**Only use this patch if you have applied UEFIPatch ```Extend MMIOH limit to fix Above 4G Decoding```**
+**Only use this patch if you have applied UEFIPatch ```Extend MMIOH limit to fix Above 4G Decoding```.**
 
 Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. These are the changes that need to be made to the DSDT instead.
 
