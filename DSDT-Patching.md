@@ -256,9 +256,9 @@ Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. T
 <pre>
 If ((MALH || MALL))
 {
-	CreateQWordField (BUF0, \_SB.PCI0.<b>_Y05</b>._LEN, M2LN)  // _LEN: Length
-	CreateQWordField (BUF0, \_SB.PCI0.<b>_Y05</b>._MIN, M2MN)  // _MIN: Minimum Base Address
-	CreateQWordField (BUF0, \_SB.PCI0.<b>_Y05</b>._MAX, M2MX)  // _MAX: Maximum Base Address
+	CreateQWordField (CRS2, \_SB.PCI0.<b>_Y05</b>._LEN, M2LN)  // _LEN: Length
+	CreateQWordField (CRS2, \_SB.PCI0.<b>_Y05</b>._MIN, M2MN)  // _MIN: Minimum Base Address
+	CreateQWordField (CRS2, \_SB.PCI0.<b>_Y05</b>._MAX, M2MX)  // _MAX: Maximum Base Address
 	// MMIOH range 56 - 64 TB
 	M2MX = 0x00003FFFFFFFFFFF
 	M2MN = 0x0000380000000000
