@@ -254,17 +254,17 @@ Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. T
 1. Search for ```If (MALH || MALL)```, there will most likely be two results.
 2. Replace the contents of the If statement for each result, it should look something like the following.
 
-**Make sure that `CRS1` and `_Y05` is instead the identifier that was there before, for example it can be `CRS2` and `_Y0B` instead.**
+**Make sure that `CRS1` and `_Y05` is instead the identifier that was there before, for example it can be `CRS2` and `_Y0B` instead. For the second If statement that you replace make sure to use ```M3``` instead of ```M2``` or you will get error ```Name already exists in scope```**
 <pre>
 If ((MALH || MALL))
 {
-	CreateQWordField (<b>CRS1</b>, \_SB.PCI0.<b>_Y05</b>._LEN, M2LN)  // _LEN: Length
-	CreateQWordField (<b>CRS1</b>, \_SB.PCI0.<b>_Y05</b>._MIN, M2MN)  // _MIN: Minimum Base Address
-	CreateQWordField (<b>CRS1</b>, \_SB.PCI0.<b>_Y05</b>._MAX, M2MX)  // _MAX: Maximum Base Address
+	CreateQWordField (<b>CRS1</b>, \_SB.PCI0.<b>_Y05</b>._LEN, <b>M2</b>LN)  // _LEN: Length
+	CreateQWordField (<b>CRS1</b>, \_SB.PCI0.<b>_Y05</b>._MIN, <b>M2</b>MN)  // _MIN: Minimum Base Address
+	CreateQWordField (<b>CRS1</b>, \_SB.PCI0.<b>_Y05</b>._MAX, <b>M2</b>MX)  // _MAX: Maximum Base Address
 	// MMIOH range 56 - 64 TB
-	M2MX = 0x00003FFFFFFFFFFF
-	M2MN = 0x0000380000000000
-	M2LN = (M2MX - M2MN) + One
+	<b>M2</b>MX = 0x00003FFFFFFFFFFF
+	<b>M2</b>MN = 0x0000380000000000
+	<b>M2</b>LN = (M2MX - M2MN) + One
 }
 </pre>
 
