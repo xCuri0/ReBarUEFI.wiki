@@ -9,7 +9,7 @@
 
 **Before opening any issues about iASL errors make sure you have read the bottom of the page explaining how to fix them.**
 
-**Any warnings output by iASL are safe to ignore**
+**Warnings outputed by iASL are safe to ignore**
 
 # Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
