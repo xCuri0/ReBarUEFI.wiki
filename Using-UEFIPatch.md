@@ -8,6 +8,7 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 * Increase MMIO space to 64GB (Haswell/Broadwell). Full 512GB/39-bit isn't possible yet.
 * Increase MMIO space from 16GB to full usage of 64GB/36-bit range (Sandy/Ivy Bridge). **Requires DSDT modification on certain motherboards. See wiki page [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch) for more information.**
 * Remove NVRAM whitelist to solve ReBarState ```GetLastError: 5```
+* X79 Above 4G Decoding fix
 
 ### Using UEFIPatch
 1. Download UEFIPatch from [here](https://github.com/LongSoft/UEFITool/releases/tag/0.28.0). As of writing this the latest version is 0.28.0 released in March 2020.
