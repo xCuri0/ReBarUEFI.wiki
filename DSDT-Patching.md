@@ -18,7 +18,7 @@ If you've applied patch **Replace 16GB MMIO region with complete use of physical
 Make sure 4G decoding is enabled before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option.
 
 ### Windows
-Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your Pci Bus range ends at ```FFFFFFFFF``` or above then DSDT modification isn't required. **GPU will only show under Large Memory after Resizable BAR is enabled.**
+Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your Pci Bus range ends at ```FFFFFFFFF``` or above then DSDT modification isn't required. **GPU will only show under Large Memory after Resizable BAR is enabled if it supports Resizable BAR.**
 
 ![large memory good](https://user-images.githubusercontent.com/29529557/207220268-350a96e6-ed0a-401b-8e7f-29cd56f2359e.png)
 
