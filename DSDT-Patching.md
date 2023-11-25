@@ -11,7 +11,7 @@
 
 **All warnings output by iASL are safe to ignore and will not cause any issues.**
 
-**Please be aware of [pad file issue](Checking for pad file issue) when modifying DSDT on ASUS motherboards. You can get the `.ffs` of your modified `AmiBoardInfo` by using UEFITool **Extract as-is** on the DXE Driver after replacing the PE32 on a temporary copy of the BIOS**
+**Please be aware of [pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) when modifying DSDT on ASUS motherboards. You can get the `.ffs` of your modified `AmiBoardInfo` by using UEFITool **Extract as-is** on the DXE Driver after replacing the PE32 on a temporary copy of the BIOS**
 
 # Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
