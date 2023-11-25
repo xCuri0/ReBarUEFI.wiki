@@ -108,7 +108,7 @@ If you're **unable to boot Windows or have non functioning GPU with 4G Decoding 
 Make sure **4G decoding is enabled** before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option. **If Windows crashes/freezes on boot logo with 4G Decoding enabled then patching is required**
 
 ### Windows
-Open Device Manager and select **View -> Resources by Type**. If you have **Large Memory** then this isn't needed. 
+Open Device Manager and select **View -> Resources by Type**. If you have **Large Memory** then this isn't needed. Only the Pci Bus Large memory needs to exist, GPU supporting Resizable BAR will only show under Large Memory after Resizable BAR is enabled.
 
 ### Linux
 Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus resource is larger than ```0xffffffff```, if so then this isn't needed.
