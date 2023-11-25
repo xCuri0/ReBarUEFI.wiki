@@ -10,6 +10,8 @@
 
 * 32GB BAR doesn't work on Ivy Bridge even when using less than 32GB of RAM which should keep total under 64GB, there is a workaround in the issue though. [#77](https://github.com/xCuri0/ReBarUEFI/issues/77)
 
+* 2GB BAR doesn't work on some systems, especially LGA1151 and X79.
+
 ## Resizable BAR doesn't work on NVIDIA RTX 30 series GPU
 
 A VBIOS update is required to support Resizable BAR. NVIDIA provides instructions on how to update it [GeForce RTX 30 Series Performance Accelerates With Resizable BAR Support](https://www.nvidia.com/en-us/geforce/news/geforce-rtx-30-series-resizable-bar-support/).
