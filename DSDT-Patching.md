@@ -18,7 +18,7 @@ If you've applied patch **Replace 16GB MMIO region with complete use of physical
 Make sure 4G decoding is enabled before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option.
 
 ### Windows
-Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your Pci Bus range ends at ```FFFFFFFFF``` or above then DSDT modification isn't required. **GPU supporting Resizable BAR will only show under Large Memory after Resizable BAR is enabled.**
+Open Device Manager, select **View -> Resources by Type** and expand **Large Memory**. If your Pci Bus range ends at ```FFFFFFFFF``` or above then DSDT modification isn't required. **GPUs supporting Resizable BAR will only show under Large Memory after Resizable BAR is enabled.**
 
 ![large memory good](https://user-images.githubusercontent.com/29529557/207220268-350a96e6-ed0a-401b-8e7f-29cd56f2359e.png)
 
@@ -108,7 +108,7 @@ If you're **unable to boot Windows or have non functioning GPU with 4G Decoding 
 Make sure **4G decoding is enabled** before doing the following. See [Enabling hidden 4G decoding](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) if you cannot find the option. **If Windows crashes/freezes on boot logo with 4G Decoding enabled then patching is required**
 
 ### Windows
-Open Device Manager and select **View -> Resources by Type**. If you have **Large Memory** then this isn't needed. Only the Pci Bus Large memory needs to exist, GPU supporting Resizable BAR will only show under Large Memory after Resizable BAR is enabled.
+Open Device Manager and select **View -> Resources by Type**. If you have **Large Memory** then this isn't needed. **Only the Pci Bus Large memory needs to show, GPUs supporting Resizable BAR will only show under Large Memory after Resizable BAR is enabled.**
 
 ### Linux
 Run ```sudo dmesg | grep "root bus resource"``` and see if the last root bus resource is larger than ```0xffffffff```, if so then this isn't needed.
