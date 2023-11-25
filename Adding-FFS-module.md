@@ -8,6 +8,8 @@ Start by getting a copy of your motherboard BIOS, you can often find it on the m
 It's possible to follow this guide on Linux or macOS but Windows is recommend because MMTool and IFRExtractor GUI are Windows only.
 
 ## UEFITool method (recommended)
+**If you have an ASUS motherboard especially 4th gen and earlier it's recommended that you use MMTool instead**
+
 1. Open your BIOS in UEFITool. As of writing this (December 2022) only non-NE (0.28) supports adding modules.
 2. **File -> Search** and do a **Header only** **GUID** search for ```3C1DE39F-D207-408A-AACC-731CFB7F1DD7```. This is the GUID of the **PciBus** module
 
