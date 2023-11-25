@@ -11,7 +11,7 @@
 
 **All warnings output by iASL are safe to ignore and will not cause any issues.**
 
-**Please be aware of [pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) when modifying DSDT on ASUS motherboards. You can get the `.ffs` of your modified `AmiBoardInfo` by using UEFITool **Extract as-is** on the DXE Driver after replacing the PE32 on a temporary copy of your BIOS.**
+**Please be aware of [pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) when modifying DSDT on ASUS motherboarda. This page contains information about doing the workaround** 
 
 # Sandy/Ivy Bridge DSDT patch
 If you've applied patch **Replace 16GB MMIO region with complete use of physical address space (Ivy Bridge)** and have problems booting Windows or get an error about insufficient resources you'll need to patch the DSDT. You can both make Windows/Linux load a patched DSDT but we will be modifying it in the UEFI firmware.
@@ -95,7 +95,7 @@ M2LN = (M2MX - M2MN) + One
 8. Use UEFITool (non NE) to replace body on AmiBoardInfo module PE32 image section with our new **AmiBoardInfoMod.efi**
     ![image](https://user-images.githubusercontent.com/29529557/199661127-85c558f6-0bd6-4b3c-9145-cd6480fff589.png)
 
-**Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
+**Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround). You can get the `.ffs` of your modified `AmiBoardInfo` by using UEFITool **Extract as-is** on the DXE Driver after replacing the PE32 on a temporary copy of your BIOS.****
 
 9. Save the modified BIOS
 
@@ -243,7 +243,7 @@ M2LN = ((M2MX - M2MN) + One)
 8. Search for that GUID in **UEFITool (non NE)** and replace body on the **Raw section** with **DSDTMod.aml**
 </details>
 
-**Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround).**
+**Make sure to [check for pad file issue](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#checking-for-pad-file-issue) and use the workaround if needed, see [Pad file issue workaround](https://github.com/xCuri0/ReBarUEFI/wiki/Using-UEFIPatch#pad-file-issue-workaround). You can get the `.ffs` of your modified `AmiBoardInfo` or `DsdtAsl` by using UEFITool **Extract as-is** on the DXE Driver after replacing the PE32 on a temporary copy of your BIOS.** **
 
 9. Save the modified BIOS
 
