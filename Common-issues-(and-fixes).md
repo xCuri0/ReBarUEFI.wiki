@@ -4,6 +4,7 @@
 * 32GB BAR or 16GB BAR + 32GB RAM doesn't work on Haswell. This isn't due to hardware limitations like Ivy Bridge's 64GB addressing limitation, Haswell is capable of addressing up to 512GB but for some reason the BIOS is incapable of using that space even when ```AddMemorySpace``` is modified. [#20](https://github.com/xCuri0/ReBarUEFI/issues/20)
 * ASRock Z170 K4/D3 Intel SATA controller doesn't work while 4G decoding is enabled. [#38](https://github.com/xCuri0/ReBarUEFI/issues/38)
 * Possible issues with NVIDIA GPUs on X79, needs further investigation to confirm.
+* 32GB BAR doesn't work on Ivy Bridge even when using less than 32GB of RAM. [#77](https://github.com/xCuri0/ReBarUEFI/issues/77), there is a workaround though.
 
 ## Resizable BAR doesn't work on NVIDIA RTX 30 series GPU
 
