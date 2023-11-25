@@ -10,7 +10,7 @@
 
 * 32GB BAR doesn't work on Ivy Bridge even when using less than 32GB of RAM which should keep total under 64GB, there is a workaround in the issue though. [#77](https://github.com/xCuri0/ReBarUEFI/issues/77)
 
-* 2GB BAR doesn't work on some systems, especially LGA1151 and X79.
+* 2GB BAR doesn't work on some systems, especially LGA1151 and X79. Most people aren't going to have any use for 2GB BAR though.
 
 ## Resizable BAR doesn't work on NVIDIA RTX 30 series GPU
 
