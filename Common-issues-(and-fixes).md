@@ -1,7 +1,7 @@
 # Current known issues
 * Many Haswell systems do not have the 4G decoding option, making it impossible to use ReBarUEFI at full size on them. [#14](https://github.com/xCuri0/ReBarUEFI/issues/14)
 * LGA1151 various issues with display output on a few motherboards. It's still possible to boot to OS though you might need a monitor (or dummy HDMI) connected to iGPU. [#4](https://github.com/xCuri0/ReBarUEFI/issues/4)
-* 32GB BAR or 16GB BAR + 32GB RAM doesn't work on Haswell. This isn't due to hardware limitations like Ivy Bridge's 64GB limitation, Haswell is capable of addressing upto 512GB but for some reason the BIOS is incapable of using that space even when ```AddMemorySpace``` is modified. [#20](https://github.com/xCuri0/ReBarUEFI/issues/20)
+* 32GB BAR or 16GB BAR + 32GB RAM doesn't work on Haswell. This isn't due to hardware limitations like Ivy Bridge's 64GB addressing limitation, Haswell is capable of addressing up to 512GB but for some reason the BIOS is incapable of using that space even when ```AddMemorySpace``` is modified. [#20](https://github.com/xCuri0/ReBarUEFI/issues/20)
 * ASRock Z170 K4/D3 Intel SATA controller doesn't work while 4G decoding is enabled. [#38](https://github.com/xCuri0/ReBarUEFI/issues/38)
 * Possible issues with NVIDIA GPUs on X79, needs further investigation to confirm.
 
