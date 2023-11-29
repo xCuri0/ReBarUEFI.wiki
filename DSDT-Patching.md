@@ -251,7 +251,7 @@ M2LN = ((M2MX - M2MN) + One)
 
 
 # X79 DSDT Patch
-### ⚠ Please make sure you use MMTool 4.5 to replace the AmiBoardInfo module when doing this, there have been reports of newer MMTool versions and UEFITool causing high voltages when using overclocking
+### ⚠ Please make sure you use MMTool 4.50.0.23 to replace the AmiBoardInfo module when doing this, there have been reports of newer MMTool versions and UEFITool causing high voltages when using overclocking
 
 **Only use this patch if you have applied UEFIPatch ```Extend MMIOH limit to fix Above 4G Decoding```.**
 
