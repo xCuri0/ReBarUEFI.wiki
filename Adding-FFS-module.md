@@ -34,6 +34,7 @@ It's possible to follow this guide on Linux or macOS but Windows is recommend be
 
 ## MMTool method
 **Only use if UEFITool method doesn't work for you**
+
 **Use MMTool version 4.50.0.23**
 
 1. Open MMTool and click **Load Image** to open your BIOS file.
