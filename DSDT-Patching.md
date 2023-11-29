@@ -251,7 +251,8 @@ M2LN = ((M2MX - M2MN) + One)
 
 
 # X79 DSDT Patch
-### Use X79 DSDT patch on unlocked processors at your own risk, there have been reports of voltage becoming locked at 1.55v
+### ⚠ Please make sure you use MMTool 4.5 to replace the AmiBoardInfo module when doing this, there have been reports of newer MMTool versions and UEFITool causing high voltages when using overclocking
+
 **Only use this patch if you have applied UEFIPatch ```Extend MMIOH limit to fix Above 4G Decoding```.**
 
 Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. These are the changes that need to be made to the DSDT instead.
