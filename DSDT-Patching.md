@@ -257,7 +257,7 @@ M2LN = ((M2MX - M2MN) + One)
 
 Follow the regular Sandy/Ivy Bridge guide for extracting/recompiling the DSDT. These are the changes that need to be made to the DSDT instead.
 
-1. Search for ```If (MALH || MALL)```, there will most likely be two results.
+1. Search for ```If ((MALH || MALL))```, there will most likely be two results.
 2. Replace the contents of the If statement for each result, it should look something like the following.
 
 **Make sure that `CRS1` and `_Y05` is instead the identifier that was there before, for example it can be `CRS2` and `_Y0B` instead. For the second If statement that you replace make sure to use ```M3``` instead of ```M2``` or you will get error ```Name already exists in scope```**
