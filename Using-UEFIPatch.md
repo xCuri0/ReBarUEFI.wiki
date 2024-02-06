@@ -57,7 +57,10 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 4. Click **Save Image As** to save the modified BIOS. **This file will be used for the next steps**. 
 
-You can verify that the pad files are proper if you want to. 
+Verify that the pad files are proper before continuing.
+
+When replacing a **TE Image** (used **only** for the X79 4G decoding fixed) you may find that even MMTool still causes pad file issue, in that case you will need to manually do the patch using a hex editor. [@ZOXZX](https://github.com/ZOXZX) explained it in the comment [here](https://github.com/xCuri0/ReBarUEFI/issues/48#issuecomment-1890331162)
+
 
 ## Continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)
 
