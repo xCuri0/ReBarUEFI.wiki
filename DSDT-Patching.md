@@ -316,6 +316,10 @@ DWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWri
 	,, _Y04, AddressRangeMemory, TypeStatic)
 ```
 
+### Invalid object type for reserved name ^  (_PLD: found Buffer, Package required)
+
+See https://github.com/acpica/acpica/issues/122#issuecomment-604045199
+
 ### AmiBoardInfoTool says ```ERROR: PE32 has .ROM but not DYNAMIC_BASE set -> Unpatchable atm..```
 Remove unneeded ACPI ```_OSI``` entries to reduce DSDT size. Thanks [lyzzz on win-raid](https://winraid.level1techs.com/t/experimental-resizable-bar-dxe-driver/89534/149) for figuring this out.
 
