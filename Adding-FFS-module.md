@@ -19,6 +19,7 @@ It's possible to follow this guide on Linux or macOS but Windows is recommend be
 
     If you don't get any results you can try doing hex search for ```CF8034BE``` or Unicode text search for ```PciBus``` to locate the DXE volume.
 
+**If you get 2 results you will need to add the DXE driver to both volumes**
 
 3. Scroll to the end of the volume that the **DXE driver** is located in. Right click on the last module and select **Insert after**. Pick the **ReBarDxe.ffs** file that you downloaded and click **Open**.
 
