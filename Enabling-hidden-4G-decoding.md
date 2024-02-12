@@ -2,7 +2,7 @@ Some motherboards do support 4G decoding even though it's not visible in the BIO
 
 **Before enabling 4G decoding make sure that CSM is off otherwise you might face issues such as black screen or unable to enter BIOS. When CSM is off boot logo will be at full monitor resolution with no stretching/blurring**
 
-1. Open your BIOS in UEFITool and search for ```4G Decod``` **(NOT Decode)** with Unicode enabled. If it doesn't find anything try searching for ```Above 4G``` or ```MMIO```. It can also be called ```64-Bit Resource Allocation``` or similar
+1. Open your BIOS in UEFITool and search for ```4G Decod``` **(NOT Decode)** with Unicode enabled. If it doesn't find anything try searching for ```Above 4G``` or ```MMIO```. It can also be called ```64-Bit Resource Allocation``` or similar. Some platforms require you enable **Above 4GB MMIO assignment** too.
 
 ![image](https://user-images.githubusercontent.com/29529557/200131066-b82ffcc3-0343-4bdb-ab20-3726d8ba0754.png)
 
