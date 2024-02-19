@@ -28,9 +28,9 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 
 * **Intel 9 Series Chipset (H97/Z97) will additionally need to apply [BdwUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/BdwUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched .\BdwUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
 
-**If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)**
+**If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) using the unpatched BIOS file.**
 
-**Any errors reported by UEFIPatch are safe to ignore**
+**Any errors reported by UEFIPatch are safe to ignore.**
 
 4. You'll get a new file created with **.patched** as the extension. **This file will be used for the next steps if there isn't pad file issue.** If you used the USB 3 patch make sure there is no file with extension **.patched.patched**.
 
