@@ -66,4 +66,4 @@ When replacing a **TE Image** (used **only** for the X79 4G decoding fix) you ma
 
 Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering this workaround for the pad file issues.
 
-If you're interested in creating your own patches these were all reverse engineered using Ghidra with efiSeek plugin.
+If you're interested in creating your own patches, these were all reverse engineered using Ghidra with efiSeek plugin.
