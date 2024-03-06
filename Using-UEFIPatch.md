@@ -59,7 +59,7 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
 Verify that the pad files are proper before continuing.
 
-When replacing a **TE Image** (used **only** for the X79 4G decoding fix) you may find that even MMTool still causes pad file issue, in that case you will need to manually do the patch using a hex editor. [@ZOXZX](https://github.com/ZOXZX) explained it in the comment [here](https://github.com/xCuri0/ReBarUEFI/issues/48#issuecomment-1890331162). Also if you have any issues applying the **Runtime** patch it's completely optional (relating to EFI applications accessing PCIe BAR like OpenCore boot audio) and you can skip it.
+When replacing a **TE Image** (used **only** for the X79 4G decoding fix) you may find that even MMTool still causes pad file issue, in that case you will need to manually do the patch using a hex editor. [@ZOXZX](https://github.com/ZOXZX) explained it in the comment [here](https://github.com/xCuri0/ReBarUEFI/issues/48#issuecomment-1890331162). Also if you have any issues applying the **Runtime** patch it's completely optional (used for EFI applications accessing PCIe BAR like OpenCore boot audio) and you can skip it.
 
 
 ## Continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching)
