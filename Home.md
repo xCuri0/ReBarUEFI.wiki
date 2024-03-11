@@ -3,10 +3,10 @@ Welcome to the ReBarUEFI wiki, here you will find guides for adding the module a
 You can find the firmware modification guide starting with [Adding FFS module](https://github.com/xCuri0/ReBarUEFI/wiki/Adding-FFS-module).
 
 If you're having any problems after successfully doing all the required modifications see [Common issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) before opening an issue.
+
+Over 200 different motherboards have been tested to be working.
 <details>
 <summary>
-
-Over 200 different motherboards have been tested to be working
 
 ## List of tested motherboards (copied from [#11](https://github.com/xCuri0/ReBarUEFI/issues/11))
 </summary>
