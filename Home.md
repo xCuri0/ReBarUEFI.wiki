@@ -6,6 +6,8 @@ If you're having any problems after successfully doing all the required modifica
 <details>
 <summary>
 
+Over 200 different motherboards have been tested to be working
+
 ## List of tested motherboards (copied from [#11](https://github.com/xCuri0/ReBarUEFI/issues/11))
 </summary>
 
@@ -161,5 +163,70 @@ If you're having any problems after successfully doing all the required modifica
 | @98sec | GIGABYTE B450M DS3H | RX 5700 XT | 8GB | N | Resume from sleep works. Downgrade BIOS to F52 (AGESA 1.0.0.6) to be able to flash modded latest BIOS (F64 used here)
 | @shrshnka | ASRock Z170 Pro4S | RTX 3070 | 8GB | Y | Resume from sleep works
 | @vinaoc | ASUS PRIME Z270-A | RX 580 | 8GB | Y | Resume from sleep works
-| @CNduan | Gigabyte Z97-HD3 2.1 | RX 5700 XT |  8GB | Y | Resume from sleep works
+| @CNduan | Gigabyte Z97-HD3 2.1 | RX 5700 XT | 8GB | Y | Resume from sleep works
+| @andlbrei | ASUS SABERTOOTH Z170 S | Arc A770 | 16GB | Y | Sleep works after updating Intel ME. I could not get ASUS BIOS Flashback to work (selected file is not a proper BIOS), so I used AFUDOS to flash, worked great.
+| @ShockTime | ASUS Z170i Pro Gaming | RX 6700 XT | 16GB | Y |
+| @tiburcillo | Asus EX-B250M-V3 | Pro W6600 | 8GB | Y | Resume from sleep works. Arc A770 8GB VRAM also works
+| @Flyw4vy | Optiplex 7010 MT | RX 5600 | 8GB | Y | 
+| @DarkRiDDeR | Huananzhi X79-ZD3RE V2 | RX 590 | 8GB | N
+| @flamingleg | MSI Z170A PC MATE | RX 6600 XT | 8GB | Y
+| @dbaggett262 | MACHINIST X99-MR9D PLUS v2.0 | RTX 3070 | 8GB | N | Used regular MACHINIST X99-MR9D shortcuts/info in Mi899 to run AMIFlash to extract stock BIOS and flash modded BIOS, since X99-MR9D PLUS (v2.0 or otherwise) is not in Mi899 database.
+| @Jun-TheTechShinobi | Dell OptiPlex 3010 | Tesla M40 | 32GB | N | Below is the [firmware section of my worklog](https://techshinobi.org/posts/cheapai/#firmware), check the full blog post for hardware mod, server installing, and budget strategy for cheapskate.
+| @Baks456 | Atermiter X99 | RX 6700 | 16GB | N | 
+| @fyr233 | TYAN S8030GM2NE | Moore Threads MTT S80 | 16 GB | N | This GPU requires resizeBAR. If not, the driver can't be installed. If the resizeBAR is 8GB, there will be many bugs. 16GB will be fine.
+| @ThanatosUA | Huanan X79 Gaming Deluxe | RTX 4070 | 16GB | N 
+| @puuska | ThinkStation P500 | RX 580 2048SP | 8GB | N | Resume from sleep not working, black screen after resume. Flashing BIOS requires external programmer as the flash descriptor is locked and you cant flash anything except stock bios via lenovo's tool
+| @terminatorul | Gigabyte X399 AORUS Gaming 7 WiFi | RX 5700 XT | 8GB | N | must be flashed from within UEFI setup, using QFlash option
+| @Rasmus715 | MSI B150 Gaming M3 | RX 6800 XT | 16GB | Y | Resume from sleep works. Using in pair with Intel QTJ1 ES. Attaching BIOS with Re-BAR support and microcodes for Coffee Lake / ES [here](https://drive.google.com/file/d/1CcbKBgSH36Z9MMYA76uUK9CxxB_x2ZR7/view?usp=sharing)
+| @Karalux | ASRock IMB-180 | RX 590 | 8GB | Y | Custom bios from AsRock to add above 4G decoding, [IMB1801.70Rebar.zip](https://github.com/xCuri0/ReBarUEFI/files/13401167/IMB1801.70Rebar.zip)
+| @FPSUsername | ASUS ROG Maximus VII Ranger | RX 6600 | 8GB | Y | Need to extract PCIeBus, PCIeHostBridge and NvramSmi from the UEFIPatch patched bios and replace the modules in an unpatched bios using MMTool 4.5. [BdwUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/BdwUSB3.txt) patch must also be included to fix keyboard issue. [MAXIMUS-VII-RANGER-ASUS-3503-REBAR.zip](https://github.com/xCuri0/ReBarUEFI/files/13465265/MAXIMUS-VII-RANGER-ASUS-3503-REBAR.zip)
+@fabriguzden | Gigabyte Z77X-UD5H | RTX 3060 | 16GB | Y | Requires [DSDT modification](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#sandyivy-bridge-dsdt-patch). [Z77XUD5H+ReBar+NVMe+4G Decode All Options Show.zip](https://github.com/xCuri0/ReBarUEFI/files/13465369/Z77XUD5H%2BReBar%2BNVMe%2B4G.Decode.All.Options.Show.zip)
+| @SignalSpectre | ASUS Rampage IV Formula | Arc A770 | 16GB | N | Resume from sleep works. X79 only needs DSDT patching if Linux.  Don't use an ARC GPU with a 4 core ivy bridge cause no rebar can save you from the bad Intel driver optimization (in Overwatch I lost around 80 fps going from the RX570 to the ARC, in Apex the loss was about 60 fps, all of this with rebar enabled).
+| @jansebastiangr | ASUS ROG STRIX Z270G | Arc A770 | 8GB | Y | BIOS Flash ONLY works via AFUDOS (Rufus) USB Drive
+| @b800047 | GIGABYTE B450M DS3H WIFI | Arc A770 | 16GB | N | Downgrade BIOS to F51 (AGESA 1.0.0.6) to be able to flash modded latest BIOS (F66b used here). shoutout to this video for giving me in idea on how i should install mine [youtube.com/watch?v=waIjkovptXA](https://www.youtube.com/watch?v=waIjkovptXA)
+| @jwagnervaz | Atermiter ZX-DU99D4 | RX 5700 XT | 8GB | N |
+| @mrm1key | Asus Z170 PRO Gaming | Arc A770 | 16GB | Y |
+| @YaZie96 | ASRock Z97 Extreme 9 | RTX 4070 Ti | 16GB | Y | Resume from sleep works
+| @Hiuzuki | MUCAI P4-X99 | RX 5500 XT | 8GB | N | Make sure the options "BIOS Lock" and "Host-Flash Lock Down" ara disabled in BIOS. They are located in "Intel RCSetup Menu / PCH Configuration". Thanks to the Youtube user "@gabrielzika27"
+| @Thalhammer | Supermicro X10DRi-T | Arc A380 | 8GB | N | 
+| @Listenwzt | ASUS H97 PRO GAMER | RTX 4060 Ti | 8GB | Y |
+| @WarhammerTH | Gigabyte B360M D3P | MTT S80 16GB | 16GB | Y | Using F14 BIOS
+| @77loop | ASRock X79 Extreme 9 | RTX 3060 | 16GB | Y | Resume from sleep works
+| @xtomasnemec | ASUS TUF Z270 Mark 2 | Arc A750 | 16GB | Y
+| @rootBrz | ASUS H110M-C | RX 580 8GB | 8GB | Y | Used 4212 ver. of bios. Flashed .rom file through this [guide](https://www.youtube.com/watch?v=DwJS8-GTgRU), after patching .rom with UEFI Patch you need to extract body of the rom through UEFI Tool as shown in video. The size should be equal to 16384 KB, not 16386 KB. Also attached my modified bios in case someone needs it. [bios.zip](https://github.com/xCuri0/ReBarUEFI/files/14074884/bios.zip)
+| @Le-choo | MSI B150i GAMING PRO | RX 6700 | 16GB | N
+| @NickjacksonD | ASUS H110M-C | Arc A750 | 8GB | Y | Followed the main guide, my bios file was 16777kb, installed anyway to test (same asus h110m-c board) and had black screen with gpu attached issues. Simply downloaded rootBRz 's file and installed it, and it worked!
+| @NitrousX | MSI X99A XPOWER GAMING TITANIUM | RTX 3080 | 16GB | Y | Flash using M-Flash over USB BIOS revision E7A21IMS.150
+| @itsmaxx1 | Gigabyte A320-S2H (rev 3.0) | RX 6700 XT | 16GB Y | Resume from sleep works. Need to downgrade BIOS to F2 to flash
+| @d0x360 | Gigabyte X99A UD4 (WiFi) (rev 1.00) | RTX 3080 Ti | 16GB | Y
+| @generaleramon | Biostar X370GTN | RX 5700 XT | 8GB | N |
+| @dima102russ | ASUS Z170 Pro Gaming | RX 5700 XT | 8GB | Y | Resume from sleep doesn't work
+| @creble | Gigabyte B365M H | RTX 3060 Ti | 8GB | 8GB | Y | Resume from sleep works
+| @Dantrigger | ASUS Maximus IX Code | RTX 4090 | 32GB | Y | 
+| @shikulja | Asus Maximus IX Formula | RX 580 8GB | 8GB | Y | Used Bios unlock (uefi) + FPT. The bios unlock + flashrom(dos internal) method also worked. After flashing Nvme+sata hard drives are not detected. Hard reset safe_boot+clear_cmos MB buttons helps.
+| @SlAvEnChIk | Asus Maximus VIII Ranger | RTX 4070 | 16GB | Y | Need to enable iGPU in BIOS
+| @Eugene-Dubovski | ASRock Z77 Pro4-M | Arc A750 8GB | 8GB | Y | Requires DSDT modification. Resume from sleep works
+| @tiejam | ASUS Maximus VII FORMULA | RTX 4080 | 16GB | Y | 
+| @predprey2 | ASUS Sabertooth Z77 | RTX 4070 Ti | 16GB | Y |
+| @Pereira2004 | Gigabyte AB350 gaming 3 | RX 6700 XT | 16GB | N | Had to downgrade BIOS to F31 to be abble to use Q-Flash and flash last one (F52n) with rebar mod inserted |
+| @Supersiegger16 | Gigabyte AX370 Gaming 3 | RX 590 | 8GB | N | Flashing modified BIOS with [FlashDOS 1.2](https://winraid.level1techs.com/t/tool-flashrom-v1-2-dos/36544) worked perfectly (while already having the newest BIOS (F51m) !) -> no need to downgrade due to security restriction of AGESA :)
+| @gj13 | Gigabyte B450 Aorus Pro Wifi (rev 1.x) | RX 6700 XT | 16GB | N | Resume from sleep works. didn't pass Q-Flash integrity check, so I flashed with Flashrom from [winraid.level1techs.com/t/tool-flashrom-v1-2-dos/36544](https://winraid.level1techs.com/t/tool-flashrom-v1-2-dos/36544)
+| @turkey758 | ASUS P8Z77-M | Arc A770 | 16GB | Y | Resume from sleep works
+| @PeanutAria | GIGABYTE X470 AORUS GAMING 7 WIFI | RX 580 8GB 8GB | | N | Latest bios (F63i) flashed using [flashrom 1.2](https://winraid.level1techs.com/t/tool-flashrom-v1-2-dos/36544) without removing any extra modules
+| @linuskim07 | MSI Z170A-S02 | Arc A750 | 16GB | Y | Resume from sleep works. Motherboard already has Above 4G decoding features, just enabled and disabled CSM by enabling Win8.1/10 WHQL Support enabled.
+| @nuclearmistake | ASUS Prime X299-A | RTX 3090 | 32GB | Y | I had to flash by removing the CAP header (making it a ROM) with uefitool as outlined on [winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627](https://winraid.level1techs.com/t/guide-how-to-flash-a-modded-ami-uefi-bios/30627) and then use afuwinx64.xe whatever.rom /GAN to flash. However, my flashback button does not light up when pressed, so I couldn't get flashback to flash the CAP.
+| @Mullin | ASUS Z97 Pro Gaming | RTX 3060 Ti | 8GB | Y
+| @SebVig | ASUS Rampage V Extreme | RTX 3090 | 32GB | Y | Need to use MMTool method to avoid BIOS corruption [#98](https://github.com/xCuri0/ReBarUEFI/issues/98#issuecomment-1826419382) 
+| @ebkess2 | MSI B250M MORTAR ARCTIC | Arc A770 | 16GB | Y | Had to change "Integrated Graphics Devices Configuration -> Initiate Graphics Adapter" to IGD because at least this MSI board wont automatically fall back to the iGPU if the UEFI fails to find the dGPU. Had to go into Device Manager in Windows and disable the iGPU or games that have XeSS (doesn't have to be enabled) will crash with varying errors in Event Viewer.
+| @cacafuti8888 | ASUS MAXIMUS VIII RANGER | RX 580 8GB | 8GB | Y | Resume from sleep works
+| @JamSWACD | ASUS X99E-WS | Radeon VII | 16GB | Y |
+| @Altair2009 | ASUS Z170A | RX 6700 XT | 16GB | Y | flash using afudos 3.0.4, pad issue with uefi patch have to use mmtool 5 (mmtool 4.5 cant save rom error)
+| @abarreraj | ASUS Gryphon Z97 TUF | Arc A580 8GB | 8GB | Y | Resume from sleep works
+| @Ahriman0 | ASUS Strix Z270F Gaming | RTX 3080 Ti | 16GB | Y | Flashed using AFUDos
+| @iknightpl | ASUS B150M-PLUS | RX 580 2048SP | 8GB | Y | 1,there is no logo on system boot. 2, when set bar size is too small, It will cause system halt.
+| @notsyncing | Supermicro C9X299-RPGF-L | Arc A770 | 16GB | Y | Resume from sleep works. Though this motherboard has Above 4G Decoding and Re-sizable BAR options in BIOS, but the BAR size is only 256MB even after these options enabled. So this patch is needed.
+| @Balrogos | Asus PRIME B250M-K | RX 570 8GB | 8GB | Y |
+| @tumo07 | BIOSTAR H310MD PRO (ver 6.x) | RX 6700 XT | 16GB | Y 
+| @Ross0907 |  ASUS A320m-K | RX 550 | 1GB | N | 
+| @zhiwoo | Dell Precision T5810 | Arc A750 8GB | 8GB | N | External EEPROM flasher required. Dell BIOS flasher would not allow the flashing of modified BIOS.
 </details>
