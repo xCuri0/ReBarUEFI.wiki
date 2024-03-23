@@ -26,6 +26,6 @@ In my case, my `VarOffset` is `0x79B`.
 
 4G decoding should work now. Re-enable Secure Boot if you need it.
 
-**If your BIOS doesn't have the 4G decoding option (common on Haswell) you can try asking vendor support for a BIOS with it, they will sometimes send one.**
+**If your BIOS doesn't have the 4G decoding option (common on Haswell) you can try asking motherboard vendor support for a BIOS with it, they will sometimes send one.**
 
 This page was updated on 23/03/24 by [MrAnonymous7122](https://github.com/MrAnonymous7122)
