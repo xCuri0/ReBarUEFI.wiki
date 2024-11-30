@@ -6,7 +6,7 @@ This allows 32GB+ BAR server cards such as P40 and M40 to function on Sandy/Ivy 
 
 **This method doesn't involve any BIOS flashing so it should be completely safe.**
 
-**Sandy/Ivy Bridge is incapable of using 64GB BAR or larger cards due to 36-bit addressing limitation.**
+**Sandy/Ivy Bridge is incapable of using 64GB BAR or larger cards due to 36-bit addressing limitation. Haswell/Broadwell should handle them fine**
 
 This method allows the OS to allocate 32GB BAR instead of BIOS.
 
@@ -48,7 +48,7 @@ M2LN = ((M2MX - M2MN) + One)
 ```
 This will change the 64-bit MMIO region to end at 39-bit/512GB taking advantage of the full physical address range.
 
-3. You should now be able to use 32GB+ BAR devices without any issues, unlike Ivy Bridge you can use the full amount of RAM and have multiple 32GB or even larger BAR devices.
+3. You should now be able to use 32GB+ BAR devices without any issues with both 4G decoding on/off, unlike Ivy Bridge you can use the full amount of RAM and have multiple 32GB or even larger BAR devices.
 
 
 <br/>
