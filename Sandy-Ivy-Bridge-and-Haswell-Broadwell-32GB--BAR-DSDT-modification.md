@@ -27,7 +27,7 @@ Else
 
 3. Follow the ArchWiki guide to recompile and use modified DSDT. If you have any errors check [Common DSDT errors and fixes](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#common-dsdt-errors-and-fixes).
 
-4. Your GPU should work at full BAR size if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8.
+4. Your GPU should work at full BAR size if **4G decoding is turned off** and **8GB or less RAM** is installed. It may be possible to use more RAM than 8GB.
 
 ## Haswell/Broadwell
 **If you're on an ASRock system which doesn't have the following code in the DSDT you should instead follow [DSDT broken 4G Decoding fix (Haswell and up) / Linux no 4G Decoding fix](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#dsdt-broken-4g-decoding-fix-haswell-and-up--linux-no-4g-decoding-fix)**
@@ -51,8 +51,10 @@ This will change the 64-bit MMIO region to end at 39-bit/512GB taking advantage 
 3. You should now be able to use 32GB+ BAR devices without any issues, unlike Ivy Bridge you can use the full amount of RAM and have multiple 32GB or even larger BAR devices.
 
 
-
-
+<br/>
+<br/>
+<br/>
+<br/>
 
 
 This may work on Windows for server GPUs but it has only been tested on Linux. Usage on Windows will require the DSDT to be modified in BIOS.
