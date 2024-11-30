@@ -47,6 +47,7 @@ M2MN = M64B
 M2LN = ((M2MX - M2MN) + One)
 ```
 This will change the 64-bit MMIO region to end at 39-bit/512GB taking advantage of the full physical address range.
+
 3. You should now be able to use 32GB+ BAR devices without any issues, unlike Ivy Bridge you can use the full amount of RAM and have multiple 32GB or even larger BAR devices.
 
 
