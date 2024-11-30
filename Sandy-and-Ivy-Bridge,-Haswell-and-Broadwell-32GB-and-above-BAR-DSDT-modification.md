@@ -2,7 +2,7 @@
 
 This allows 32GB+ BAR server cards such as P40 and M40 to function on Sandy/Ivy Bridge systems with **8GB of RAM installed** and **4G decoding off**. This also should work with gaming/workstation GPUs such as RTX 3090 (with ```NVreg_EnableResizableBar=1```) and RX 7900 XT.
 
-**Only works when booting Linux with 4G Decoding turned off**. Follow the ArchWiki guide for [loading modified DSDT](https://wiki.archlinux.org/title/DSDT#Recompiling_it_yourself) and **use DSDT extracted from running system**.
+**Only works when booting Linux, with Sandy/Ivy bridge requiring 4G Decoding be turned off**. Follow the ArchWiki guide for [loading modified DSDT](https://wiki.archlinux.org/title/DSDT#Recompiling_it_yourself) and **use DSDT extracted from running system**.
 
 **This method doesn't involve any BIOS flashing so it should be completely safe.**
 
