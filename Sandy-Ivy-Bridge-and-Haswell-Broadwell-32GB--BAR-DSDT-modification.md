@@ -50,6 +50,10 @@ This will change the 64-bit MMIO region to end at 39-bit/512GB taking advantage 
 3. You should now be able to use 32GB+ BAR devices without any issues, unlike Ivy Bridge you can use the full amount of RAM and have multiple 32GB or even larger BAR devices.
 
 
+
+
+
+
 This may work on Windows for server GPUs but it has only been tested on Linux. Usage on Windows will require the DSDT to be modified in BIOS.
 
 This method was first tested by [@godcrying](https://github.com/godcrying) in [#77](https://github.com/xCuri0/ReBarUEFI/issues/77).
