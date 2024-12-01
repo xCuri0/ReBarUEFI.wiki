@@ -32,7 +32,7 @@ Else
 ## Haswell/Broadwell
 **If you're on an ASRock system which doesn't have the following code in the DSDT you should instead follow [DSDT broken 4G Decoding fix (Haswell and up) / Linux no 4G Decoding fix](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching#dsdt-broken-4g-decoding-fix-haswell-and-up--linux-no-4g-decoding-fix)**
 
-1. Change `If ((M64L == Zero))` to `If (One)`, this will make the 64-bit MMIO region available even with 4G decoding turned off.
+1. Change `If ((M64L == Zero))` to `If (0)`, this will make the 64-bit MMIO region available even with 4G decoding turned off.
 2. Change
 ```
 M2LN = M64L /* External reference */
