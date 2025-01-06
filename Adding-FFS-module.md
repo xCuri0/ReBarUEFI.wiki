@@ -37,7 +37,7 @@ It's possible to follow this guide on Linux or macOS but Windows is recommend be
 ## MMTool method
 **Only use if UEFITool method doesn't work for you**
 
-**Use MMTool version 4.50.0.23 on Aptio IV BIOS, typically found on anything before 2014/15**
+**Use MMTool version 4.50.0.23, modern (~2016+) BIOS may require a newer version**
 
 1. Open MMTool and click **Load Image** to open your BIOS file.
 
