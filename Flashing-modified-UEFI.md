@@ -48,7 +48,7 @@ You can also check GPU-Z Vulkan Memory **Device-Local Host-Visible**.
 
 ![image](https://user-images.githubusercontent.com/29529557/229353969-acfd1225-f2bd-4e47-a322-6d82bcbe6116.png)
 
-Or just run a game/benchmark to see the real world improvement you get. **NVIDIA GPUs only enable resizable BAR for games in their whitelist by default, but you can force enable it through use of Nvidia Inspector.**
+Or just run a game/benchmark to see the real world improvement you get. **NVIDIA GPUs only enable resizable BAR for games in their whitelist by default, but you can force enable it through use of [Nvidia Profile Inspector](https://github.com/Orbmu2k/nvidiaProfileInspector/releases).**
 
 **See [Common Issues (and fixes)](https://github.com/xCuri0/ReBarUEFI/wiki/Common-issues-(and-fixes)) if it still doesn't work. If your system won't boot after enabling Resizable BAR you can clear CMOS to disable it and then try a smaller size such as 14 (16GB) or 13 (8GB).**
 
