@@ -34,6 +34,8 @@ Thanks [@Koekieezz](https://github.com/Koekieezz) for helping with this guide.
     In most cases you should be able to use ```32``` (unlimited) without issues but you might need to use a smaller BAR size if ```32``` doesn't work. The maximum allowed BAR size is equal to 2^n so 13 = 8GB, 14 = 16GB, etc.
     ![image](https://user-images.githubusercontent.com/29529557/225567826-0a140036-62da-4bdc-8cc7-007948f0a252.png)
 
+**⚠ GPU drivers and games are only tested with the maximum BAR size, for this reason it's recommended to set BAR size to unlimited so your GPU can use the largest it supports which is identical to how Resizable BAR functions on recent motherboards with it built-in.**
+
 **⚠ Some LGA1151 (Skylake/Kaby Lake/Coffee Lake) and LGA2011 (X79) motherboards do not boot with 2GB BAR. 4GB or larger sizes should work with no issues**
 
 3. After rebooting you might get a message saying ```Your hardware settings have changed``` if you're using Windows. You will need to reboot again like it says for Resizable BAR to activate.
