@@ -18,6 +18,8 @@ Some motherboards do support 4G decoding even though it's not visible in the BIO
 6. Open the .txt and search `4G Decod` or `Above 4G` in it. The value after `VarStoreInfo (VarOffset/VarName):` on the 4G Decoding entry is the offset which stores the setting. You may find multiple entries with the same VarOffset.
 <img src="https://github.com/MrAnonymous7122/ReBarUEFI/assets/161169713/42a4eb68-965d-4995-a2d9-9efec1244501">
 
+**If the file says the `VarStore` name is `PCI_COMMON` check the other matches in UEFITool, the `PCI_COMMON` VarStore usually doesn't usually enable 4G decoding even though it contains the setting.**
+
 In my case, my `VarOffset` is `0x79B`.
 
 7. Copy **modGRUBShell.efi** from [grub-mod-setup_var](https://github.com/datasone/grub-mod-setup_var/releases/) to `EFI/Boot/bootx64.efi` on a USB drive that's bootable (such as one with a Linux or Windows installer on it). Make sure that **Secure Boot is disabled** and then boot the drive. If you don't have a bootable drive, use the [Windows 11 Media Creation Tool](https://www.microsoft.com/en-us/software-download/windows11/) to create a bootable drive and then replace `EFI/Boot/bootx64.efi` with [modGRUBShell.efi](https://github.com/datasone/grub-mod-setup_var/releases/) as needed. Note that you can re-enable Secure Boot once finished doing this guide if you need it.
