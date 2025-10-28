@@ -80,6 +80,5 @@ This image should explain how to locate the `AddMemorySpace` function in EFI mod
 
 https://github.com/tianocore/edk2/blob/a074649c6096d6dd36d03db5a55316d129e776b5/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c#L95 the source of the DXE Services table shows the header is `0x18` long so the first function ```AddMemorySpace``` will be located at `0x18` and the others at 8 byte offsets.
 
-
-If you're interested in creating your own patches, these were all reverse engineered using Ghidra with efiSeek plugin.
+All patches were created using Ghidra with efiSeek plugin.
 </details>
