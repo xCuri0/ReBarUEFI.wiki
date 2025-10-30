@@ -79,5 +79,7 @@ This image should explain how the `AddMemorySpace` function works, you can usual
 
 https://github.com/tianocore/edk2/blob/a074649c6096d6dd36d03db5a55316d129e776b5/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c#L95 the source of the DXE Services table shows the header is `0x18` long so the first function ```AddMemorySpace``` will be located at `0x18` and the others at 8 byte offsets. You can also see in the image that `SetMemorySpaceAttributes` at offset `0x40` gets called later.
 
+`uRam00000000e00000a8` corresponds to the `TOUUD` register on Intel which you can confirm reading their datasheets.
+
 All patches were created using Ghidra with efiSeek plugin.
 </details>
