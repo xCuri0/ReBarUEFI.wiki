@@ -75,10 +75,9 @@ Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering this workaro
 <br/>
 
 
-This image should explain how to locate the `AddMemorySpace` function in EFI modules by looking for calls with offset `0x18` and confirming that it's on `gDS` / DXE services table. In most cases it will be found in the `PciHostBridge` module.
+This image should explain how the `AddMemorySpace` function works, you can usually locate it by looking for `CALL qword ptr [RAX + 0x18]`, the DXE services table / `gDS` corresponds to `RAX`. On most platforms you'll need to search for this in the `PciHostBridge` module.
 
-
-https://github.com/tianocore/edk2/blob/a074649c6096d6dd36d03db5a55316d129e776b5/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c#L95 the source of the DXE Services table shows the header is `0x18` long so the first function ```AddMemorySpace``` will be located at `0x18` and the others at 8 byte offsets.
+https://github.com/tianocore/edk2/blob/a074649c6096d6dd36d03db5a55316d129e776b5/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c#L95 the source of the DXE Services table shows the header is `0x18` long so the first function ```AddMemorySpace``` will be located at `0x18` and the others at 8 byte offsets. You can also see in the image that `SetMemorySpaceAttributes` at offset `0x40` gets called later.
 
 All patches were created using Ghidra with efiSeek plugin.
 </details>
