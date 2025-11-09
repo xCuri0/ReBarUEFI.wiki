@@ -24,6 +24,10 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell/terminal. It should look something like below the patches will differ depending on your BIOS
     ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
 
+**⚠️ Haswell/Broadwell need to apply [HswAbove4G.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswAbove4G.txt) after the usual patches in-order for 4G decoding/resizable BAR to function correctly. Use `.\UEFIPatch YOURBIOS.bin.patched .\HswAbove4G.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch. The patches are separate because they unintentionally get applied on other platforms which could result in undefined behavior.**
+
+<br/>
+
 * **Intel 7 Series Chipset (B75/Z75/H77/Z77/Q75/Q77/C216) will additionally need to apply [IvyUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/IvyUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched .\IvyUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
 
 * **Intel 8 Series Chipset (H81/B85/Q85/Q87/H87/Z87/C222/C224/C226) will additionally need to apply [HswUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched .\HswUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
