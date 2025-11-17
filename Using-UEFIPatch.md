@@ -80,6 +80,7 @@ Thanks [@romulus2k4](https://github.com/romulus2k4) for discovering this workaro
 <br/>
 <br/>
 
+The [MMIOPrint](https://github.com/xCuri0/ReBarUEFI/issues/48#issuecomment-1763741478) tool can be useful to view the UEFI memory map and check if there's any issues with it that require patching.
 
 This image should explain how the `AddMemorySpace` function works, you can usually locate it by looking for `CALL qword ptr [RAX + 0x18]`, the DXE services table / `gDS` corresponds to `RAX`. On most platforms you'll need to search for this in the `PciHostBridge` module.
 
