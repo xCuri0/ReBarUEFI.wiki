@@ -7,7 +7,7 @@
 
 * ASRock Z170 K4/D3 Intel SATA controller doesn't work while 4G decoding is enabled. [#38](https://github.com/xCuri0/ReBarUEFI/issues/38)
 
-* 32GB BAR doesn't work on Ivy Bridge even when using less than 32GB of RAM which should keep total under 64GB, there is a workaround in the issue though. [#77](https://github.com/xCuri0/ReBarUEFI/issues/77)
+* 32GB BAR doesn't work on Sandy/Ivy Bridge even when using less than 32GB of RAM which should keep total under 64GB, there is a workaround in the issue though. [#77](https://github.com/xCuri0/ReBarUEFI/issues/77)
 
 * 2GB BAR doesn't work on some systems, especially LGA1151 and X79. Most people aren't going to have any use for 2GB BAR though.
 
@@ -94,7 +94,7 @@ GPU-Z often reports these values incorrectly so no they shouldn't.
 This can happen when the allocated BAR address of the GPU is higher than recommended. Set ```MMIOH Base``` to ```256GB``` or the closest value above that you system supports (eg ```1TB```), you can try higher if you need to due to installed RAM amount. This can also fix boot issues with macOS. 
 
 ## System won't boot with large VRAM (>16GB) or multi-GPU
-On HEDT such as X99 increase ```MMIOH Size```, this is found in IntelRCSetup if your BIOS doesn't expose the menu. On Ivy Bridge or Haswell you can try using less than 30GB of RAM, this should allow 16GB BAR to function. On Skylake with >32GB BAR you need to manually patch the BIOS ```AddMemorySpace``` call using a disassembler (only do if you know about this stuff) because there is currently no patch for it.
+On HEDT such as X99 increase ```MMIOH Size```, this is found in IntelRCSetup if your BIOS doesn't expose the menu. On Sandy/Ivy Bridge you can try using less than 30GB of RAM, this should allow 16GB BAR to function.
 
 ## Using 32GB or larger BAR on LGA1155
 UEFI PCI allocation works top to bottom which leaves no 32GB aligned space available with 4G decoding. It's however possible to use **less than 30GB RAM** with **4G decoding off** to get 32GB BAR working on LGA1155, [you need to modify DSDT so 64-bit region is always exposed](https://github.com/xCuri0/ReBarUEFI/issues/77#issuecomment-1684007504) allowing the OS to allocate 32GB BAR in the empty 64-bit region with 4G decoding off and **UEFIPatch not applied**. Having UEFIPatch applied causes the firmware to attempt allocation of the 32GB BAR and not boot.
