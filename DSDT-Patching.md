@@ -180,7 +180,10 @@ QWordMemory (ResourceProducer, PosDecode, MinFixed, MaxFixed, Cacheable, ReadWri
     0x0000000000010000, // Length
     ,, _YAF, AddressRangeMemory, TypeStatic)
 ```
-Next search for ```M1LN``` and you should find something like this
+Next search for ```M1LN``` and you should find something like this. 
+
+**⚠ If you see lines like `M2LN = M64L /* External reference */` below do not continue with DSDT editing and instead leave the DSDT module as is without replacing it. This is because the `External reference` for M2 (above 4G MMIO) tells us that the DSDT gets the above 4G MMIO range from UEFI which the UEFIPatch fixes if the unmodified one has issues.**
+
 ```ASL
 If ((PM0H == One))
 {
