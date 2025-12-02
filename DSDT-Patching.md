@@ -1,7 +1,7 @@
 ### DSDT Patching is required only on the following motherboards.
 
 * Sandy/Ivy Bridge motherboards which have applied UEFIPatch
-* ASRock Haswell/Broadwell/Skylake/Kabylake (**excluding HEDT (X99/LGA2011-3 and X299/LGA2066)**) because these often come with broken DSDT for 4G decoding
+* ASRock Haswell/Broadwell/Skylake/Kabylake (**excluding HEDT (X99/LGA2011-3 and X299/LGA2066)**) because these often come with broken DSDT for 4G decoding. Only some are affected so you shouldn't ignore the part about external reference below.
 * X79/LGA2011-0 systems which have applied UEFIPatch `Extend MMIOH limit to fix Above 4G Decoding`
 * Systems without 4G decoding even in hidden settings, this fix will only work in Linux for them though (atleast with GPUs)
 
