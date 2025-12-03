@@ -93,7 +93,7 @@ GPU-Z often reports these values incorrectly so no they shouldn't.
 ## Stutters or other issues on HEDT system after enabling 4G decoding
 This can happen when the allocated BAR address of the GPU is higher than recommended. Set ```MMIOH Base``` to ```256GB``` or the closest value above that you system supports (eg ```1TB```), you can try higher if you need to due to installed RAM amount. This can also fix boot issues with macOS. 
 
-## System won't boot with large VRAM (>16GB) or multi-GPU
+## System won't boot with large VRAM (>=16GB) or multi-GPU
 On HEDT/Server motherboards increase ```MMIOH Size``` / ```MMIO High Granularity Size``` or similar, this is found in `IntelRCSetup` if your BIOS doesn't expose the menu you'll either need to use [hidden settings method](https://github.com/xCuri0/ReBarUEFI/wiki/Enabling-hidden-4G-decoding) or modify BIOS to unhide the menu. 
 
 On Sandy/Ivy Bridge you can try using less than 30GB of RAM, this should allow 16GB BAR to function.
