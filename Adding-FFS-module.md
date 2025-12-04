@@ -39,7 +39,7 @@ It's possible to follow this guide on Linux or macOS but Windows is recommend be
 
 Search the internet for MMTool with the version you want and download it, compare the `.exe` with hashes in the section below to make sure your download is safe and not corrupt.
 
-Usually motherboards from before Skylake uses MMTool 4.50.0.23 while motherboards after use 5.02.0025. If you get `Error in Saving` or `The input image is not Aptio V` it's because you're using the wrong MMTool version.
+Usually motherboards from before Skylake use MMTool 4.50.0.23 while motherboards after use 5.02.0025. If you get `Error in Saving` or `The input image is not Aptio V` it's because you're using the wrong MMTool version.
 
 1. Open MMTool and click **Load Image** to open your BIOS file.
 
