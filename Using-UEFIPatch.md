@@ -17,22 +17,22 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 2. Download [patches.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/patches.txt) and place it into a folder along with UEFIPatch and your BIOS file. It should look something like this
     ![image](https://user-images.githubusercontent.com/29529557/203281707-0b6f923a-c03a-42f9-849a-574def9a7e12.png)
 
-**You don't have to select individual patches in patches.txt, just use the file as is.**
+**You don't have to comment out patches in patches.txt that are for other platforms**
 
 **X79 systems will need to uncomment (remove `#` on second line with hex codes) the patch `Extend MMIOH limit to fix Above 4G Decoding (X79)`, it's commented because of its possible incompatibility with multi CPU systems. Do not use this patch if your X79 already has working 4G decoding such as on a few AliExpress boards.**
 
+Append the following additional patches you need to patches.txt
+
+* Haswell / Broadwell aka Intel 8 or 9 Series Chipset (H81/B85/Q85/Q87/H87/Z87/C222/C224/C226/H97/Z97) patch for 4G decoding/resizable BAR to function correctly [HswAbove4G.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswAbove4G.txt). **This patch is required for 4G decoding/resizable BAR to function correctly on these systems.**
+
+* Intel 7 Series Chipset (B75/Z75/H77/Z77/Q75/Q77/C216) patch for functioning USB 3 ports in BIOS with 4G Decoding enabled [IvyUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/IvyUSB3.txt)
+
+* Intel 8 Series Chipset (H81/B85/Q85/Q87/H87/Z87/C222/C224/C226) patch for functioning USB 3 ports in BIOS with 4G Decoding enabled [HswUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswUSB3.txt)
+
+* Intel 9 Series Chipset (H97/Z97) patch for functioning USB 3 ports in BIOS with 4G Decoding enabled [BdwUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/BdwUSB3.txt)
+
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell/terminal. It should look something like below the patches will differ depending on your BIOS
     ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
-
-**⚠️ Haswell/Broadwell need to apply [HswAbove4G.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswAbove4G.txt) after the usual patches in-order for 4G decoding/resizable BAR to function correctly. Use `.\UEFIPatch YOURBIOS.bin.patched .\HswAbove4G.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch. The patches are separate because they unintentionally get applied on other platforms which could result in undefined behavior.**
-
-<br/>
-
-* **Intel 7 Series Chipset (B75/Z75/H77/Z77/Q75/Q77/C216) will additionally need to apply [IvyUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/IvyUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched .\IvyUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
-
-* **Intel 8 Series Chipset (H81/B85/Q85/Q87/H87/Z87/C222/C224/C226) will additionally need to apply [HswUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/HswUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched.patched .\HswUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
-
-* **Intel 9 Series Chipset (H97/Z97) will additionally need to apply [BdwUSB3.txt](https://github.com/xCuri0/ReBarUEFI/blob/master/UEFIPatch/BdwUSB3.txt) for functioning USB 3 ports in BIOS with 4G Decoding enabled. Use `.\UEFIPatch YOURBIOS.bin.patched.patched .\BdwUSB3.txt -o YOURBIOS.bin.patched` after downloading and placing it in the same folder as UEFIPatch.**
 
 **If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) using the unpatched BIOS file.**
 
@@ -43,7 +43,7 @@ Many consumer motherboards have issues handling 64-bit BARs which are required f
 ### Checking for pad file issue
 UEFITool/UEFIPatch have a [bug](https://github.com/LongSoft/UEFITool/issues/231) which results in pad file corruption **that affects mostly ASUS motherboards**. Pad file corruption will cause boot failure which can only be fixed by flashing a proper BIOS. You can check for this issue by comparing pad files of the modified volume in UEFITool.
 
-#### Good (both pad files being same, if you can't find pad file in DXE volume it's also ok)
+#### Good (both pad files being same, if you can't find pad file in both DXE volumes it's also ok)
 ![image](https://github.com/xCuri0/ReBarUEFI/assets/29529557/8f2f1f4d-6a49-4318-be0d-96480abd1d8a)
 
 #### Bad (pad file gets changed)
