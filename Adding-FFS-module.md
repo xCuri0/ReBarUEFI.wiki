@@ -37,7 +37,7 @@ It's possible to follow this guide on Linux or macOS but Windows is recommend be
 ## MMTool method
 **Only use if UEFITool method doesn't work for you**
 
-For anything from before Skylake use MMTool 4.50.0.23, anything newer should use 5.02.0025. If you get `Error in Saving` or `The input image is not Aptio V` it's because you're using the wrong MMTool version.
+Usually motherboards from before Skylake uses MMTool 4.50.0.23 while motherboards after use 5.02.0025. If you get `Error in Saving` or `The input image is not Aptio V` it's because you're using the wrong MMTool version.
 
 1. Open MMTool and click **Load Image** to open your BIOS file.
 
