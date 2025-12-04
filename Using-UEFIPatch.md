@@ -56,12 +56,15 @@ Until [bug #231](https://github.com/LongSoft/UEFITool/issues/231) is fixed in UE
 
     ![image](https://user-images.githubusercontent.com/29529557/203289102-75d05b46-f662-4abd-bc12-7c219975f9da.png)
 
-2. Open your **unpatched** BIOS in MMTool (click Load Image). Select the module you want to replace and click the **Replace** tab. Click **Browse** and select the patched .ffs file.
+2. Open your **unpatched** BIOS in MMTool (click Load Image). Select the module you want to replace and click the **Replace** tab. Click **Browse** and select the patched .ffs file. Sometimes only the GUID will be visible so check it if FileName is blank.
+
     ![image](https://user-images.githubusercontent.com/29529557/203290357-771c2f97-b05c-4665-9eb7-cde9b01f21a8.png)
 
 3. Click **Replace**. Repeat this for the other patched .ffs module(s) and be careful not be mix them up.
 
 4. Click **Save Image As** to save the modified BIOS. **This file will be used for the next steps**. 
+
+You can verify if the patches are applied by running UEFIPatch for all the patches you applied on the saved file, it should say `No patches can be applied to input file`. In some rare cases like the Haswell/Broadwell `NBPEI` patch it may apply to a section that was invisible to MMTool (used as a backup?), in this case you should use the patched file it outputs if you can confirm it has no pad file issue.
 
 Verify that the pad files are proper before continuing.
 
