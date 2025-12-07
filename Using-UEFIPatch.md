@@ -34,7 +34,7 @@ Append the following additional patches you need to patches.txt
 3. Run UEFIPatch on the BIOS file in command prompt/Powershell/terminal. It should look something like below the patches will differ depending on your BIOS
     ![image](https://user-images.githubusercontent.com/29529557/203282404-2b27ed7b-70b1-4ec4-abce-18c0383cfb40.png)
 
-**If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) using the unpatched BIOS file.**
+**If you get ```No patches can be applied to input file``` you can skip this and continue to [DSDT Patching](https://github.com/xCuri0/ReBarUEFI/wiki/DSDT-Patching) using the unpatched BIOS file. Make sure to check there is no pad file issue caused by adding the module before flashing it.**
 
 **Any errors reported by UEFIPatch are safe to ignore.**
 
