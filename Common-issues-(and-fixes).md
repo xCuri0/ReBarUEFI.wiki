@@ -90,6 +90,9 @@ It isn't and you should leave **Memory Remap** at the default setting.
 ## Can GPU-Z reporting of 4G decode or CSM be trusted ?
 GPU-Z often reports these values incorrectly so no they shouldn't.
 
+## Intel Arc GPU won't work
+Set Primary Graphics Adapter to PCI Express. This issue seems to be related to the UEFI iGPU module getting confused when seeing an Arc GPU.
+
 ## Stutters or other issues on HEDT system after enabling 4G decoding
 This can happen when the allocated BAR address of the GPU is higher than recommended. Set ```MMIOH Base``` to ```256GB``` or the closest value above that you system supports (eg ```1TB```), you can try higher if you need to due to installed RAM amount. This can also fix boot issues with macOS. 
 
