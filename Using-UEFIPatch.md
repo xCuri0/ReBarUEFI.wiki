@@ -93,6 +93,7 @@ https://github.com/tianocore/edk2/blob/a074649c6096d6dd36d03db5a55316d129e776b5/
 
 `uRam00000000e00000a8` corresponds to the `TOUUD` register on Intel which you can confirm reading their datasheets.
 
-You should also change the calling convention to match that of `AddMemorySpace` (or any function you need) if the automatic detection is wrong.
+You should also change the Signature Override to match that of `AddMemorySpace` (or any function you need) if the automatic detection is wrong.
+
 All patches were created using Ghidra with efiSeek plugin.
 </details>
